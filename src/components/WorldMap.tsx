@@ -27,12 +27,12 @@ export function WorldMap({ completedLessons, selectedId, onSelect, compact = fal
               <path d="M62.5 0H0V62.5" fill="none" stroke="currentColor" strokeWidth="0.8" opacity=".22" />
             </pattern>
             <linearGradient id="atlas-land" x1="0" y1="0" x2="0.6" y2="1">
-              <stop offset="0" stopColor="#DDE9D2" />
-              <stop offset="1" stopColor="#BFD6C4" />
+              <stop offset="0" stopColor="#E4E7EC" />
+              <stop offset="1" stopColor="#C6CCD4" />
             </linearGradient>
             <linearGradient id="atlas-land-warm" x1="0" y1="0" x2="0.7" y2="1">
-              <stop offset="0" stopColor="#E7EFD9" />
-              <stop offset="1" stopColor="#CADCC8" />
+              <stop offset="0" stopColor="#EDEFF2" />
+              <stop offset="1" stopColor="#D3D8DF" />
             </linearGradient>
           </defs>
 
@@ -43,7 +43,7 @@ export function WorldMap({ completedLessons, selectedId, onSelect, compact = fal
             <ellipse cx="500" cy="250" rx="470" ry="240" />
           </g>
 
-          <g className="atlas__land" fill="url(#atlas-land)" stroke="#96B4A3" strokeWidth="1.6" strokeLinejoin="round">
+          <g className="atlas__land" fill="url(#atlas-land)" stroke="#9AA1AD" strokeWidth="1.6" strokeLinejoin="round">
             <path d="M96 128 150 86l64-8 48 18 54 8 14 28-24 24-22-4-16 24-32-8-22 28-30-10-18 20-26-16-22 6-22-24-22-6z" />
             <path d="M356 62l42-14 30 18-10 34-30 12-32-20z" fill="url(#atlas-land-warm)" />
             <path d="M286 250l36-12 24 24-4 34-22 26-8 44-20 38-20-24 4-40-14-28 8-30z" />
@@ -59,7 +59,7 @@ export function WorldMap({ completedLessons, selectedId, onSelect, compact = fal
             <path d="M676 210l10-4 8 10-8 10-12-4z" />
           </g>
 
-          <g className="atlas__contours" fill="none" stroke="#7FA491" strokeWidth="1.3" opacity=".38">
+          <g className="atlas__contours" fill="none" stroke="#7C8593" strokeWidth="1.3" opacity=".38">
             <path d="M110 150c52-34 112-32 166-2s86 18 118 0" />
             <path d="M118 172c50-30 104-26 152 0s78 14 106-2" />
             <path d="M300 268c34-12 56-4 66 16s10 34 2 50" />
@@ -68,7 +68,7 @@ export function WorldMap({ completedLessons, selectedId, onSelect, compact = fal
             <path d="M604 170c40-14 76-8 102 8" />
           </g>
 
-          <path className="atlas__route" d={ROUTE} fill="none" stroke="#2F6B57" strokeWidth="1.8" strokeDasharray="4 9" strokeLinecap="round" opacity=".6" />
+          <path className="atlas__route" d={ROUTE} fill="none" stroke="#2B2F36" strokeWidth="1.8" strokeDasharray="4 9" strokeLinecap="round" opacity=".6" />
 
           <g className="atlas__labels" fill="currentColor">
             <text x="120" y="240">THÁI BÌNH DƯƠNG</text>

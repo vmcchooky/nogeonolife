@@ -66,7 +66,7 @@
     height: 100%;
     transform: translateX(-102%);
     transition: transform .28s cubic-bezier(.2, .7, .2, 1);
-    box-shadow: 0 0 60px rgba(8, 42, 33, .4);
+    box-shadow: 0 0 60px rgba(10, 11, 16, .4);
   }
 
   .sidebar.is-open { transform: none; }
@@ -76,7 +76,7 @@
     position: fixed;
     inset: 0;
     z-index: 35;
-    background: rgba(8, 42, 33, .42);
+    background: rgba(10, 11, 16, .42);
     backdrop-filter: blur(2px);
     animation: fade-in .2s ease both;
   }
@@ -92,7 +92,7 @@
     justify-content: space-around;
     gap: 2px;
     padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
-    background: rgba(255, 253, 247, .94);
+    background: rgba(255, 255, 255, .94);
     backdrop-filter: blur(14px);
     border-top: 1px solid var(--line);
   }
@@ -113,7 +113,7 @@
 
   .mobile-nav button.is-active {
     color: var(--forest);
-    background: rgba(216, 242, 107, .3);
+    background: rgba(120, 130, 148, .32);
     font-weight: 600;
   }
 
@@ -168,7 +168,7 @@
   .profile-hero__identity {
     grid-column: 1 / -1;
     padding-bottom: 20px;
-    border-bottom: 1px solid rgba(243, 247, 236, .14);
+    border-bottom: 1px solid rgba(255, 255, 255, .14);
   }
   .profile-hero__level {
     padding-left: 0;

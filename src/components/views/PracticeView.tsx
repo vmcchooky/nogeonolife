@@ -453,26 +453,26 @@ function SchematicMap({ map }: { map: NonNullable<QuizQuestion["map"]> }) {
     <div className="schematic">
       <div className="schematic__title"><Icon name="map" size={14} /> {map.title}</div>
       <svg viewBox="0 0 500 250" role="img" aria-label={map.note}>
-        <rect width="500" height="250" fill="#F3F1E6" />
-        <g fill="#DCE5D4" stroke="#B9CBB8" strokeWidth="1.4">
+        <rect width="500" height="250" fill="#F2F3F5" />
+        <g fill="#D8DDE3" stroke="#B9C0C9" strokeWidth="1.4">
           <path d="M55 47c38-25 85-18 103 4l-14 28-28 8-13 24-31-9-29-21z" />
           <path d="M217 52l61-15 43 21-9 25-34 6-18 26-27-12-20-25z" />
           <path d="M286 122l52-13 44 23-17 34-41 12-29-22z" />
           <path d="M152 147l39-13 26 17-18 32-31-3z" />
         </g>
-        <g stroke="#CDD6C8" strokeDasharray="3 6">
+        <g stroke="#CCD1D9" strokeDasharray="3 6">
           <path d="M64 191H438M95 36v176M202 36v176M309 36v176M416 36v176" />
         </g>
-        <path d="M418 49v-15m0 0-5 7m5-7 5 7" stroke="#5F6F63" strokeWidth="1.5" />
-        <text x="418" y="26" textAnchor="middle" fontSize="11" fill="#5F6F63">B</text>
+        <path d="M418 49v-15m0 0-5 7m5-7 5 7" stroke="#5C6879" strokeWidth="1.5" />
+        <text x="418" y="26" textAnchor="middle" fontSize="11" fill="#5C6879">B</text>
         {map.places.map((place, placeIndex) => {
           const x = 64 + place.x * 3.7;
           const y = 32 + place.y * 1.7;
           return (
             <g key={place.name}>
-              <circle cx={x} cy={y} r="9" fill="#0F3A2E" opacity=".12" />
-              <circle cx={x} cy={y} r="4.5" fill="#0F3A2E" />
-              <text x={x + 9} y={y - 8} fontSize="12" fontWeight="600" fill="#17251F">
+              <circle cx={x} cy={y} r="9" fill="#16161C" opacity=".12" />
+              <circle cx={x} cy={y} r="4.5" fill="#16161C" />
+              <text x={x + 9} y={y - 8} fontSize="12" fontWeight="600" fill="#1C1F26">
                 {String.fromCharCode(65 + placeIndex)} · {place.name}
               </text>
             </g>
