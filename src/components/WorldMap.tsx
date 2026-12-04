@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { Icon } from "@/components/Icon";
 import { regions } from "@/lib/content";
 import type { Region } from "@/lib/types";
@@ -87,28 +88,37 @@ export function WorldMap({ completedLessons, selectedId, onSelect, compact = fal
         {regions.map((region, index) => {
           const complete = region.lessonIds.every((id) => completedLessons.includes(id));
           const done = region.lessonIds.filter((id) => completedLessons.includes(id)).length;
+          const total = region.lessonIds.length;
+          /* One number drives the ring; state classes stay orthogonal so
+             new pin states can be added without touching this math. */
+          const progress = total > 0 ? done / total : 0;
+          const partial = done > 0 && !complete;
           const active = selectedId === region.id;
           return (
             <button
               key={region.id}
-              className={`atlas__pin ${complete ? "is-complete" : ""} ${active ? "is-active" : ""}`}
+              className={`atlas__pin ${complete ? "is-complete" : ""} ${partial ? "is-partial" : ""} ${active ? "is-active" : ""}`}
               style={{ left: `${region.x}%`, top: `${region.y}%` }}
               type="button"
               onClick={() => onSelect?.(region)}
               aria-pressed={active}
             >
-              <span className="atlas__pin-dot">{complete ? <Icon name="check" size={13} strokeWidth={3} /> : String(index + 1).padStart(2, "0")}</span>
+              <span className="atlas__pin-ring" style={{ "--pin-progress": progress } as CSSProperties} aria-hidden="true">
+                <span className="atlas__pin-dot">{complete ? <Icon name="check" size={13} strokeWidth={3} /> : String(index + 1).padStart(2, "0")}</span>
+              </span>
               <span className="atlas__pin-label">
                 <b>{region.title}</b>
-                <small>{done}/{region.lessonIds.length}</small>
+                <small>{done}/{total}</small>
               </span>
               {complete && <span className="sr-only"> đã hoàn thành</span>}
+              {partial && <span className="sr-only"> đã hoàn thành {done}/{total} bài</span>}
             </button>
           );
         })}
 
         <div className="atlas__legend">
           <span><i className="atlas__legend-dot" /> Chưa mở</span>
+          <span><i className="atlas__legend-dot is-partial" /> Đang đi</span>
           <span><i className="atlas__legend-dot is-done" /> Đã ghi dấu</span>
         </div>
         <div className="atlas__foot">
