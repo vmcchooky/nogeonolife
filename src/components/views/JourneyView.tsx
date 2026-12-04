@@ -27,7 +27,6 @@ export function JourneyView({ progress, selectedRegionId, onSelectRegion, onOpen
       <header className="page-head">
         <div>
           <h1>Tám chặng.</h1>
-          <p>Chọn một vùng. Mọi chặng đều mở, bạn đi theo nhịp của mình.</p>
         </div>
         <div className="page-head__badge">
           <Icon name="compass" size={17} />

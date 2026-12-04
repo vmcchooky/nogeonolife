@@ -10,7 +10,6 @@ type Props = {
   progress: StudentProgress;
   stats: ReturnType<typeof getStudyStats>;
   profile: Profile | null;
-  configured: boolean;
   onLogin: () => void;
   onLogout: () => void;
 };
@@ -27,7 +26,7 @@ function dateParts(value: string) {
   };
 }
 
-export function ProfileView({ progress, stats, profile, configured, onLogin, onLogout }: Props) {
+export function ProfileView({ progress, stats, profile, onLogin, onLogout }: Props) {
   const achievements = achievementStatus(progress);
   const unlockedCount = achievements.filter((item) => item.unlocked).length;
   const recent = progress.attempts.slice(0, 6);
@@ -94,7 +93,7 @@ export function ProfileView({ progress, stats, profile, configured, onLogin, onL
               <h2>{profile ? "Đã kết nối" : "Bản xem thử"}</h2>
               <StatusGlyph state={profile ? "online" : "local"} />
             </div>
-            <p>{profile ? "Tiến độ đồng bộ giữa các thiết bị." : configured ? "Đăng nhập để giữ hành trình trên mọi thiết bị." : "Tiến độ đang lưu trong trình duyệt này."}</p>
+            {profile && <p>Tiến độ đồng bộ giữa các thiết bị.</p>}
             {profile ? (
               <button className="button button--outline button--full" type="button" onClick={onLogout}>
                 <Icon name="logout" size={15} /> Đăng xuất
@@ -104,10 +103,6 @@ export function ProfileView({ progress, stats, profile, configured, onLogin, onL
                 Đăng nhập <Icon name="arrow-right" size={15} />
               </button>
             )}
-            <div className="account-card__note">
-              <Icon name="shield-check" size={15} />
-              <span>Không cần tên thật. Chỉ bạn đọc được dữ liệu học của mình.</span>
-            </div>
           </section>
 
           <section className="card snapshot-card">
@@ -145,7 +140,6 @@ export function ProfileView({ progress, stats, profile, configured, onLogin, onL
           <div className="empty-state">
             <Icon name="notebook" size={22} />
             <b>Chưa có hoạt động nào</b>
-            <p>Hoàn thành một nhiệm vụ hoặc một lượt luyện để bắt đầu.</p>
           </div>
         )}
       </section>

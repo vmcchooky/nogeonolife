@@ -25,17 +25,17 @@ type Props = {
   onOpenLesson: (lessonId: number) => void;
 };
 
-const focusCopy: Record<PracticeFocus, { title: string; kicker: string }> = {
-  mixed: { title: "Lượt tổng hợp", kicker: "Mười câu ngẫu nhiên" },
-  skills: { title: "Kỹ năng tính toán", kicker: "Công thức & đơn vị" },
-  data: { title: "Đọc dữ liệu", kicker: "Bảng số liệu & lược đồ" },
-  region: { title: "Ôn theo chặng", kicker: "Một vùng đất" },
+const focusCopy: Record<PracticeFocus, { title: string }> = {
+  mixed: { title: "Lượt tổng hợp" },
+  skills: { title: "Kỹ năng tính toán" },
+  data: { title: "Đọc dữ liệu" },
+  region: { title: "Ôn theo chặng" },
 };
 
-const modes: { focus: PracticeFocus; title: string; meta: string; icon: IconName }[] = [
-  { focus: "mixed", title: "Lượt tổng hợp", meta: "10 câu · mọi dạng", icon: "sparkles" },
-  { focus: "skills", title: "Tính toán địa lí", meta: "Công thức & đơn vị", icon: "target" },
-  { focus: "data", title: "Đọc dữ liệu", meta: "Bảng số liệu, lược đồ", icon: "map" },
+const modes: { focus: PracticeFocus; title: string; icon: IconName }[] = [
+  { focus: "mixed", title: "Lượt tổng hợp", icon: "sparkles" },
+  { focus: "skills", title: "Tính toán địa lí", icon: "target" },
+  { focus: "data", title: "Đọc dữ liệu", icon: "map" },
 ];
 
 function initialResponse(question?: QuizQuestion): QuestionResponse {
@@ -368,7 +368,6 @@ export function PracticeView({ progress, request, onFinish, onGoHome, onOpenLess
       <header className="page-head page-head--tight">
         <div>
           <h1>Luyện tập.</h1>
-          <p>Trả lời xong là thấy ngay lời giải.</p>
         </div>
         <div className="practice-seal">
           <div className="practice-seal__ring">
@@ -380,7 +379,7 @@ export function PracticeView({ progress, request, onFinish, onGoHome, onOpenLess
       </header>
 
       <div className="practice-modes">
-        {modes.map(({ focus: modeFocus, title, meta, icon: iconName }, index) => (
+        {modes.map(({ focus: modeFocus, title, icon: iconName }, index) => (
           <button
             key={modeFocus}
             className={`practice-mode ${index === 0 ? "practice-mode--forest" : ""}`}
@@ -392,7 +391,6 @@ export function PracticeView({ progress, request, onFinish, onGoHome, onOpenLess
             </span>
             <span className="practice-mode__copy">
               <b>{title}</b>
-              <small>{meta}</small>
             </span>
             <Icon name="arrow-right" className="practice-mode__arrow" size={16} />
           </button>

@@ -57,11 +57,9 @@ export function AuthDialog({ open, configured, onClose, onSuccess }: Props) {
         <div className="auth-mark"><Icon name="lock" size={19} /></div>
         <p className="eyebrow">HỒ SƠ NHÀ THÁM HIỂM</p>
         <h2 id="auth-heading">{registerMode ? "Bắt đầu hành trình" : "Chào mừng trở lại"}</h2>
-        <p className="muted">Lưu dấu những vùng đất bạn đã khám phá.</p>
         {!configured ? (
           <div className="config-notice">
             <b>Bản xem thử đang hoạt động</b>
-            <p>Tài khoản cloud sẽ bật sau khi thêm URL và khóa Supabase vào cấu hình môi trường. Tiến trình hiện tại vẫn được lưu trên thiết bị này.</p>
           </div>
         ) : (
           <form className="auth-form" onSubmit={submit}>
@@ -71,7 +69,6 @@ export function AuthDialog({ open, configured, onClose, onSuccess }: Props) {
             {error && <p className="form-error" role="alert">{error}</p>}
             <button className="button button--primary button--full" disabled={busy} type="submit">{busy ? "Đang kết nối…" : registerMode ? "Tạo tài khoản" : "Đăng nhập"}<Icon name="arrow-right" size={17} /></button>
             <p className="auth-switch">{registerMode ? "Đã có tài khoản?" : "Chưa có tài khoản?"} <button type="button" onClick={() => { setRegisterMode((value) => !value); setError(""); }}>{registerMode ? "Đăng nhập" : "Tạo tài khoản"}</button></p>
-            {registerMode && <p className="auth-footnote">Dùng biệt danh thay cho tên thật. Chức năng khôi phục mật khẩu sẽ được bổ sung sau.</p>}
           </form>
         )}
       </section>
