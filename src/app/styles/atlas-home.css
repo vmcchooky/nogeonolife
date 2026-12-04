@@ -49,6 +49,22 @@
 .atlas__pin:hover,
 .atlas__pin:focus-visible { z-index: 6; }
 
+/* Progress ring around the pin dot, filled by the --pin-progress fraction
+   (0..1) the component sets inline per region. The ring is pure data: state
+   classes stay orthogonal (is-partial only records "started", is-complete
+   overrides the fill to lime), so a future state recolours --pin-fill /
+   --pin-track in tokens.css instead of restructuring the pin. */
+.atlas__pin-ring {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  background: conic-gradient(var(--pin-fill) calc(var(--pin-progress, 0) * 1turn), var(--pin-track) 0);
+  transition: transform .2s ease;
+}
+
 .atlas__pin-dot {
   display: grid;
   place-items: center;
@@ -63,15 +79,19 @@
   letter-spacing: .02em;
   color: var(--forest);
   box-shadow: 0 4px 10px -4px rgba(8, 42, 33, .35);
-  transition: transform .2s ease, background .2s ease, color .2s ease;
+  transition: background .2s ease, color .2s ease;
 }
 
 .atlas__pin:hover .atlas__pin-dot,
 .atlas__pin.is-active .atlas__pin-dot {
   background: var(--forest);
   color: var(--lime);
-  transform: scale(1.12);
 }
+
+.atlas__pin:hover .atlas__pin-ring,
+.atlas__pin.is-active .atlas__pin-ring { transform: scale(1.1); }
+
+.atlas__pin.is-complete .atlas__pin-ring { background: var(--lime); }
 
 .atlas__pin.is-complete .atlas__pin-dot {
   background: var(--lime);
@@ -143,6 +163,11 @@
 
 .atlas__legend-dot.is-done { background: var(--lime); }
 
+.atlas__legend-dot.is-partial {
+  border-color: var(--pin-fill);
+  background: conic-gradient(var(--pin-fill) 0.5turn, var(--pin-track) 0);
+}
+
 .atlas__foot {
   display: flex;
   align-items: center;
@@ -158,6 +183,12 @@
 
 .atlas--compact .atlas__frame { padding: 10px; border-radius: 22px; }
 .atlas--compact .atlas__art { border-radius: 14px; }
+
+.atlas--compact .atlas__pin-ring {
+  width: 25px;
+  height: 25px;
+  flex-basis: 25px;
+}
 
 .atlas--compact .atlas__pin-dot {
   width: 20px;

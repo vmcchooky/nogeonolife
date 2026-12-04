@@ -28,6 +28,11 @@
   --forest-deep: #082A21;
   --forest-mid: #1C4A3B;
   --forest-soft: #DCE8DF;
+  /* Atlas pin progress ring: filled arc vs. remaining track. Semantic
+     tokens so a future state (locked, mastery tier) recolours the ring
+     here instead of in the component sheet. */
+  --pin-fill: var(--forest);
+  --pin-track: #D6E0CE;
   --lime: #D8F26B;
   --lime-soft: #EFF9C9;
   --lime-ink: #2C4210;
@@ -66,6 +71,8 @@
   --line: #224233;
   --line-strong: #30553F;
   --forest-soft: #1D4030;
+  --pin-fill: var(--lime);
+  --pin-track: var(--line);
   --lime-soft: #2C4218;
   --lime-ink: #CFE98A;
   --gold: #D9A84E;
