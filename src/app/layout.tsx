@@ -1,7 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Be_Vietnam_Pro, Newsreader } from "next/font/google";
-import "./globals.css";
+/* Styles are split by layer; import order IS the cascade order — tokens
+   first (all colour decisions live there), responsive overrides last. */
+import "./styles/tokens.css";
+import "./styles/shell.css";
+import "./styles/atlas-home.css";
+import "./styles/study.css";
+import "./styles/responsive.css";
 
 const bodyFont = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
