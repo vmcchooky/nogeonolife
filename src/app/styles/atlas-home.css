@@ -91,7 +91,7 @@
 .atlas__pin:hover .atlas__pin-ring,
 .atlas__pin.is-active .atlas__pin-ring { transform: scale(1.1); }
 
-.atlas__pin.is-complete .atlas__pin-ring { background: var(--lime); }
+.atlas__pin.is-complete .atlas__pin-ring { background: var(--accent-ground); }
 
 .atlas__pin.is-complete .atlas__pin-dot {
   background: var(--forest);
@@ -161,7 +161,7 @@
   background: var(--surface);
 }
 
-.atlas__legend-dot.is-done { background: var(--lime); }
+.atlas__legend-dot.is-done { background: var(--accent-ground); }
 
 .atlas__legend-dot.is-partial {
   border-color: var(--pin-fill);
@@ -301,7 +301,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--lime);
+  background: var(--accent-ground);
   box-shadow: 0 0 0 0 rgba(22, 22, 28, .35);
   animation: pulse 2.6s ease-out infinite;
 }

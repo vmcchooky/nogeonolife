@@ -75,6 +75,8 @@ export function StudyApp() {
     toastTimer.current = window.setTimeout(() => setToast(null), 3200);
   }, []);
 
+  useEffect(() => () => window.clearTimeout(toastTimer.current), []);
+
   /**
    * Áp dụng một thay đổi tiến độ, đánh dấu thành tựu vừa mở là đã xem và
    * báo ngay tại hành động gây ra nó — không cần effect theo dõi state.
