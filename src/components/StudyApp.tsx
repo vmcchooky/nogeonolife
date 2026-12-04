@@ -376,7 +376,7 @@ export function StudyApp() {
             <span className="avatar">{(profile?.displayName ?? "N").slice(0, 1).toLocaleUpperCase("vi")}</span>
             <span className="profile-mini__copy">
               <b>{profile?.displayName ?? "Nhà thám hiểm"}</b>
-              <small>{profile ? `@${profile.username}` : "Hồ sơ trên thiết bị này"}</small>
+              {profile && <small>@{profile.username}</small>}
             </span>
             <Icon name="chevron-right" size={15} />
           </button>
@@ -483,7 +483,6 @@ export function StudyApp() {
               progress={progress}
               stats={stats}
               profile={profile}
-              configured={cloudConfigured}
               onLogin={() => setAuthOpen(true)}
               onLogout={logOut}
             />

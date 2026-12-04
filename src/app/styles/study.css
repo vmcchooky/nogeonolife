@@ -1075,13 +1075,6 @@
 
 .practice-mode--forest .practice-mode__copy b { color: #FBFCF6; }
 
-.practice-mode__copy small {
-  font-size: 10.5px;
-  color: var(--faint);
-}
-
-.practice-mode--forest .practice-mode__copy small { color: rgba(243, 247, 236, .66); }
-
 .practice-mode__arrow { flex: 0 0 auto; color: var(--faint); }
 .practice-mode--forest .practice-mode__arrow { color: var(--lime); }
 
@@ -1993,19 +1986,6 @@
 
 .account-card .card-head { align-items: center; }
 
-.account-card__note {
-  display: flex;
-  gap: 8px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  font-size: 9.5px;
-  line-height: 1.55;
-  color: var(--faint);
-}
-
-.account-card__note svg { flex: 0 0 auto; color: var(--sage); }
-
 .snapshot-card { padding: 22px 24px; }
 
 .snapshot-card__rows {
@@ -2169,7 +2149,7 @@
 }
 
 .config-notice b { display: block; font-size: 11.5px; color: var(--gold-ink); }
-.config-notice p { margin-top: 4px; font-size: 10.5px; line-height: 1.6; color: #7A5C22; }
+
 
 .auth-form {
   display: flex;
@@ -2252,13 +2232,6 @@
   color: var(--forest);
   text-decoration: underline;
   text-underline-offset: 2px;
-}
-
-.auth-footnote {
-  font-size: 9.5px;
-  line-height: 1.55;
-  color: var(--faint);
-  text-align: center;
 }
 
 /* ---------------------------------------------------------------- footer -- */

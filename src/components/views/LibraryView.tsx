@@ -230,7 +230,7 @@ export function LibraryView(props: Props) {
                     rows={3}
                     value={notes}
                     onChange={(event) => props.onNote(event.target.value)}
-                    placeholder="Điều gì bạn muốn nhớ lâu hơn?"
+                    aria-label="Ghi chú của bạn"
                   />
                 </section>
 
@@ -256,7 +256,6 @@ export function LibraryView(props: Props) {
               <div className="empty-state">
                 <Icon name="help" size={22} />
                 <b>Bài phụ lục là tài liệu tra cứu</b>
-                <p>Phần này tổng hợp thuật ngữ, chưa có nhiệm vụ thực địa.</p>
               </div>
             )}
           </article>
