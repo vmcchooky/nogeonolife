@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Be_Vietnam_Pro, Newsreader } from "next/font/google";
+import { SN_Pro } from "next/font/google";
 /* Styles are split by layer; import order IS the cascade order — tokens
    first (all colour decisions live there), responsive overrides last. */
 import "./styles/tokens.css";
@@ -9,18 +9,14 @@ import "./styles/atlas-home.css";
 import "./styles/study.css";
 import "./styles/responsive.css";
 
-const bodyFont = Be_Vietnam_Pro({
+/* One family everywhere: SN Pro (Supernotes, OFL) — a rounded humanist
+   sans with a dedicated Vietnamese subset. --sans and --serif in
+   tokens.css both resolve to it, so headings and body share one voice. */
+const appFont = SN_Pro({
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-body",
-  display: "swap",
-});
-
-const displayFont = Newsreader({
-  subsets: ["latin", "vietnamese"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-display",
+  variable: "--font-sn",
   display: "swap",
 });
 
@@ -41,7 +37,7 @@ const themeInit = `(function(){try{var t=localStorage.getItem("ngnl-theme");if(t
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="vi" className={`${bodyFont.variable} ${displayFont.variable}`} suppressHydrationWarning>
+    <html lang="vi" className={appFont.variable} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         {children}

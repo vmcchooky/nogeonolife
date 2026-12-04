@@ -48,8 +48,10 @@
   --radius-sm: 12px;
   --radius: 22px;
   --radius-lg: 32px;
-  --sans: var(--font-body), "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --serif: var(--font-display), "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: var(--font-sn), "SN Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Display type is SN Pro too — the family carries the headings now;
+     the --serif name stays so component sheets need no churn. */
+  --serif: var(--font-sn), "SN Pro", ui-sans-serif, system-ui, sans-serif;
 }
 
 /* ==========================================================================
