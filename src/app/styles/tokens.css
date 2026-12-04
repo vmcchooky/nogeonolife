@@ -60,9 +60,33 @@
   --shadow-sm: 0 2px 10px rgba(17, 20, 28, .05);
   --shadow: 0 26px 60px -40px rgba(17, 20, 28, .38);
   --shadow-lift: 0 20px 40px -28px rgba(17, 20, 28, .3);
-  --radius-sm: 12px;
+  /* Radius scale. --radius (22) and --radius-lg (32) predate the scale and
+     keep their values; every literal radius in the component sheets now
+     resolves to one of these steps. */
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
   --radius: 22px;
+  --radius-xl: 26px;
   --radius-lg: 32px;
+  --radius-pill: 999px;
+  /* Type scale: 6 UI steps with an 11px floor for real text, plus 2 sizes
+     reserved for lettering inside graphics (stamps, map labels, pins).
+     Every font-size in the component sheets resolves to one of these. */
+  --fs-graphic-s: 8px;
+  --fs-graphic: 9.5px;
+  --fs-micro: 11px;
+  --fs-small: 12.5px;
+  --fs-body: 14px;
+  --fs-lead: 16px;
+  --fs-title: 20px;
+  --fs-display: 26px;
+  /* Light text on dark surfaces (hero, rail, dark cards) — one token
+     instead of the #F4F6F9 / #FFFFFF / #F2F4F8 literals it replaces. */
+  --ink-invert: #F4F6F9;
+  /* "Done" green ink for small status text; the dark value is the bright
+     success green, so done pills/tags need no per-theme override. */
+  --done-ink: #14532D;
   --sans: var(--font-sn), "SN Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Display headings are Fraunces; the --serif name stays so component
      sheets need no churn. Body/UI text stays SN Pro via --sans. */
@@ -99,6 +123,7 @@
   --coral: #FF9DB1;
   --coral-soft: #3A1220;
   --accent-ground: #E8EBF4;
+  --done-ink: #7EE2A8;
   --shadow-sm: 0 2px 10px rgba(0, 0, 0, .35);
   --shadow: 0 26px 60px -40px rgba(0, 0, 0, .8);
   --shadow-lift: 0 20px 40px -28px rgba(0, 0, 0, .65);
@@ -181,12 +206,6 @@
    colour. */
 [data-theme="dark"] .topbar { background: rgba(11, 13, 20, .86); }
 [data-theme="dark"] .mobile-nav { background: rgba(11, 13, 20, .94); }
-
-/* Success-tinted small text (done pill, "Nhận biết" tag) takes MoonStorm's
-   dark success green at night; the light-theme ink (#14532D) would sink
-   into the dark soft surface. */
-[data-theme="dark"] .pill--done,
-[data-theme="dark"] .tag--nhan-biet { color: #7EE2A8; }
 
 /* The keyboard focus ring must stay visible on the dark ground, and the
    outline button's hover wash must not lift it to mid-grey behind pale
