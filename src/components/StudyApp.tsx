@@ -42,6 +42,7 @@ function makeAttempt(values: Omit<Attempt, "id" | "date">): Attempt {
 }
 
 export function StudyApp() {
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [page, setPage] = useState<Page>("home");
   const [progress, setProgress] = useState<StudentProgress>(emptyProgress());
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -84,6 +85,30 @@ export function StudyApp() {
     if (fresh.length) notify(`Mở khoá thành tựu: ${fresh[0].title}`, "award");
     return fresh.length > 0;
   }, [notify, progress]);
+
+  /* theme: the inline script in the root layout sets data-theme before
+     paint; here we only mirror it into state (one frame later, so the
+     first render matches the prerendered HTML) and persist the toggle. */
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((previous) => {
+      const next = previous === "dark" ? "light" : "dark";
+      if (next === "dark") document.documentElement.dataset.theme = "dark";
+      else delete document.documentElement.dataset.theme;
+      try {
+        localStorage.setItem("ngnl-theme", next);
+      } catch {
+        /* storage unavailable — the choice lasts for this session only */
+      }
+      return next;
+    });
+  }, []);
 
   /* deep links: /#journey, /#library, /#practice, /#profile */
   useEffect(() => {
@@ -373,6 +398,14 @@ export function StudyApp() {
           </div>
           <div className="topbar__actions">
             <span className="xp-pill"><Icon name="star" size={13} filled /> <b>{stats.xp}</b> XP</span>
+            <button
+              className="theme-toggle"
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Chuyển sang nền sáng" : "Chuyển sang nền tối để học đêm"}
+            >
+              <Icon name={theme === "dark" ? "sun" : "moon"} size={15} />
+            </button>
             <button className="top-avatar" type="button" onClick={() => navigate("profile")} aria-label="Mở hồ sơ">
               {(profile?.displayName ?? "N").slice(0, 1).toLocaleUpperCase("vi")}
             </button>

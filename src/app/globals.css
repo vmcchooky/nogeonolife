@@ -41,6 +41,110 @@
   --serif: var(--font-display), "Newsreader", Georgia, "Times New Roman", serif;
 }
 
+/* ==========================================================================
+   Night study: the same field atlas after dark — paper becomes deep forest
+   ink, print becomes paper. Brand greens (--forest, --lime) stay; only the
+   paper/ink tokens flip. Set as data-theme="dark" on <html> by the layout's
+   inline script (saved choice, else the system preference).
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0A1F17;
+  --paper-2: #11291E;
+  --surface: #122A20;
+  --surface-2: #183526;
+  --ink: #F1EEE0;
+  --ink-2: #D7DBCB;
+  --muted: #A9BBA9;
+  --faint: #8CA48F;
+  --line: #224233;
+  --line-strong: #30553F;
+  --forest-soft: #1D4030;
+  --lime-soft: #2C4218;
+  --lime-ink: #CFE98A;
+  --gold: #D9A84E;
+  --gold-ink: #EAC987;
+  --gold-soft: #38301B;
+  --coral: #E08A63;
+  --coral-soft: #3E261B;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, .35);
+  --shadow: 0 26px 60px -40px rgba(0, 0, 0, .8);
+  --shadow-lift: 0 20px 40px -28px rgba(0, 0, 0, .65);
+}
+
+/* --forest is a background green; where components use it as small text or
+   an icon stroke it would sink into the dark paper, so those spots take a
+   pale forest tint instead. (Marks printed on lime keep the deep green.) */
+[data-theme="dark"] :is(
+  .side-link.is-active em,
+  .button--outline:hover,
+  .icon-text:hover,
+  .text-link,
+  .stamp.is-stamped,
+  .atlas__pin,
+  .atlas__pin-dot,
+  .atlas__pin.is-active .atlas__pin-label b,
+  .next-card__foot svg,
+  .region-row__index.is-done,
+  .region-row.is-active .region-row__index.is-done,
+  .route-stop__dot.is-done,
+  .segmented button.is-active,
+  .segmented button.is-active span,
+  .lesson-link.is-done .lesson-link__num,
+  .lesson-link.is-active.is-done .lesson-link__num,
+  .tabs button.is-active,
+  .rich li::marker,
+  .rich a,
+  .option.is-correct > svg,
+  .formula-link.is-active > span,
+  .formula-letter,
+  .practice-mode__icon,
+  .true-false__choice:hover:not(:disabled),
+  .true-false__row.is-correct .true-false__truth,
+  .achievement-tile__date b,
+  .auth-switch button,
+  .mobile-nav button.is-active,
+  .theme-toggle:hover
+) { color: #93C7A4; }
+
+[data-theme="dark"] .profile-mini .avatar { background: var(--surface-2); color: #93C7A4; }
+
+/* The atlas keeps its paper-map feel as a dimmed inset; its HTML legend and
+   labels sit on the frame, so the frame itself goes dark. */
+[data-theme="dark"] .atlas__frame {
+  background: linear-gradient(180deg, #173528, #122A20);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .atlas__land { opacity: .45; }
+
+[data-theme="dark"] .atlas__pin-dot { border-color: #93C7A4; }
+
+[data-theme="dark"] .atlas__pin-label {
+  background: rgba(18, 42, 32, .92);
+  border-color: var(--line);
+}
+
+/* The result stamp prints in lime ink at night. */
+[data-theme="dark"] .result-stamp {
+  border-color: rgba(216, 242, 107, .45);
+  color: var(--lime);
+}
+
+[data-theme="dark"] .result-stamp::before { border-color: rgba(216, 242, 107, .35); }
+
+[data-theme="dark"] .feedback.is-correct { border-color: #476B3C; }
+[data-theme="dark"] .feedback.is-wrong { border-color: #71452F; }
+[data-theme="dark"] .review-row.is-correct { border-color: #3D5C33; }
+[data-theme="dark"] .review-row.is-wrong { border-color: #66402C; }
+
+/* The two chrome bars use hard-coded paper tints; flip them to ink tints,
+   and lift the progress track off the card with the line colour. */
+[data-theme="dark"] .topbar { background: rgba(10, 31, 23, .86); }
+[data-theme="dark"] .mobile-nav { background: rgba(13, 36, 26, .94); }
+[data-theme="dark"] .meter { background: var(--line); }
+
 html {
   min-height: 100%;
   scroll-behavior: smooth;
@@ -496,6 +600,28 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* 32px visual, 44px finger target. */
 .top-avatar::after {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  content: "";
+}
+
+.theme-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  transition: color .16s ease, border-color .16s ease;
+}
+
+.theme-toggle:hover { color: var(--forest); border-color: var(--line-strong); }
+
+.theme-toggle::after {
   position: absolute;
   inset: -6px;
   border-radius: 50%;

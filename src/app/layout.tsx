@@ -29,10 +29,17 @@ export const viewport: Viewport = {
   themeColor: "#0F3A2E",
 };
 
+/* Runs before the app paints: applies the saved theme (or the system
+   preference on first visit) so there is no light flash at night. */
+const themeInit = `(function(){try{var t=localStorage.getItem("ngnl-theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.dataset.theme="dark";}}catch(e){}})();`;
+
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="vi" className={`${bodyFont.variable} ${displayFont.variable}`}>
-      <body>{children}</body>
+    <html lang="vi" className={`${bodyFont.variable} ${displayFont.variable}`} suppressHydrationWarning>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        {children}
+      </body>
     </html>
   );
 }
