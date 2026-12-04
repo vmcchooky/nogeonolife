@@ -2586,6 +2586,33 @@ h1, h2, h3 { text-wrap: balance; }
 
 .option:disabled { opacity: 1; cursor: default; }
 
+/* Answer feedback motion: a correct answer lands like a stamp, a wrong one
+   nudges sideways. Transform/opacity only, so it stays cheap on phones; the
+   global prefers-reduced-motion block at the end of this file stills it. */
+@keyframes stamp-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.025); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  55% { transform: translateX(3px); }
+  80% { transform: translateX(-1px); }
+}
+
+.option.is-correct,
+.true-false__row.is-correct { animation: stamp-pop .32s cubic-bezier(.2, 1.4, .4, 1); }
+
+.option.is-wrong,
+.true-false__row.is-wrong { animation: shake-x .3s ease; }
+
+@keyframes feedback-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .feedback {
   display: flex;
   flex-direction: column;
@@ -2594,6 +2621,7 @@ h1, h2, h3 { text-wrap: balance; }
   border-radius: 14px;
   background: var(--surface-2);
   border: 1px solid var(--line);
+  animation: feedback-in .28s ease both;
 }
 
 .feedback.is-correct {
@@ -3377,6 +3405,7 @@ h1, h2, h3 { text-wrap: balance; }
 /* ---------------------------------------------------------------- results -- */
 
 .result-hero {
+  position: relative;
   display: grid;
   grid-template-columns: 190px minmax(0, 1fr);
   gap: 36px;
@@ -3442,6 +3471,52 @@ h1, h2, h3 { text-wrap: balance; }
   font-weight: 600;
 }
 
+/* Passport stamp on the result card: pressed in once, then still. */
+@keyframes stamp-in {
+  from { opacity: 0; transform: rotate(-9deg) scale(1.7); }
+  to { opacity: .85; transform: rotate(-9deg) scale(1); }
+}
+
+.result-stamp {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1px;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 2px solid rgba(15, 58, 46, .55);
+  color: var(--forest);
+  opacity: .85;
+  transform: rotate(-9deg);
+  pointer-events: none;
+  animation: stamp-in .38s cubic-bezier(.2, 1.6, .4, 1) .12s both;
+}
+
+.result-stamp::before {
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 58, 46, .4);
+  content: "";
+}
+
+.result-stamp span {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.result-stamp small {
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
 .result-hero__copy h1 { margin: 8px 0 8px; font-size: clamp(1.8rem, 2.8vw, 2.3rem); }
 
 .result-hero__copy > p { font-size: 14px; color: var(--muted); max-width: 52ch; }
@@ -3499,6 +3574,7 @@ h1, h2, h3 { text-wrap: balance; }
   border-radius: 13px;
   background: var(--surface-2);
   border: 1px solid var(--line);
+  animation: rise-in .3s ease both;
 }
 
 .review-row.is-correct { background: rgba(216, 242, 107, .08); border-color: #E0E8CB; }
@@ -4381,6 +4457,8 @@ h1, h2, h3 { text-wrap: balance; }
   .data-table th, .data-table td { padding: 7px 10px; font-size: 10.5px; }
 
   .result-hero { padding: 26px 18px; }
+  .result-stamp { top: 12px; right: 12px; width: 70px; height: 70px; }
+  .result-stamp span { font-size: 16px; }
   .score-dial { width: 124px; height: 124px; }
   .score-dial strong { font-size: 2.4rem; }
   .result-hero__stats { gap: 20px; flex-wrap: wrap; }
