@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { SN_Pro } from "next/font/google";
+import { Fraunces, SN_Pro } from "next/font/google";
 /* Styles are split by layer; import order IS the cascade order — tokens
    first (all colour decisions live there), responsive overrides last. */
 import "./styles/tokens.css";
@@ -9,14 +9,22 @@ import "./styles/atlas-home.css";
 import "./styles/study.css";
 import "./styles/responsive.css";
 
-/* One family everywhere: SN Pro (Supernotes, OFL) — a rounded humanist
-   sans with a dedicated Vietnamese subset. --sans and --serif in
-   tokens.css both resolve to it, so headings and body share one voice. */
+/* Two voices: SN Pro (Supernotes, OFL) carries body/UI text — a rounded
+   humanist sans with a dedicated Vietnamese subset — while Fraunces
+   (OFL) takes the big display headings via --serif in tokens.css. */
 const appFont = SN_Pro({
   subsets: ["latin", "vietnamese"],
   weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-sn",
+  display: "swap",
+});
+
+const displayFont = Fraunces({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -37,7 +45,7 @@ const themeInit = `(function(){try{var t=localStorage.getItem("ngnl-theme");if(t
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="vi" className={appFont.variable} suppressHydrationWarning>
+    <html lang="vi" className={`${appFont.variable} ${displayFont.variable}`} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         {children}

@@ -49,9 +49,9 @@
   --radius: 22px;
   --radius-lg: 32px;
   --sans: var(--font-sn), "SN Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* Display type is SN Pro too — the family carries the headings now;
-     the --serif name stays so component sheets need no churn. */
-  --serif: var(--font-sn), "SN Pro", ui-sans-serif, system-ui, sans-serif;
+  /* Display headings are Fraunces; the --serif name stays so component
+     sheets need no churn. Body/UI text stays SN Pro via --sans. */
+  --serif: var(--font-display), "Fraunces", Georgia, "Times New Roman", serif;
 }
 
 /* ==========================================================================
