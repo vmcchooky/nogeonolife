@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Icon, type IconName } from "@/components/Icon";
 import { StatusGlyph } from "@/components/StatusGlyph";
 import { AuthDialog } from "@/components/AuthDialog";
@@ -58,9 +58,9 @@ export function StudyApp() {
   const [missionChoice, setMissionChoice] = useState<number | null>(null);
   const [missionSubmitted, setMissionSubmitted] = useState(false);
   const [toast, setToast] = useState<{ text: string; tone: "default" | "award" } | null>(null);
+  const toastTimer = useRef<number | undefined>(undefined);
   const [syncError, setSyncError] = useState(false);
   const [practiceRequest, setPracticeRequest] = useState<PracticeRequest | null>(null);
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const stats = useMemo(() => (ready ? getStudyStats(progress) : null), [ready, progress]);
   const currentLesson = lessonById.get(selectedLessonId) ?? lessons[0];
@@ -71,7 +71,8 @@ export function StudyApp() {
 
   const notify = useCallback((text: string, tone: "default" | "award" = "default") => {
     setToast({ text, tone });
-    window.setTimeout(() => setToast(null), 3200);
+    window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(null), 3200);
   }, []);
 
   /**
@@ -213,7 +214,6 @@ export function StudyApp() {
 
   function navigate(next: Page) {
     setPage(next);
-    setMobileNavOpen(false);
     if (typeof window !== "undefined") {
       const hash = next === "home" ? window.location.pathname : `#${next}`;
       window.history.replaceState(null, "", hash);
@@ -343,7 +343,7 @@ export function StudyApp() {
 
   return (
     <div className="app">
-      <aside className={`sidebar ${mobileNavOpen ? "is-open" : ""}`}>
+      <aside className="sidebar">
         <button className="brand" type="button" onClick={() => navigate("home")}>
           <span className="brand__mark" aria-hidden="true"><Icon name="compass" size={21} strokeWidth={2.1} /></span>
           <span className="brand__word">
@@ -386,8 +386,6 @@ export function StudyApp() {
           </div>
         </div>
       </aside>
-
-      {mobileNavOpen && <button className="scrim" type="button" aria-label="Đóng menu" onClick={() => setMobileNavOpen(false)} />}
 
       <main className="main">
         <header className="topbar">
