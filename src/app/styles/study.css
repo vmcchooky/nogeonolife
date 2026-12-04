@@ -1212,7 +1212,7 @@
 }
 
 .quiz-progress span.is-done { background: var(--forest); }
-.quiz-progress span.is-now { background: var(--lime); }
+.quiz-progress span.is-now { background: var(--accent-ground); }
 
 .quiz-card {
   display: flex;
