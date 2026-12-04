@@ -1,0 +1,43 @@
+import { NextResponse } from "next/server";
+import { createSupabaseServerClient, isCloudConfigured } from "@/lib/supabase/server";
+import { emptyProgress } from "@/lib/progress";
+import type { StudentProgress } from "@/lib/types";
+
+function validProgress(value: unknown): value is StudentProgress {
+  if (!value || typeof value !== "object") return false;
+  const p = value as Partial<StudentProgress>;
+  return p.version === 1
+    && Array.isArray(p.completedLessons)
+    && Array.isArray(p.attempts)
+    && Array.isArray(p.studyDays)
+    && p.notes !== null && typeof p.notes === "object"
+    && p.highlights !== null && typeof p.highlights === "object"
+    && p.achievementUnlocks !== null && typeof p.achievementUnlocks === "object"
+    && JSON.stringify(value).length <= 300_000;
+}
+
+export async function GET() {
+  if (!isCloudConfigured()) return NextResponse.json({ configured: false, progress: null });
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return NextResponse.json({ configured: false, progress: null });
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return NextResponse.json({ configured: true, progress: null }, { status: 401 });
+  const { data, error } = await supabase.from("student_progress").select("payload").eq("user_id", user.id).maybeSingle();
+  if (error) return NextResponse.json({ error: "Chưa tải được tiến độ." }, { status: 503 });
+  return NextResponse.json({ configured: true, progress: data?.payload ?? emptyProgress() });
+}
+
+export async function PUT(request: Request) {
+  if (!isCloudConfigured()) return NextResponse.json({ configured: false }, { status: 503 });
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) return NextResponse.json({ error: "Tài khoản trực tuyến chưa được cấu hình." }, { status: 503 });
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return NextResponse.json({ error: "Hãy đăng nhập để đồng bộ tiến độ." }, { status: 401 });
+  let body: { progress?: unknown };
+  try { body = await request.json(); } catch { return NextResponse.json({ error: "Dữ liệu tiến độ chưa hợp lệ." }, { status: 400 }); }
+  if (!validProgress(body.progress)) return NextResponse.json({ error: "Dữ liệu tiến độ chưa hợp lệ." }, { status: 400 });
+  const { error } = await supabase.from("student_progress").upsert({ user_id: user.id, payload: body.progress, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+  if (error) return NextResponse.json({ error: "Chưa lưu được tiến độ." }, { status: 503 });
+  return NextResponse.json({ ok: true });
+}
+

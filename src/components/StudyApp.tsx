@@ -1,0 +1,490 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Icon, type IconName } from "@/components/Icon";
+import { StatusGlyph } from "@/components/StatusGlyph";
+import { AuthDialog } from "@/components/AuthDialog";
+import { HomeView } from "@/components/views/HomeView";
+import { JourneyView } from "@/components/views/JourneyView";
+import { LibraryView } from "@/components/views/LibraryView";
+import { PracticeView, type PracticeRequest } from "@/components/views/PracticeView";
+import { ProfileView } from "@/components/views/ProfileView";
+import { lessonById, lessons, regionById, regionByLesson, regions } from "@/lib/content";
+import { missionByLesson } from "@/lib/missions";
+import {
+  achievementDefinitions, completeLesson, emptyProgress, getStudyStats,
+  LOCAL_PROGRESS_KEY, logActivity, markAchievementsSeen, newestUnlocks, normalizeProgress,
+  recordAttempt, updateHighlights, updateNote,
+} from "@/lib/progress";
+import type { Attempt, Mission, PracticeRecord, Profile, Region, StudentProgress } from "@/lib/types";
+
+type Page = "home" | "journey" | "library" | "practice" | "profile";
+type LibraryTab = "lessons" | "formulas";
+type LessonMode = "read" | "mission";
+
+const navItems: { id: Page; label: string; short: string; icon: IconName }[] = [
+  { id: "home", label: "Tổng quan", short: "Nhà", icon: "home" },
+  { id: "journey", label: "Hành trình", short: "Bản đồ", icon: "map" },
+  { id: "library", label: "Bài học", short: "Bài học", icon: "book-open" },
+  { id: "practice", label: "Luyện tập", short: "Luyện", icon: "target" },
+];
+
+const pageCopy: Record<Page, { eyebrow: string; title: string }> = {
+  home: { eyebrow: "Không gian học", title: "Tổng quan hành trình" },
+  journey: { eyebrow: "Tập bản đồ của bạn", title: "Hành trình tám vùng" },
+  library: { eyebrow: "Tủ sách Địa lí", title: "Bài học & công thức" },
+  practice: { eyebrow: "Thực địa & luyện tập", title: "Phòng luyện" },
+  profile: { eyebrow: "Hồ sơ cá nhân", title: "Dấu mốc của bạn" },
+};
+
+function makeAttempt(values: Omit<Attempt, "id" | "date">): Attempt {
+  return { ...values, id: crypto.randomUUID(), date: new Date().toISOString() };
+}
+
+export function StudyApp() {
+  const [page, setPage] = useState<Page>("home");
+  const [progress, setProgress] = useState<StudentProgress>(emptyProgress());
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [cloudConfigured, setCloudConfigured] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [selectedRegionId, setSelectedRegionId] = useState(regions[0].id);
+  const [selectedLessonId, setSelectedLessonId] = useState(lessons[0].id);
+  const [libraryTab, setLibraryTab] = useState<LibraryTab>("lessons");
+  const [formulaIndex, setFormulaIndex] = useState(0);
+  const [searchText, setSearchText] = useState("");
+  const [lessonMode, setLessonMode] = useState<LessonMode>("read");
+  const [missionChoice, setMissionChoice] = useState<number | null>(null);
+  const [missionSubmitted, setMissionSubmitted] = useState(false);
+  const [toast, setToast] = useState<{ text: string; tone: "default" | "award" } | null>(null);
+  const [syncError, setSyncError] = useState(false);
+  const [practiceRequest, setPracticeRequest] = useState<PracticeRequest | null>(null);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+  const stats = useMemo(() => (ready ? getStudyStats(progress) : null), [ready, progress]);
+  const currentLesson = lessonById.get(selectedLessonId) ?? lessons[0];
+  const currentRegion = regionByLesson.get(selectedLessonId) ?? regionById.get(selectedRegionId) ?? regions[0];
+  const currentMission = missionByLesson.get(selectedLessonId);
+  const selectedRegion = regionById.get(selectedRegionId) ?? regions[0];
+  const pageInfo = pageCopy[page];
+
+  const notify = useCallback((text: string, tone: "default" | "award" = "default") => {
+    setToast({ text, tone });
+    window.setTimeout(() => setToast(null), 3200);
+  }, []);
+
+  /**
+   * Áp dụng một thay đổi tiến độ, đánh dấu thành tựu vừa mở là đã xem và
+   * báo ngay tại hành động gây ra nó — không cần effect theo dõi state.
+   */
+  const applyProgress = useCallback((update: (current: StudentProgress) => StudentProgress) => {
+    const next = update(progress);
+    const fresh = newestUnlocks(next, progress.seenAchievements);
+    setProgress(fresh.length ? markAchievementsSeen(next, fresh.map((item) => item.id)) : next);
+    if (fresh.length) notify(`Mở khoá thành tựu: ${fresh[0].title}`, "award");
+    return fresh.length > 0;
+  }, [notify, progress]);
+
+  /* deep links: /#journey, /#library, /#practice, /#profile */
+  useEffect(() => {
+    const applyHash = () => {
+      const hash = window.location.hash.replace("#", "");
+      if (hash === "home" || hash === "journey" || hash === "library" || hash === "practice" || hash === "profile") {
+        setPage(hash);
+      }
+    };
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
+  }, []);
+
+  /* hydrate: local copy first, then cloud when available */
+  useEffect(() => {
+    let cancelled = false;
+    async function hydrate() {
+      let local = emptyProgress();
+      try {
+        const stored = localStorage.getItem(LOCAL_PROGRESS_KEY);
+        if (stored) local = normalizeProgress(JSON.parse(stored));
+      } catch { /* start a fresh journey when the browser copy is damaged */ }
+
+      try {
+        const response = await fetch("/api/auth/me", { cache: "no-store" });
+        const auth = await response.json();
+        if (cancelled) return;
+        setCloudConfigured(Boolean(auth.configured));
+        if (auth.profile) {
+          setProfile(auth.profile as Profile);
+          const saved = await fetch("/api/progress", { cache: "no-store" });
+          if (saved.ok) {
+            const cloud = await saved.json();
+            local = normalizeProgress(cloud.progress);
+          }
+        }
+      } catch { /* offline: the local copy is the source of truth */ }
+
+      if (cancelled) return;
+      const withSeen = markAchievementsSeen(local, Object.keys(local.achievementUnlocks));
+      setProgress(withSeen);
+      const firstOpen = lessons.find((lesson) => !withSeen.completedLessons.includes(lesson.id));
+      if (firstOpen) {
+        setSelectedLessonId(firstOpen.id);
+        setSelectedRegionId(regionByLesson.get(firstOpen.id)?.id ?? regions[0].id);
+      }
+      setReady(true);
+    }
+    void hydrate();
+    return () => { cancelled = true; };
+  }, []);
+
+  /* persist */
+  useEffect(() => {
+    if (!ready) return;
+    if (!profile) {
+      localStorage.setItem(LOCAL_PROGRESS_KEY, JSON.stringify(progress));
+      return;
+    }
+    const timer = window.setTimeout(async () => {
+      try {
+        const response = await fetch("/api/progress", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ progress }),
+        });
+        setSyncError(!response.ok);
+      } catch { setSyncError(true); }
+    }, 700);
+    return () => window.clearTimeout(timer);
+  }, [progress, profile, ready]);
+
+  /* one-shot icon motion: calm at rest, one physical cycle per pointer entry */
+  useEffect(() => {
+    if (typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timings = { x: 560, xy: 560, spin: 720, pop: 540 } as const;
+    const onPointerOver = (event: PointerEvent) => {
+      const target = event.target as Element | null;
+      const trigger = target?.closest("button, a, [role='button']");
+      if (!trigger) return;
+      const related = event.relatedTarget as Node | null;
+      if (related && trigger.contains(related)) return;
+      const icon = trigger.querySelector<SVGElement>("[data-icon-motion]");
+      const kind = icon?.dataset.iconMotion as keyof typeof timings | undefined;
+      if (!icon || !kind || icon.dataset.motionBusy) return;
+      icon.dataset.motionBusy = "1";
+      const frames: Keyframe[] =
+        kind === "spin"
+          ? [{ transform: "rotate(0deg)" }, { transform: "rotate(360deg)" }]
+          : kind === "pop"
+            ? [{ transform: "none" }, { transform: "scale(1.16)", offset: 0.45 }, { transform: "none" }]
+            : [{ transform: "none" }, { transform: kind === "xy" ? "translate(3px, -3px)" : "translateX(3px)", offset: 0.45 }, { transform: "none" }];
+      icon
+        .animate(frames, { duration: timings[kind], easing: "cubic-bezier(0.22, 1, 0.36, 1)" })
+        .finished.catch(() => undefined)
+        .finally(() => { delete icon.dataset.motionBusy; });
+    };
+    document.addEventListener("pointerover", onPointerOver);
+    return () => document.removeEventListener("pointerover", onPointerOver);
+  }, []);
+
+  function navigate(next: Page) {
+    setPage(next);
+    setMobileNavOpen(false);
+    if (typeof window !== "undefined") {
+      const hash = next === "home" ? window.location.pathname : `#${next}`;
+      window.history.replaceState(null, "", hash);
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function goToLesson(lessonId: number, mode: LessonMode = "read") {
+    setSelectedLessonId(lessonId);
+    setSelectedRegionId(regionByLesson.get(lessonId)?.id ?? regions[0].id);
+    setMissionChoice(null);
+    setMissionSubmitted(false);
+    setLessonMode(mode);
+    setLibraryTab("lessons");
+    navigate("library");
+  }
+
+  function selectRegion(region: Region) {
+    setSelectedRegionId(region.id);
+    const available = region.lessonIds.find((id) => lessonById.has(id));
+    if (available) {
+      setSelectedLessonId(available);
+      setMissionChoice(null);
+      setMissionSubmitted(false);
+    }
+  }
+
+  function openRegion(region: Region) {
+    selectRegion(region);
+    navigate("journey");
+  }
+
+  function openPractice(focus?: PracticeRequest["focus"], regionId?: string, lessonId?: number) {
+    setPracticeRequest(focus ? { focus, regionId, lessonId, nonce: Date.now() } : null);
+    navigate("practice");
+  }
+
+  function submitMission() {
+    if (!currentMission || missionChoice == null || missionSubmitted) return;
+    const correct = missionChoice === currentMission.answer;
+    notify(correct ? "+6 điểm khám phá cho nhiệm vụ chính xác." : "Đã lưu lượt này. Thử lại để cải thiện điểm.");
+    applyProgress((current) => logActivity(recordAttempt(current, makeAttempt({
+      kind: "mission",
+      lessonId: selectedLessonId,
+      topic: currentMission.regionLabel,
+      correct: correct ? 1 : 0,
+      total: 1,
+      score: correct ? 10 : 0,
+      answer: currentMission.options[missionChoice],
+      correctAnswer: currentMission.options[currentMission.answer],
+      question: currentMission.prompt,
+      explanation: currentMission.explanation,
+    })), 1));
+    setMissionSubmitted(true);
+  }
+
+  function finishPractice(records: PracticeRecord[], focus: PracticeRequest["focus"]) {
+    if (!records.length) return;
+    const correct = records.filter((record) => record.correct).length;
+    const focusTitle: Record<PracticeRequest["focus"], string> = {
+      mixed: "Lượt tổng hợp",
+      skills: "Kỹ năng tính toán",
+      data: "Đọc dữ liệu",
+      region: "Ôn theo chặng",
+    };
+    const wrongTopics = [...new Set(records.filter((record) => !record.correct).map((record) => record.question.topic))];
+    const attempt = makeAttempt({
+      kind: "quiz",
+      topic: focusTitle[focus],
+      correct,
+      total: records.length,
+      score: Math.round((correct / records.length) * 10 * 10) / 10,
+      question: `${records.length} câu · ${correct} câu chính xác`,
+      explanation: wrongTopics.length
+        ? `Nên xem lại: ${wrongTopics.slice(0, 3).join(" · ")}`
+        : "Đúng toàn bộ câu trong lượt luyện này.",
+    });
+    notify(`${focus === "region" ? "Lượt ôn chặng" : "Lượt luyện"} đã lưu · +${correct * 6} XP`);
+    applyProgress((current) => logActivity(recordAttempt(current, attempt), 1));
+  }
+
+  async function handleAuthSuccess(nextProfile: Profile) {
+    setCloudConfigured(true);
+    setSyncError(false);
+    try {
+      const response = await fetch("/api/progress", { cache: "no-store" });
+      if (response.ok) {
+        const body = await response.json();
+        const cloudProgress = normalizeProgress(body.progress);
+        const cloudHasData = cloudProgress.completedLessons.length || cloudProgress.attempts.length;
+        const localHasData = progress.completedLessons.length || progress.attempts.length;
+        if (cloudHasData) setProgress(markAchievementsSeen(cloudProgress, Object.keys(cloudProgress.achievementUnlocks)));
+        else if (localHasData) setProgress(progress);
+      }
+    } catch { setSyncError(true); }
+    setProfile(nextProfile);
+    notify(`Chào mừng, ${nextProfile.displayName}!`);
+  }
+
+  async function logOut() {
+    await fetch("/api/auth/logout", { method: "POST" }).catch(() => undefined);
+    setProfile(null);
+    setProgress(emptyProgress());
+    localStorage.removeItem(LOCAL_PROGRESS_KEY);
+    setPage("home");
+    notify("Đã đăng xuất.");
+  }
+
+  const nextLesson = useMemo(() => {
+    const incomplete = lessons.find((lesson) => !progress.completedLessons.includes(lesson.id));
+    return incomplete ?? lessons[0];
+  }, [progress.completedLessons]);
+
+  if (!ready || !stats) {
+    return (
+      <div className="boot">
+        <span className="boot__mark"><Icon name="compass" size={22} /></span>
+        <div>
+          <b>NOGEONOLIFE</b>
+          <span>Đang mở tập bản đồ…</span>
+        </div>
+      </div>
+    );
+  }
+
+  const completedPercent = Math.round((progress.completedLessons.length / lessons.length) * 100);
+
+  return (
+    <div className="app">
+      <aside className={`sidebar ${mobileNavOpen ? "is-open" : ""}`}>
+        <button className="brand" type="button" onClick={() => navigate("home")}>
+          <span className="brand__mark" aria-hidden="true"><Icon name="compass" size={21} strokeWidth={2.1} /></span>
+          <span className="brand__word">
+            NOGEONO<b>LIFE</b>
+            <small>HÀNH TRÌNH ĐỊA LÍ 11</small>
+          </span>
+        </button>
+
+        <nav className="side-nav" aria-label="Điều hướng chính">
+          {navItems.map(({ id, label, icon: iconName }) => (
+            <button key={id} className={`side-link ${page === id ? "is-active" : ""}`} type="button" onClick={() => { if (id === "practice") setPracticeRequest(null); navigate(id); }}>
+              <Icon name={iconName} size={17} />
+              <span>{label}</span>
+              {id === "journey" && <em>{stats.completedRegions}/{stats.totalRegions}</em>}
+              {id === "practice" && <em>{progress.attempts.length}</em>}
+            </button>
+          ))}
+        </nav>
+
+        <div className="side-progress">
+          <div className="side-progress__head">
+            <span>Hành trình</span>
+            <b>{progress.completedLessons.length}/{lessons.length} bài</b>
+          </div>
+          <div className="meter meter--dark"><i style={{ width: `${completedPercent}%` }} /></div>
+        </div>
+
+        <div className="sidebar__bottom">
+          <button className="profile-mini" type="button" onClick={() => navigate("profile")}>
+            <span className="avatar">{(profile?.displayName ?? "N").slice(0, 1).toLocaleUpperCase("vi")}</span>
+            <span className="profile-mini__copy">
+              <b>{profile?.displayName ?? "Nhà thám hiểm"}</b>
+              <small>{profile ? `@${profile.username}` : "Hồ sơ trên thiết bị này"}</small>
+            </span>
+            <Icon name="chevron-right" size={15} />
+          </button>
+          <div className="sync-note">
+            <StatusGlyph state={profile ? (syncError ? "warning" : "online") : "local"} />
+            {profile ? (syncError ? "Chưa đồng bộ được" : "Tiến độ đã lưu") : "Bản xem thử trên thiết bị"}
+          </div>
+        </div>
+      </aside>
+
+      {mobileNavOpen && <button className="scrim" type="button" aria-label="Đóng menu" onClick={() => setMobileNavOpen(false)} />}
+
+      <main className="main">
+        <header className="topbar">
+          <div className="topbar__crumb">
+            <span>NOGEONOLIFE</span>
+            <Icon name="chevron-right" size={12} />
+            <b>{pageInfo.title}</b>
+          </div>
+          <div className="topbar__actions">
+            <span className="xp-pill"><Icon name="star" size={13} filled /> <b>{stats.xp}</b> XP</span>
+            <button className="top-avatar" type="button" onClick={() => navigate("profile")} aria-label="Mở hồ sơ">
+              {(profile?.displayName ?? "N").slice(0, 1).toLocaleUpperCase("vi")}
+            </button>
+          </div>
+        </header>
+
+        <div className="content">
+          {page === "home" && (
+            <HomeView
+              progress={progress}
+              stats={stats}
+              nextLesson={nextLesson}
+              onContinue={() => goToLesson(nextLesson.id)}
+              onOpenJourney={() => navigate("journey")}
+              onOpenPractice={() => openPractice("mixed")}
+              onOpenRegion={openRegion}
+            />
+          )}
+
+          {page === "journey" && (
+            <JourneyView
+              progress={progress}
+              selectedRegionId={selectedRegion.id}
+              onSelectRegion={selectRegion}
+              onOpenLesson={goToLesson}
+              missionByLesson={missionByLesson as Map<number, Mission>}
+            />
+          )}
+
+          {page === "library" && (
+            <LibraryView
+              progress={progress}
+              selectedLessonId={currentLesson.id}
+              region={currentRegion}
+              search={searchText}
+              tab={libraryTab}
+              formulaIndex={formulaIndex}
+              lessonMode={lessonMode}
+              mission={currentMission}
+              missionChoice={missionChoice}
+              missionSubmitted={missionSubmitted}
+              onSelectLesson={(id) => { setSelectedLessonId(id); setLessonMode("read"); setMissionChoice(null); setMissionSubmitted(false); }}
+              onSearch={setSearchText}
+              onTab={setLibraryTab}
+              onFormula={setFormulaIndex}
+              onLessonMode={setLessonMode}
+              onChooseMission={(index) => {
+                if (index < 0) { setMissionChoice(null); setMissionSubmitted(false); }
+                else setMissionChoice(index);
+              }}
+              onSubmitMission={submitMission}
+              onCompleteLesson={() => {
+                const unlocked = applyProgress((current) => completeLesson(current, selectedLessonId));
+                if (!unlocked) notify("Con dấu mới đã được thêm vào hành trình.");
+              }}
+              onNote={(value) => setProgress((current) => updateNote(current, selectedLessonId, value))}
+              onAddHighlight={(text) => setProgress((current) => updateHighlights(current, selectedLessonId, [...(current.highlights[selectedLessonId] ?? []), text]))}
+              onRemoveHighlight={(text) => setProgress((current) => updateHighlights(current, selectedLessonId, (current.highlights[selectedLessonId] ?? []).filter((item) => item !== text)))}
+            />
+          )}
+
+          {page === "practice" && (
+            <PracticeView
+              key={practiceRequest?.nonce ?? "practice"}
+              progress={progress}
+              request={practiceRequest}
+              onFinish={finishPractice}
+              onGoHome={() => navigate("home")}
+              onOpenLesson={(id) => goToLesson(id)}
+            />
+          )}
+
+          {page === "profile" && (
+            <ProfileView
+              progress={progress}
+              stats={stats}
+              profile={profile}
+              configured={cloudConfigured}
+              onLogin={() => setAuthOpen(true)}
+              onLogout={logOut}
+            />
+          )}
+        </div>
+
+        <footer className="page-footer">
+          <span>NOGEONOLIFE · Địa lí 11 · Kết nối tri thức</span>
+        </footer>
+      </main>
+
+      <nav className="mobile-nav" aria-label="Điều hướng trên điện thoại">
+        {navItems.map(({ id, short, icon: iconName }) => (
+          <button key={id} className={page === id ? "is-active" : ""} type="button" onClick={() => { if (id === "practice") setPracticeRequest(null); navigate(id); }} aria-current={page === id ? "page" : undefined}>
+            <Icon name={iconName} size={18} />
+            <span>{short}</span>
+          </button>
+        ))}
+        <button className={page === "profile" ? "is-active" : ""} type="button" onClick={() => navigate("profile")} aria-current={page === "profile" ? "page" : undefined}>
+          <Icon name="user" size={18} />
+          <span>Hồ sơ</span>
+        </button>
+      </nav>
+
+      <AuthDialog open={authOpen} configured={cloudConfigured} onClose={() => setAuthOpen(false)} onSuccess={handleAuthSuccess} />
+
+      <div className={`toast ${toast ? "is-visible" : ""} ${toast?.tone === "award" ? "toast--award" : ""}`} role="status" aria-live="polite">
+        <Icon name={toast?.tone === "award" ? "trophy" : "flame"} size={16} />
+        <span>{toast?.text ?? ""}</span>
+      </div>
+
+      <span className="sr-only" aria-live="polite">
+        {achievementDefinitions.length} thành tựu trong bộ sưu tập.
+      </span>
+    </div>
+  );
+}

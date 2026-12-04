@@ -1,0 +1,962 @@
+[
+  {
+    "id": "skill-math-01",
+    "lessonId": null,
+    "topic": "Kĩ năng tính toán địa lí",
+    "objective": "Chọn công thức phù hợp, tính toán và ghi đúng đơn vị.",
+    "difficulty": "van-dung",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · kĩ năng xử lí số liệu",
+    "reviewStatus": "published",
+    "explanation": "Mật độ = 6 300 000 ÷ 210 000 = 30 người/km².",
+    "type": "numeric",
+    "prompt": "Một vùng có 6,3 triệu người và diện tích 210 nghìn km². Tính mật độ dân số.",
+    "expected": 30,
+    "tolerance": 0,
+    "unit": "người/km²"
+  },
+  {
+    "id": "skill-math-02",
+    "lessonId": null,
+    "topic": "Kĩ năng tính toán địa lí",
+    "objective": "Chọn công thức phù hợp, tính toán và ghi đúng đơn vị.",
+    "difficulty": "van-dung",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · kĩ năng xử lí số liệu",
+    "reviewStatus": "published",
+    "explanation": "Mật độ = 18 000 000 ÷ 450 000 = 40 người/km².",
+    "type": "numeric",
+    "prompt": "Một nước có 18 triệu dân trên 450 nghìn km². Tính mật độ dân số.",
+    "expected": 40,
+    "tolerance": 0,
+    "unit": "người/km²"
+  },
+  {
+    "id": "skill-math-03",
+    "lessonId": null,
+    "topic": "Kĩ năng tính toán địa lí",
+    "objective": "Chọn công thức phù hợp, tính toán và ghi đúng đơn vị.",
+    "difficulty": "van-dung",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · kĩ năng xử lí số liệu",
+    "reviewStatus": "published",
+    "explanation": "Mật độ = 72 ÷ 1,8 = 40 người/km² (cùng đơn vị triệu).",
+    "type": "numeric",
+    "prompt": "Dân số một nước là 72 triệu người, diện tích 1,8 triệu km². Mật độ dân số là bao nhiêu?",
+    "expected": 40,
+    "tolerance": 0,
+    "unit": "người/km²"
+  },
+  {
+    "id": "skill-math-04",
+    "lessonId": null,
+    "topic": "Kĩ năng tính toán địa lí",
+    "objective": "Chọn công thức phù hợp, tính toán và ghi đúng đơn vị.",
+    "difficulty": "van-dung",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · kĩ năng xử lí số liệu",
+    "reviewStatus": "published",
+    "explanation": "Đổi cùng đơn vị: 15 000 000 ÷ 300 000 = 50 người/km².",
+    "type": "numeric",
+    "prompt": "Một vùng có 15 triệu dân và diện tích 300 nghìn km². Tính mật độ dân số.",
+    "expected": 50,
+    "tolerance": 0,
+    "unit": "người/km²"
+  },
+  {
+    "id": "skill-math-05",
+    "lessonId": null,
+    "topic": "Kĩ năng tính toán địa lí",
+    "objective": "Chọn công thức phù hợp, tính toán và ghi đúng đơn vị.",
+    "difficulty": "van-dung",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · kĩ năng xử lí số liệu",
+    "reviewStatus": "published",
+    "explanation": "Mật độ = 96 000 000 ÷ 640 000 = 150 người/km².",
+    "type": "numeric",
+    "prompt": "Một nước có 96 triệu dân trên diện tích 640 nghìn km². Mật độ dân số là bao nhiêu?",
+    "expected": 150,
+    "tolerance": 0,
+    "unit": "người/km²"
+  },
+  {
+    "id": "skill-math-06",
+    "lessonId": null,
+    "topic": "Kĩ năng tính toán địa lí",
+    "objective": "Chọn công thức phù hợp, tính toán và ghi đúng đơn vị.",
+    "difficulty": "van-dung",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · kĩ năng xử lí số liệu",
+    "reviewStatus": "published",
+    "explanation": "840 tỉ ÷ 70 triệu = 12 000 USD/người, tức 12 nghìn USD/người.",
+    "type": "numeric",
+    "prompt": "GDP là 840 tỉ USD, dân số 70 triệu người. Tính GDP bình quân đầu người theo nghìn USD.",
+    "expected": 12,
+    "tolerance": 0,
+    "unit": "nghìn USD/người"
+  },
+  {
+    "id": "skill-math-07",
+    "lessonId": null,
+    "topic": "Kĩ năng tính toán địa lí",
+    "objective": "Chọn công thức phù hợp, tính toán và ghi đúng đơn vị.",
+    "difficulty": "van-dung",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · kĩ năng xử lí số liệu",
+    "reviewStatus": "published",
+    "explanation": "Cán cân = xuất khẩu − nhập khẩu = 360 − 300 = +60 tỉ USD.",
+    "type": "numeric",
+    "prompt": "Xuất khẩu đạt 360 tỉ USD, nhập khẩu 300 tỉ USD. Tính cán cân thương mại.",
+    "expected": 60,
+    "tolerance": 0,
+    "unit": "tỉ USD (xuất siêu)"
+  },
+  {
+    "id": "skill-math-08",
+    "lessonId": null,
+    "topic": "Kĩ năng tính toán địa lí",
+    "objective": "Chọn công thức phù hợp, tính toán và ghi đúng đơn vị.",
+    "difficulty": "van-dung",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · kĩ năng xử lí số liệu",
+    "reviewStatus": "published",
+    "explanation": "Cán cân = 275 − 310 = −35 tỉ USD; số âm thể hiện nhập siêu.",
+    "type": "numeric",
+    "prompt": "Xuất khẩu là 275 tỉ USD, nhập khẩu 310 tỉ USD. Cán cân thương mại bằng bao nhiêu?",
+    "expected": -35,
+    "tolerance": 0,
+    "unit": "tỉ USD (nhập siêu)"
+  },
+  {
+    "id": "skill-math-09",
+    "lessonId": null,
+    "topic": "Kĩ năng tính toán địa lí",
+    "objective": "Chọn công thức phù hợp, tính toán và ghi đúng đơn vị.",
+    "difficulty": "van-dung",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · kĩ năng xử lí số liệu",
+    "reviewStatus": "published",
+    "explanation": "Chỉ số = 100 ÷ 80 × 100 = 125%.",
+    "type": "numeric",
+    "prompt": "Sản lượng tăng từ 80 lên 100 triệu tấn. Tốc độ tăng trưởng định gốc (năm đầu = 100%) là bao nhiêu?",
+    "expected": 125,
+    "tolerance": 0,
+    "unit": "%"
+  },
+  {
+    "id": "skill-math-10",
+    "lessonId": null,
+    "topic": "Kĩ năng tính toán địa lí",
+    "objective": "Chọn công thức phù hợp, tính toán và ghi đúng đơn vị.",
+    "difficulty": "van-dung",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · kĩ năng xử lí số liệu",
+    "reviewStatus": "published",
+    "explanation": "Chỉ số = 300 ÷ 240 × 100 = 125%.",
+    "type": "numeric",
+    "prompt": "Kim ngạch tăng từ 240 lên 300 tỉ USD. Chỉ số phát triển định gốc bằng bao nhiêu?",
+    "expected": 125,
+    "tolerance": 0,
+    "unit": "%"
+  },
+  {
+    "id": "skill-math-11",
+    "lessonId": null,
+    "topic": "Kĩ năng tính toán địa lí",
+    "objective": "Chọn công thức phù hợp, tính toán và ghi đúng đơn vị.",
+    "difficulty": "van-dung",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · kĩ năng xử lí số liệu",
+    "reviewStatus": "published",
+    "explanation": "Giá trị = 2 500 × 18 ÷ 100 = 450 tỉ USD.",
+    "type": "numeric",
+    "prompt": "Nông nghiệp chiếm 18% GDP, GDP là 2 500 tỉ USD. Giá trị nông nghiệp là bao nhiêu?",
+    "expected": 450,
+    "tolerance": 0,
+    "unit": "tỉ USD"
+  },
+  {
+    "id": "skill-math-12",
+    "lessonId": null,
+    "topic": "Kĩ năng tính toán địa lí",
+    "objective": "Chọn công thức phù hợp, tính toán và ghi đúng đơn vị.",
+    "difficulty": "van-dung",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · kĩ năng xử lí số liệu",
+    "reviewStatus": "published",
+    "explanation": "Tỉ trọng = 560 ÷ 1 600 × 100 = 35%.",
+    "type": "numeric",
+    "prompt": "Dịch vụ tạo ra 560 tỉ USD trong GDP 1 600 tỉ USD. Tính tỉ trọng dịch vụ.",
+    "expected": 35,
+    "tolerance": 0,
+    "unit": "%"
+  },
+  {
+    "id": "skill-math-13",
+    "lessonId": null,
+    "topic": "Kĩ năng tính toán địa lí",
+    "objective": "Chọn công thức phù hợp, tính toán và ghi đúng đơn vị.",
+    "difficulty": "van-dung",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · kĩ năng xử lí số liệu",
+    "reviewStatus": "published",
+    "explanation": "Tỉ lệ thành thị = 54 ÷ 90 × 100 = 60%.",
+    "type": "numeric",
+    "prompt": "Dân số đô thị là 54 triệu trong tổng dân số 90 triệu. Tỉ lệ dân thành thị là bao nhiêu?",
+    "expected": 60,
+    "tolerance": 0,
+    "unit": "%"
+  },
+  {
+    "id": "skill-math-14",
+    "lessonId": null,
+    "topic": "Kĩ năng tính toán địa lí",
+    "objective": "Chọn công thức phù hợp, tính toán và ghi đúng đơn vị.",
+    "difficulty": "van-dung",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · kĩ năng xử lí số liệu",
+    "reviewStatus": "published",
+    "explanation": "Tổng dân số = 80 triệu; tỉ lệ đô thị = 48 ÷ 80 × 100 = 60%.",
+    "type": "numeric",
+    "prompt": "Một nước có 48 triệu dân đô thị và 32 triệu dân nông thôn. Tỉ lệ dân đô thị là bao nhiêu?",
+    "expected": 60,
+    "tolerance": 0,
+    "unit": "%"
+  },
+  {
+    "id": "skill-math-15",
+    "lessonId": null,
+    "topic": "Kĩ năng tính toán địa lí",
+    "objective": "Chọn công thức phù hợp, tính toán và ghi đúng đơn vị.",
+    "difficulty": "van-dung",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · kĩ năng xử lí số liệu",
+    "reviewStatus": "published",
+    "explanation": "Biên độ = 280 − 35 = 245 mm.",
+    "type": "numeric",
+    "prompt": "Lượng mưa tháng lớn nhất là 280 mm, tháng nhỏ nhất 35 mm. Biên độ lượng mưa là bao nhiêu?",
+    "expected": 245,
+    "tolerance": 0,
+    "unit": "mm"
+  },
+  {
+    "id": "skill-math-16",
+    "lessonId": null,
+    "topic": "Kĩ năng tính toán địa lí",
+    "objective": "Chọn công thức phù hợp, tính toán và ghi đúng đơn vị.",
+    "difficulty": "van-dung",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · kĩ năng xử lí số liệu",
+    "reviewStatus": "published",
+    "explanation": "Biên độ nhiệt = 29,5 − 17,5 = 12°C.",
+    "type": "numeric",
+    "prompt": "Nhiệt độ tháng cao nhất 29,5°C, thấp nhất 17,5°C. Biên độ nhiệt năm là bao nhiêu?",
+    "expected": 12,
+    "tolerance": 0,
+    "unit": "°C"
+  },
+  {
+    "id": "skill-math-17",
+    "lessonId": null,
+    "topic": "Kĩ năng tính toán địa lí",
+    "objective": "Chọn công thức phù hợp, tính toán và ghi đúng đơn vị.",
+    "difficulty": "van-dung",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · kĩ năng xử lí số liệu",
+    "reviewStatus": "published",
+    "explanation": "Tỉ lệ tăng = (42 − 40) ÷ 40 × 100 = 5%.",
+    "type": "numeric",
+    "prompt": "Dân số tăng từ 40 lên 42 triệu người. Tỉ lệ tăng so với ban đầu là bao nhiêu?",
+    "expected": 5,
+    "tolerance": 0,
+    "unit": "%"
+  },
+  {
+    "id": "skill-math-18",
+    "lessonId": null,
+    "topic": "Kĩ năng tính toán địa lí",
+    "objective": "Chọn công thức phù hợp, tính toán và ghi đúng đơn vị.",
+    "difficulty": "van-dung",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · kĩ năng xử lí số liệu",
+    "reviewStatus": "published",
+    "explanation": "Năng suất = 1 250 ÷ 250 = 5 tấn/ha.",
+    "type": "numeric",
+    "prompt": "Sản lượng 1 250 nghìn tấn trên 250 nghìn ha. Năng suất là bao nhiêu tấn/ha?",
+    "expected": 5,
+    "tolerance": 0,
+    "unit": "tấn/ha"
+  },
+  {
+    "id": "skill-math-19",
+    "lessonId": null,
+    "topic": "Kĩ năng tính toán địa lí",
+    "objective": "Chọn công thức phù hợp, tính toán và ghi đúng đơn vị.",
+    "difficulty": "van-dung",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · kĩ năng xử lí số liệu",
+    "reviewStatus": "published",
+    "explanation": "72 triệu tấn = 72 tỉ kg; chia 240 triệu người = 300 kg/người.",
+    "type": "numeric",
+    "prompt": "Một nước sản xuất 72 triệu tấn lương thực cho 240 triệu dân. Bình quân lương thực là bao nhiêu kg/người?",
+    "expected": 300,
+    "tolerance": 0,
+    "unit": "kg/người"
+  },
+  {
+    "id": "skill-math-20",
+    "lessonId": null,
+    "topic": "Kĩ năng tính toán địa lí",
+    "objective": "Chọn công thức phù hợp, tính toán và ghi đúng đơn vị.",
+    "difficulty": "van-dung",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · kĩ năng xử lí số liệu",
+    "reviewStatus": "published",
+    "explanation": "Tổng = xuất khẩu + nhập khẩu; nhập khẩu = 760 − 410 = 350 tỉ USD.",
+    "type": "numeric",
+    "prompt": "Tổng kim ngạch xuất nhập khẩu là 760 tỉ USD, xuất khẩu 410 tỉ USD. Nhập khẩu là bao nhiêu?",
+    "expected": 350,
+    "tolerance": 0,
+    "unit": "tỉ USD"
+  },
+  {
+    "id": "concept-geography-01",
+    "lessonId": 13,
+    "topic": "ASEAN · hợp tác khu vực",
+    "objective": "Giải thích mối quan hệ giữa điều kiện địa lí và hoạt động kinh tế.",
+    "difficulty": "thong-hieu",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · câu hỏi vận dụng kiến thức",
+    "reviewStatus": "published",
+    "explanation": "Hợp tác ASEAN dựa trên phối hợp giữa các quốc gia độc lập trong nhiều lĩnh vực; tổ chức không thay thế chủ quyền quốc gia.",
+    "type": "single-choice",
+    "prompt": "ASEAN thúc đẩy hợp tác khu vực bằng cách nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Xóa bỏ mọi chính phủ quốc gia."
+      },
+      {
+        "id": "b",
+        "text": "Thống nhất thành một quốc gia duy nhất."
+      },
+      {
+        "id": "c",
+        "text": "Ngừng giao thương với các đối tác ngoài khu vực."
+      },
+      {
+        "id": "d",
+        "text": "Tăng cường đối thoại, kết nối và hợp tác giữa các nước thành viên."
+      }
+    ],
+    "correct": [
+      "d"
+    ]
+  },
+  {
+    "id": "concept-geography-02",
+    "lessonId": null,
+    "topic": "Tự nhiên Ô-xtrây-li-a",
+    "objective": "Giải thích mối quan hệ giữa điều kiện địa lí và hoạt động kinh tế.",
+    "difficulty": "thong-hieu",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · câu hỏi vận dụng kiến thức",
+    "reviewStatus": "published",
+    "explanation": "Vị trí nội chí tuyến, khoảng cách xa biển ở trung tâm và áp cao cận chí tuyến góp phần tạo nên vùng khô hạn rộng.",
+    "type": "single-choice",
+    "prompt": "Nội địa Australia có nhiều vùng khô hạn chủ yếu do đặc điểm nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Có dòng biển nóng bao quanh mọi bờ biển."
+      },
+      {
+        "id": "b",
+        "text": "Địa hình thấp khiến mưa đối lưu quanh năm."
+      },
+      {
+        "id": "c",
+        "text": "Nằm sâu trong lục địa và chịu tác động của các đai áp cao cận chí tuyến."
+      },
+      {
+        "id": "d",
+        "text": "Toàn bộ lãnh thổ nằm trong đới ôn hòa ẩm."
+      }
+    ],
+    "correct": [
+      "c"
+    ]
+  },
+  {
+    "id": "concept-geography-03",
+    "lessonId": 26,
+    "topic": "Tự nhiên Trung Quốc · miền đông – miền tây",
+    "objective": "Giải thích mối quan hệ giữa điều kiện địa lí và hoạt động kinh tế.",
+    "difficulty": "thong-hieu",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · câu hỏi vận dụng kiến thức",
+    "reviewStatus": "published",
+    "explanation": "Đồng bằng, khí hậu thuận lợi và kết nối giao thông biển hỗ trợ cư trú và hoạt động kinh tế ở miền đông.",
+    "type": "single-choice",
+    "prompt": "Vì sao miền đông Trung Quốc tập trung dân cư đông hơn miền tây?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nằm hoàn toàn trong hoang mạc khô nóng."
+      },
+      {
+        "id": "b",
+        "text": "Có nhiều đồng bằng, điều kiện giao thông và tiếp cận biển thuận lợi hơn."
+      },
+      {
+        "id": "c",
+        "text": "Có địa hình cao nguyên lạnh giá chiếm ưu thế."
+      },
+      {
+        "id": "d",
+        "text": "Ít sông ngòi và không có đồng bằng."
+      }
+    ],
+    "correct": [
+      "b"
+    ]
+  },
+  {
+    "id": "concept-geography-04",
+    "lessonId": 19,
+    "topic": "Kinh tế Hoa Kỳ · nông nghiệp",
+    "objective": "Giải thích mối quan hệ giữa điều kiện địa lí và hoạt động kinh tế.",
+    "difficulty": "thong-hieu",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · câu hỏi vận dụng kiến thức",
+    "reviewStatus": "published",
+    "explanation": "Các vùng nông nghiệp Hoa Kỳ chuyên môn hóa theo điều kiện tự nhiên và thị trường, với quy mô lớn và cơ giới hóa.",
+    "type": "single-choice",
+    "prompt": "Vành đai lúa mì của Hoa Kỳ thường gắn với loại hình sản xuất nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nông nghiệp hàng hóa quy mô lớn, cơ giới hóa cao."
+      },
+      {
+        "id": "b",
+        "text": "Canh tác tự cấp trên ruộng bậc thang nhỏ."
+      },
+      {
+        "id": "c",
+        "text": "Du canh du cư trong rừng mưa xích đạo."
+      },
+      {
+        "id": "d",
+        "text": "Trồng lúa nước trên các đảo núi lửa."
+      }
+    ],
+    "correct": [
+      "a"
+    ]
+  },
+  {
+    "id": "concept-geography-05",
+    "lessonId": 24,
+    "topic": "Kinh tế Nhật Bản · ngoại thương",
+    "objective": "Giải thích mối quan hệ giữa điều kiện địa lí và hoạt động kinh tế.",
+    "difficulty": "thong-hieu",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · câu hỏi vận dụng kiến thức",
+    "reviewStatus": "published",
+    "explanation": "Nguồn tài nguyên hạn chế khiến Nhật Bản nhập đầu vào, sau đó chế biến và tham gia sâu vào thương mại quốc tế.",
+    "type": "single-choice",
+    "prompt": "Nhật Bản cần nhập nhiều nguyên liệu và nhiên liệu chủ yếu do đâu?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Không có hoạt động công nghiệp chế biến."
+      },
+      {
+        "id": "b",
+        "text": "Lãnh thổ không tiếp giáp biển."
+      },
+      {
+        "id": "c",
+        "text": "Dân cư phân bố hoàn toàn ở vùng núi."
+      },
+      {
+        "id": "d",
+        "text": "Tài nguyên khoáng sản trong nước hạn chế so với nhu cầu sản xuất."
+      }
+    ],
+    "correct": [
+      "d"
+    ]
+  },
+  {
+    "id": "concept-geography-06",
+    "lessonId": 21,
+    "topic": "Kinh tế Nga · giao thông",
+    "objective": "Giải thích mối quan hệ giữa điều kiện địa lí và hoạt động kinh tế.",
+    "difficulty": "thong-hieu",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · câu hỏi vận dụng kiến thức",
+    "reviewStatus": "published",
+    "explanation": "Tuyến đường sắt dài xuyên lục địa giúp liên kết các vùng rộng lớn của Nga và thúc đẩy giao lưu đông–tây.",
+    "type": "single-choice",
+    "prompt": "Đường sắt xuyên Siberia có vai trò nổi bật nào đối với Liên bang Nga?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Thay thế toàn bộ vận tải đường biển của Nga."
+      },
+      {
+        "id": "b",
+        "text": "Chỉ phục vụ giao thông trong thành phố Moskva."
+      },
+      {
+        "id": "c",
+        "text": "Kết nối phần lãnh thổ phía tây với vùng Siberia và Viễn Đông."
+      },
+      {
+        "id": "d",
+        "text": "Nối Nga với toàn bộ các nước châu Phi."
+      }
+    ],
+    "correct": [
+      "c"
+    ]
+  },
+  {
+    "id": "concept-geography-07",
+    "lessonId": null,
+    "topic": "Tự nhiên Ai Cập · sông Nin",
+    "objective": "Giải thích mối quan hệ giữa điều kiện địa lí và hoạt động kinh tế.",
+    "difficulty": "thong-hieu",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · câu hỏi vận dụng kiến thức",
+    "reviewStatus": "published",
+    "explanation": "Dòng sông tạo điều kiện sinh sống và sản xuất tập trung dọc thung lũng, nhưng không phải nguồn nước duy nhất của châu Phi.",
+    "type": "single-choice",
+    "prompt": "Sông Nin có ý nghĩa đặc biệt với Ai Cập vì sao?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Là nguồn nước duy nhất của toàn châu Phi."
+      },
+      {
+        "id": "b",
+        "text": "Cung cấp nước và tạo dải đất canh tác trong môi trường khô hạn."
+      },
+      {
+        "id": "c",
+        "text": "Tạo đồng bằng băng giá quanh năm."
+      },
+      {
+        "id": "d",
+        "text": "Ngăn mọi hoạt động cư trú ở thung lũng."
+      }
+    ],
+    "correct": [
+      "b"
+    ]
+  },
+  {
+    "id": "concept-geography-08",
+    "lessonId": 9,
+    "topic": "Liên minh châu Âu · thị trường chung",
+    "objective": "Giải thích mối quan hệ giữa điều kiện địa lí và hoạt động kinh tế.",
+    "difficulty": "thong-hieu",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · câu hỏi vận dụng kiến thức",
+    "reviewStatus": "published",
+    "explanation": "Bốn quyền tự do lưu thông là nền tảng của thị trường chung; đồng euro không được mọi thành viên sử dụng.",
+    "type": "single-choice",
+    "prompt": "Một tác động của thị trường chung EU là gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tạo thuận lợi cho lưu thông hàng hóa, dịch vụ, con người và vốn."
+      },
+      {
+        "id": "b",
+        "text": "Buộc mọi nước châu Âu cùng dùng một đồng tiền."
+      },
+      {
+        "id": "c",
+        "text": "Xóa bỏ toàn bộ biên giới quốc gia trên thế giới."
+      },
+      {
+        "id": "d",
+        "text": "Cấm trao đổi hàng hóa giữa các thành viên."
+      }
+    ],
+    "correct": [
+      "a"
+    ]
+  },
+  {
+    "id": "concept-geography-09",
+    "lessonId": 23,
+    "topic": "Tự nhiên Nhật Bản · địa hình",
+    "objective": "Giải thích mối quan hệ giữa điều kiện địa lí và hoạt động kinh tế.",
+    "difficulty": "thong-hieu",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · câu hỏi vận dụng kiến thức",
+    "reviewStatus": "published",
+    "explanation": "Đồng bằng ít làm quỹ đất nông nghiệp hạn chế, thúc đẩy thâm canh và ứng dụng khoa học kĩ thuật.",
+    "type": "single-choice",
+    "prompt": "Địa hình Nhật Bản nhiều núi và đồng bằng nhỏ hẹp dẫn đến hệ quả nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Có thể mở rộng vô hạn diện tích trồng trọt."
+      },
+      {
+        "id": "b",
+        "text": "Không thể phát triển bất kỳ ngành nông nghiệp nào."
+      },
+      {
+        "id": "c",
+        "text": "Mọi dân cư buộc phải sống trên núi cao."
+      },
+      {
+        "id": "d",
+        "text": "Đất canh tác hạn chế, cần thâm canh và sử dụng đất hiệu quả."
+      }
+    ],
+    "correct": [
+      "d"
+    ]
+  },
+  {
+    "id": "concept-geography-10",
+    "lessonId": 26,
+    "topic": "Tự nhiên Trung Quốc · sông ngòi",
+    "objective": "Giải thích mối quan hệ giữa điều kiện địa lí và hoạt động kinh tế.",
+    "difficulty": "thong-hieu",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · câu hỏi vận dụng kiến thức",
+    "reviewStatus": "published",
+    "explanation": "Độ cao địa hình giảm từ tây sang đông định hướng dòng chảy của nhiều hệ thống sông lớn.",
+    "type": "single-choice",
+    "prompt": "Mạng lưới sông lớn Trung Quốc chảy nhiều theo hướng tây–đông phản ánh điều gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Toàn bộ sông bắt nguồn từ biển phía đông."
+      },
+      {
+        "id": "b",
+        "text": "Lãnh thổ không có sự phân hóa độ cao."
+      },
+      {
+        "id": "c",
+        "text": "Địa hình nhìn chung cao ở phía tây và thấp dần về phía đông."
+      },
+      {
+        "id": "d",
+        "text": "Địa hình cao dần về phía đông."
+      }
+    ],
+    "correct": [
+      "c"
+    ]
+  },
+  {
+    "id": "concept-geography-11",
+    "lessonId": 2,
+    "topic": "Toàn cầu hoá · liên kết kinh tế",
+    "objective": "Giải thích mối quan hệ giữa điều kiện địa lí và hoạt động kinh tế.",
+    "difficulty": "thong-hieu",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · câu hỏi vận dụng kiến thức",
+    "reviewStatus": "published",
+    "explanation": "Toàn cầu hóa làm các nền kinh tế gắn kết hơn nhưng lợi ích và thách thức không phân bố đồng đều.",
+    "type": "single-choice",
+    "prompt": "Quá trình toàn cầu hóa làm tăng nhu cầu nào giữa các nền kinh tế?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Xóa bỏ mọi khác biệt về mức sống giữa các nước."
+      },
+      {
+        "id": "b",
+        "text": "Kết nối thương mại, đầu tư và chuỗi sản xuất xuyên biên giới."
+      },
+      {
+        "id": "c",
+        "text": "Đóng cửa hoàn toàn với hàng hóa quốc tế."
+      },
+      {
+        "id": "d",
+        "text": "Chỉ sử dụng lao động trong một hộ gia đình."
+      }
+    ],
+    "correct": [
+      "b"
+    ]
+  },
+  {
+    "id": "concept-geography-12",
+    "lessonId": 12,
+    "topic": "Liên kết kinh tế khu vực · lợi ích",
+    "objective": "Giải thích mối quan hệ giữa điều kiện địa lí và hoạt động kinh tế.",
+    "difficulty": "thong-hieu",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · câu hỏi vận dụng kiến thức",
+    "reviewStatus": "published",
+    "explanation": "Liên kết có thể mở rộng thị trường và hợp tác sản xuất; doanh nghiệp vẫn phải thích ứng và cạnh tranh.",
+    "type": "single-choice",
+    "prompt": "Một lợi ích của liên kết kinh tế khu vực đối với doanh nghiệp là gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Mở rộng thị trường và cơ hội tham gia mạng lưới sản xuất khu vực."
+      },
+      {
+        "id": "b",
+        "text": "Loại bỏ hoàn toàn cạnh tranh."
+      },
+      {
+        "id": "c",
+        "text": "Đảm bảo mọi doanh nghiệp có lợi nhuận như nhau."
+      },
+      {
+        "id": "d",
+        "text": "Không cần nâng cao chất lượng sản phẩm."
+      }
+    ],
+    "correct": [
+      "a"
+    ]
+  },
+  {
+    "id": "concept-geography-13",
+    "lessonId": 11,
+    "topic": "Tự nhiên Đông Nam Á · vị trí",
+    "objective": "Giải thích mối quan hệ giữa điều kiện địa lí và hoạt động kinh tế.",
+    "difficulty": "thong-hieu",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · câu hỏi vận dụng kiến thức",
+    "reviewStatus": "published",
+    "explanation": "Vị trí giữa hai đại dương và gần các tuyến hàng hải lớn tạo thuận lợi cho giao lưu quốc tế.",
+    "type": "single-choice",
+    "prompt": "Vị trí của Đông Nam Á có lợi thế nào đối với giao thương quốc tế?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nằm hoàn toàn biệt lập giữa Bắc Băng Dương."
+      },
+      {
+        "id": "b",
+        "text": "Không tiếp giáp bất kỳ biển nào."
+      },
+      {
+        "id": "c",
+        "text": "Chỉ có thể giao lưu bằng đường bộ với châu Âu."
+      },
+      {
+        "id": "d",
+        "text": "Nằm gần các tuyến hàng hải quan trọng nối Ấn Độ Dương với Thái Bình Dương."
+      }
+    ],
+    "correct": [
+      "d"
+    ]
+  },
+  {
+    "id": "concept-geography-14",
+    "lessonId": null,
+    "topic": "Khí hậu gió mùa · Nam Á",
+    "objective": "Giải thích mối quan hệ giữa điều kiện địa lí và hoạt động kinh tế.",
+    "difficulty": "thong-hieu",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · câu hỏi vận dụng kiến thức",
+    "reviewStatus": "published",
+    "explanation": "Gió mùa đổi hướng theo mùa, tạo tương phản rõ về thời kỳ mưa và khô ở nhiều khu vực.",
+    "type": "single-choice",
+    "prompt": "Khí hậu gió mùa ở Nam Á gắn chặt với yếu tố nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Không có ảnh hưởng của biển và địa hình."
+      },
+      {
+        "id": "b",
+        "text": "Mưa tuyết quanh năm trên toàn đồng bằng."
+      },
+      {
+        "id": "c",
+        "text": "Sự thay đổi hướng gió theo mùa và lượng mưa tập trung theo mùa."
+      },
+      {
+        "id": "d",
+        "text": "Gió thổi cố định một hướng quanh năm."
+      }
+    ],
+    "correct": [
+      "c"
+    ]
+  },
+  {
+    "id": "concept-geography-15",
+    "lessonId": 6,
+    "topic": "Tự nhiên Mỹ La-tinh · Andes",
+    "objective": "Giải thích mối quan hệ giữa điều kiện địa lí và hoạt động kinh tế.",
+    "difficulty": "thong-hieu",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · câu hỏi vận dụng kiến thức",
+    "reviewStatus": "published",
+    "explanation": "Andes là bức chắn địa hình lớn ở phía tây, tác động đến khí hậu, sông ngòi và phân hóa tự nhiên.",
+    "type": "single-choice",
+    "prompt": "Dãy Andes ảnh hưởng đến tự nhiên Nam Mỹ như thế nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Khiến lục địa không có đồng bằng."
+      },
+      {
+        "id": "b",
+        "text": "Tạo phân hóa rõ rệt giữa sườn núi và các khu vực phía đông."
+      },
+      {
+        "id": "c",
+        "text": "Làm toàn bộ lục địa có khí hậu giống nhau."
+      },
+      {
+        "id": "d",
+        "text": "Chặn mọi dòng sông chảy ra Đại Tây Dương."
+      }
+    ],
+    "correct": [
+      "b"
+    ]
+  },
+  {
+    "id": "concept-geography-16",
+    "lessonId": 31,
+    "topic": "Kinh tế Nam Phi · cảng biển",
+    "objective": "Giải thích mối quan hệ giữa điều kiện địa lí và hoạt động kinh tế.",
+    "difficulty": "thong-hieu",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · câu hỏi vận dụng kiến thức",
+    "reviewStatus": "published",
+    "explanation": "Cảng biển tạo đầu mối vận tải, giao thương và dịch vụ logistics, nhưng không thay thế các phương thức khác.",
+    "type": "single-choice",
+    "prompt": "Đường bờ biển dài và nhiều cảng có thể hỗ trợ nền kinh tế qua hoạt động nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vận tải biển, ngoại thương, logistics và dịch vụ cảng."
+      },
+      {
+        "id": "b",
+        "text": "Chỉ khai thác khoáng sản trong nội địa."
+      },
+      {
+        "id": "c",
+        "text": "Thay thế hoàn toàn giao thông hàng không."
+      },
+      {
+        "id": "d",
+        "text": "Ngăn cản mọi hoạt động xuất nhập khẩu."
+      }
+    ],
+    "correct": [
+      "a"
+    ]
+  },
+  {
+    "id": "concept-geography-17",
+    "lessonId": 27,
+    "topic": "Kinh tế Trung Quốc · chuỗi giá trị",
+    "objective": "Giải thích mối quan hệ giữa điều kiện địa lí và hoạt động kinh tế.",
+    "difficulty": "thong-hieu",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · câu hỏi vận dụng kiến thức",
+    "reviewStatus": "published",
+    "explanation": "Nhân lực, hạ tầng và công nghệ giúp tăng khả năng tham gia các khâu có giá trị cao hơn.",
+    "type": "single-choice",
+    "prompt": "Khi một quốc gia thu hút đầu tư và tham gia chuỗi giá trị toàn cầu, điều gì cần được chú trọng?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ngừng đào tạo lao động và bảo trì hạ tầng."
+      },
+      {
+        "id": "b",
+        "text": "Chỉ xuất khẩu nguyên liệu thô trong mọi trường hợp."
+      },
+      {
+        "id": "c",
+        "text": "Tách khỏi mạng lưới giao thông và thông tin."
+      },
+      {
+        "id": "d",
+        "text": "Nâng chất lượng lao động, hạ tầng và năng lực công nghệ trong nước."
+      }
+    ],
+    "correct": [
+      "d"
+    ]
+  },
+  {
+    "id": "concept-geography-18",
+    "lessonId": 31,
+    "topic": "Dân cư Nam Phi · duyên hải",
+    "objective": "Giải thích mối quan hệ giữa điều kiện địa lí và hoạt động kinh tế.",
+    "difficulty": "thong-hieu",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · câu hỏi vận dụng kiến thức",
+    "reviewStatus": "published",
+    "explanation": "Duyên hải thường thuận lợi cho giao thông, thương mại và dịch vụ; mức độ tập trung còn tùy điều kiện từng nước.",
+    "type": "single-choice",
+    "prompt": "Dân cư và đô thị tập trung đông ở vùng duyên hải thường gắn với lợi thế nào?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Luôn có khí hậu khô hạn nhất cả nước."
+      },
+      {
+        "id": "b",
+        "text": "Không có hoạt động kinh tế phi nông nghiệp."
+      },
+      {
+        "id": "c",
+        "text": "Khả năng kết nối cảng biển, dịch vụ và mạng lưới giao thông."
+      },
+      {
+        "id": "d",
+        "text": "Không chịu ảnh hưởng của lịch sử định cư."
+      }
+    ],
+    "correct": [
+      "c"
+    ]
+  },
+  {
+    "id": "concept-geography-19",
+    "lessonId": 30,
+    "topic": "Tài nguyên khoáng sản · khai thác bền vững",
+    "objective": "Giải thích mối quan hệ giữa điều kiện địa lí và hoạt động kinh tế.",
+    "difficulty": "thong-hieu",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · câu hỏi vận dụng kiến thức",
+    "reviewStatus": "published",
+    "explanation": "Khai thác tài nguyên cần cân bằng lợi ích kinh tế, hiệu quả sử dụng và bảo vệ môi trường.",
+    "type": "single-choice",
+    "prompt": "Tài nguyên khoáng sản có thể tạo cơ sở cho công nghiệp khai khoáng, nhưng cần lưu ý điều gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Chỉ xuất khẩu quặng mà không xem xét lợi ích dài hạn."
+      },
+      {
+        "id": "b",
+        "text": "Khai thác gắn với sử dụng hiệu quả, an toàn và giảm tác động môi trường."
+      },
+      {
+        "id": "c",
+        "text": "Khai thác không giới hạn để tối đa sản lượng tức thời."
+      },
+      {
+        "id": "d",
+        "text": "Bỏ qua xử lí chất thải và phục hồi môi trường."
+      }
+    ],
+    "correct": [
+      "b"
+    ]
+  },
+  {
+    "id": "concept-geography-20",
+    "lessonId": 31,
+    "topic": "Cơ cấu kinh tế · dịch vụ",
+    "objective": "Giải thích mối quan hệ giữa điều kiện địa lí và hoạt động kinh tế.",
+    "difficulty": "thong-hieu",
+    "sourceRef": "Biên soạn mới · SGK Địa lí 11 KNTT · câu hỏi vận dụng kiến thức",
+    "reviewStatus": "published",
+    "explanation": "Tỉ trọng dịch vụ có thể tăng khi mức độ phát triển, đô thị hóa, thu nhập và nhu cầu trao đổi mở rộng.",
+    "type": "single-choice",
+    "prompt": "Cơ cấu kinh tế chuyển dịch theo hướng tăng dịch vụ thường phản ánh điều gì?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vai trò dịch vụ trong sản xuất, trao đổi và đời sống ngày càng lớn."
+      },
+      {
+        "id": "b",
+        "text": "Nền kinh tế không còn cần nông nghiệp hay công nghiệp."
+      },
+      {
+        "id": "c",
+        "text": "Mọi lao động đã chuyển hết sang một ngành."
+      },
+      {
+        "id": "d",
+        "text": "GDP của quốc gia chắc chắn giảm."
+      }
+    ],
+    "correct": [
+      "a"
+    ]
+  }
+]

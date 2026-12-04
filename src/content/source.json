@@ -1,0 +1,977 @@
+{
+  "lessons": [
+    {
+      "id": 1,
+      "group": "Phần một · Kinh tế – xã hội thế giới",
+      "name": "Bài 1 · Nhóm nước phát triển & đang phát triển",
+      "title": "BÀI 1. SỰ KHÁC BIỆT VỀ TRÌNH ĐỘ PHÁT TRIỂN KINH TẾ – XÃ HỘI CỦA CÁC NHÓM NƯỚC",
+      "sgk": "SGK tr. 5",
+      "html": "<h3>I. Các nhóm nước</h3><p>Theo trình độ phát triển kinh tế – xã hội, thế giới chia thành nước phát triển và nước đang phát triển, dựa vào 3 chỉ tiêu chính:</p><ul><li>GNI/người = tổng thu nhập quốc gia ÷ số dân; phản ánh mức sống và năng suất lao động. Ngân hàng Thế giới chia: thu nhập cao, trung bình cao, trung bình thấp, thấp (năm 2022: thấp ≤ 1 085 USD; trung bình thấp 1 086 – 4 255; trung bình cao 4 256 – 13 205; cao ≥ 13 205 USD).</li><li>Cơ cấu kinh tế (theo ngành: nông – lâm – thuỷ sản; công nghiệp – xây dựng; dịch vụ): phản ánh mức độ đóng góp của các ngành vào GDP và trình độ khoa học – công nghệ, lực lượng sản xuất.</li><li>HDI (chỉ số phát triển con người): đo tổng hợp sức khoẻ, học vấn, thu nhập. HDI rất cao ≥ 0,800; cao 0,700 – &lt;0,800; trung bình 0,550 – &lt;0,700; thấp &lt; 0,550.</li></ul><h3>II. Sự khác biệt về kinh tế – xã hội giữa các nhóm nước</h3><h4>1. Về kinh tế</h4><div class=\"tbl\"><table><tr><th>Tiêu chí</th><th>Nước phát triển</th><th>Nước đang phát triển</th></tr><tr><td>Quy mô, tăng trưởng GDP</td><td>GDP lớn, tăng trưởng khá ổn định</td><td>GDP trung bình và thấp, tốc độ tăng trưởng khá cao</td></tr><tr><td>Công nghiệp hoá</td><td>Tiến hành sớm, tiên phong các cuộc cách mạng công nghiệp (Anh, Hoa Kỳ, Nhật Bản, Đức...)</td><td>Chuyển dịch cơ cấu theo hướng công nghiệp hoá – hiện đại hoá</td></tr><tr><td>Cơ cấu ngành</td><td>Dịch vụ đóng góp nhiều nhất vào GDP; tập trung phát triển sản phẩm hàm lượng khoa học – công nghệ và tri thức cao</td><td>Tỉ trọng công nghiệp – xây dựng và dịch vụ tăng; một số nước bắt đầu chú trọng lĩnh vực hàm lượng khoa học – công nghệ cao</td></tr></table></div><h4>2. Về xã hội</h4><div class=\"tbl\"><table><tr><th>Tiêu chí</th><th>Nước phát triển</th><th>Nước đang phát triển</th></tr><tr><td>Dân số</td><td>Tỉ lệ gia tăng tự nhiên thấp, dân số già → thiếu hụt lao động, tăng chi phí phúc lợi xã hội</td><td>Tỉ lệ gia tăng tự nhiên có xu hướng giảm nhưng ở một số nước còn cao; cơ cấu dân số trẻ, đang già hoá</td></tr><tr><td>Đô thị hoá</td><td>Sớm, tỉ lệ dân thành thị cao, cơ sở hạ tầng hiện đại, đồng bộ</td><td>Diễn ra nhanh nhưng tỉ lệ dân thành thị chưa cao</td></tr><tr><td>Chất lượng sống</td><td>Cao: tuổi thọ trung bình, số năm đi học trung bình cao; y tế, giáo dục chất lượng tốt</td><td>Ở mức cao, trung bình và thấp; tuổi thọ và số năm đi học đang tăng dần; y tế, giáo dục dần được cải thiện</td></tr></table></div>"
+    },
+    {
+      "id": 2,
+      "group": "Phần một · Kinh tế – xã hội thế giới",
+      "name": "Bài 2 · Toàn cầu hoá & khu vực hoá",
+      "title": "BÀI 2. TOÀN CẦU HOÁ VÀ KHU VỰC HOÁ KINH TẾ",
+      "sgk": "SGK tr. 9",
+      "html": "<h3>I. Toàn cầu hoá kinh tế</h3><p>Toàn cầu hoá là quá trình liên kết các quốc gia trên thế giới về nhiều mặt (kinh tế, văn hoá, khoa học...). Trong đó, toàn cầu hoá kinh tế tác động mạnh mẽ đến mọi mặt của nền kinh tế – xã hội thế giới.</p><h4>1. Biểu hiện</h4><ul><li>Các dòng hàng hoá – dịch vụ, vốn, lao động và tri thức ngày càng tự do dịch chuyển; các nước kí kết nhiều hiệp định hợp tác song phương và đa phương.</li><li>Giao dịch quốc tế về thương mại, đầu tư, tài chính tăng nhanh; xuất hiện hình thức mới (thương mại điện tử, đầu tư phát triển bền vững...).</li><li>Hình thành và phát triển các tổ chức kinh tế toàn cầu: WTO, IMF, WB...</li><li>Các công ty đa quốc gia có vai trò quan trọng: mở rộng phạm vi hoạt động, liên kết thành mạng lưới sản xuất, kinh doanh toàn cầu, chi phối chuỗi giá trị toàn cầu.</li><li>Tiêu chuẩn toàn cầu được áp dụng ngày càng rộng rãi (nhiều nước cùng tham gia sản xuất một sản phẩm → tiêu chuẩn sản xuất thống nhất).</li></ul><h4>2. Hệ quả</h4><ul><li>Tăng chuyên môn hoá, hợp tác hoá; thúc đẩy phân công lao động, lực lượng sản xuất phát triển mạnh.</li><li>Tạo ra sự dịch chuyển các yếu tố sản xuất (lao động, vốn, công nghệ, tri thức); hình thành mạng lưới, chuỗi liên kết toàn cầu.</li><li>Chuyển dịch cơ cấu kinh tế: phát triển công nghiệp chế biến, chế tạo, dịch vụ hàm lượng công nghệ và tri thức cao, hướng tới phát triển xanh, bền vững.</li><li>Gia tăng phân hoá trình độ phát triển và khoảng cách giàu nghèo trong từng nước và giữa các nước.</li></ul><h4>3. Ảnh hưởng đối với các nước</h4><ul><li>Tích cực: khai thác lợi thế cạnh tranh, chuyên môn hoá, thúc đẩy tăng trưởng; thúc đẩy cải cách kinh tế, hoàn thiện cơ sở hạ tầng, thể chế, cải thiện môi trường đầu tư; tăng nguồn lực bên ngoài (vốn, lao động, công nghệ).</li><li>Tiêu cực: tăng phụ thuộc lẫn nhau (biến động ở nền kinh tế lớn ảnh hưởng đến nhiều nước); phát triển mạnh các ngành gây ô nhiễm môi trường (khí nhà kính, ô nhiễm không khí, phá huỷ hệ sinh thái, rác thải nhựa).</li></ul><h3>II. Khu vực hoá kinh tế</h3><p>Khu vực hoá kinh tế là quá trình liên kết và hợp tác kinh tế giữa các nước trong khu vực dựa trên sự tương đồng về địa lí, văn hoá, xã hội hoặc có chung mục tiêu, lợi ích phát triển.</p><h4>1. Biểu hiện</h4><ul><li>Gia tăng số lượng và quy mô các tổ chức khu vực (thông qua kí kết các hiệp định thương mại song phương và đa phương).</li><li>Hợp tác khu vực ngày càng đa dạng và phát triển. Ví dụ: APEC, Thị trường chung Nam Mỹ</li></ul><p>(MERCOSUR), ASEAN, EU...</p><h4>2. Hệ quả</h4><ul><li>Tạo thị trường sản xuất, tiêu dùng rộng lớn → thúc đẩy đầu tư, thương mại nội khối; tăng hợp tác, nâng cao trình độ khoa học – công nghệ.</li><li>Thúc đẩy mở cửa thị trường, tạo việc làm, thu hút đầu tư; doanh nghiệp nước thành viên được ưu đãi.</li><li>Hình thành các rào cản thương mại (thuế, tiêu chuẩn chất lượng...) đối với nước ngoài khu vực.</li></ul><h4>3. Ý nghĩa</h4><ul><li>Giúp các nước trong khu vực dễ liên kết, rút ngắn khoảng cách đạt mục tiêu phát triển.</li><li>Giải quyết các vấn đề chung, nâng cao vị thế khu vực; tăng sức cạnh tranh, khai thác lợi thế các thành viên.</li><li>Bổ sung cho toàn cầu hoá kinh tế, từng bước làm cho nền kinh tế thế giới thành một thể thống nhất.</li></ul>"
+    },
+    {
+      "id": 4,
+      "group": "Phần một · Kinh tế – xã hội thế giới",
+      "name": "Bài 4 · Tổ chức quốc tế, an ninh toàn cầu",
+      "title": "BÀI 4. MỘT SỐ TỔ CHỨC QUỐC TẾ VÀ KHU VỰC, AN NINH TOÀN CẦU",
+      "sgk": "SGK tr. 14",
+      "html": "<h3>I. Một số tổ chức quốc tế và khu vực</h3><div class=\"tbl\"><table><tr><th>Tổ chức</th><th>Thành lập</th><th>Số thành viên (đến 2021) – VN gia nhập</th><th>Tôn chỉ / mục tiêu hoạt động</th></tr><tr><td>Liên hợp quốc (UN)</td><td>1945</td><td>193 thành viên – VN gia nhập 1977</td><td>Bảo đảm hoà bình, trật tự thế giới bền vững. Mục tiêu: duy trì hoà bình và an ninh quốc tế; thúc đẩy quan hệ hữu nghị trên cơ sở bình đẳng về quyền lợi giữa các dân tộc và quyền dân tộc tự quyết; hợp tác quốc tế giải quyết các vấn đề quốc tế, tôn trọng quyền con người và quyền tự do cơ bản; là trung tâm điều hoà các nỗ lực quốc tế.</td></tr><tr><td>Tổ chức Thương mại Thế giới (WTO)</td><td>1995</td><td>164 thành viên – VN là thành viên thứ 150, gia nhập 2007</td><td>Thiết lập và duy trì nền thương mại toàn cầu tự do, thuận lợi, minh bạch. Mục tiêu: thúc đẩy tăng trưởng thương mại hàng hoá, dịch vụ phục vụ phát triển, ổn định, bền vững, bảo vệ môi trường; thúc đẩy thể chế thị trường, giải quyết bất đồng và tranh chấp thương mại; nâng cao mức sống, tạo việc làm, bảo đảm quyền và tiêu chuẩn lao động tối thiểu.</td></tr><tr><td>Quỹ Tiền tệ Quốc tế (IMF)</td><td>1944</td><td>190 thành viên – VN gia nhập 1976</td><td>Thúc đẩy hợp tác tiền tệ toàn cầu, bảo đảm ổn định tài chính, thuận lợi cho thương mại quốc tế, thúc đẩy việc làm, tăng trưởng bền vững, giảm nghèo. Mục tiêu: thúc đẩy hợp tác tiền tệ, hỗ trợ tài chính tạm thời cho nước thành viên gặp khó khăn; bảo đảm ổn định hệ thống tiền tệ quốc tế (tỉ giá, thanh toán toàn cầu).</td></tr><tr><td>Diễn đàn Hợp tác Kinh tế châu Á – Thái Bình Dương (APEC)</td><td>1989</td><td>21 nền kinh tế – VN gia nhập 1998</td><td>Thúc đẩy tự do thương mại, đầu tư và mở cửa trong khu vực. Mục tiêu: giữ vững tăng trưởng và phát triển; tăng cường hệ thống thương mại đa phương mở; phát huy tác động tích cực của sự phụ thuộc kinh tế lẫn nhau, đẩy mạnh giao lưu hàng hoá – dịch vụ – vốn – công nghệ.</td></tr></table></div><h3>II. An ninh toàn cầu và bảo vệ hoà bình trên thế giới</h3><h4>1. Một số vấn đề an ninh toàn cầu</h4><p>An ninh toàn cầu là trạng thái bình yên, ổn định và hoà bình của toàn thế giới; nhân tố quan trọng nhất là bảo đảm an ninh con người. Gồm 2 loại:</p><ul><li>An ninh truyền thống: khái niệm có từ lâu; liên quan an ninh chính trị, quân sự (khủng bố, xung đột vũ trang, chiến tranh cục bộ...).</li><li>An ninh phi truyền thống: mới xuất hiện vài thập niên gần đây; liên quan an ninh kinh tế, lương thực, năng lượng, nguồn nước, mạng... Cùng với toàn cầu hoá và khu vực hoá, trở thành vấn đề toàn cầu đòi hỏi các nước chung tay giải quyết.</li></ul><div class=\"tbl\"><table><tr><th>Vấn đề</th><th>Khái niệm – nguyên nhân – tầm quan trọng</th><th>Giải pháp</th></tr><tr><td>An ninh lương thực</td><td>Mọi người có quyền tiếp cận nguồn lương thực đầy đủ, an toàn để duy trì cuộc sống khoẻ mạnh. Nguyên nhân mất an ninh: xung đột vũ trang, chiến tranh, biến đổi khí hậu, thiên tai, dịch bệnh... Đảm bảo giúp đáp ứng nhu cầu tồn tại, giảm đói nghèo, thúc đẩy tăng trưởng, ổn định chính trị – xã hội. (2020: ~768 triệu người thiếu dinh dưỡng.)</td><td>Cung cấp lương thực, cứu trợ nhân đạo vùng mất an ninh; đẩy mạnh sản xuất lương thực (cơ cấu lại sản xuất, nâng cấp cơ sở vật chất – kĩ thuật, nông nghiệp bền vững); nâng cao vai trò tổ chức quốc tế (FAO, WFP, WBG...).</td></tr><tr><td>An ninh năng lượng</td><td>Đảm bảo đầy đủ năng lượng, dưới nhiều hình thức, phục vụ nhu cầu con người và hoạt động kinh tế – xã hội. Bị đe doạ do biến động thị trường dầu mỏ, xung đột vũ trang, biến đổi khí hậu...</td><td>Tiết kiệm năng lượng, phát triển năng lượng tái tạo; khai thác hợp lí tài nguyên, tìm kiếm nguồn năng lượng mới; các nước phối hợp giải quyết; tăng vai trò OPEC, Liên hợp quốc... trong đàm phán, hợp tác, phân phối năng lượng.</td></tr><tr><td>An ninh nguồn nước</td><td>Đảm bảo số lượng, chất lượng nước phục vụ dân sinh và hoạt động kinh tế; đảm bảo mọi người dân được tiếp cận, sử dụng nước công bằng, hợp lí; có khả năng ứng phó hiệu quả với thảm hoạ, thiên tai, thích ứng biến đổi khí hậu; bảo vệ môi trường, khắc phục suy thoái, cạn kiệt, ô nhiễm nguồn nước. Nổi lên do sử dụng nước kém hiệu quả, lãng phí, ô nhiễm, biến đổi khí hậu.</td><td>Các nước thường xuyên phối hợp, nghiên cứu, thảo luận giải pháp; mỗi nước chủ động bảo vệ nguồn nước, chống ô nhiễm, phát triển thuỷ lợi, nâng cao công nghệ xử lí nước thải; các nước chung nguồn nước chia sẻ, hợp tác, phối hợp kiểm soát.</td></tr><tr><td>An ninh mạng</td><td>Đảm bảo hoạt động trên không gian mạng không gây hại đến an ninh quốc gia, trật tự, an toàn xã hội, quyền và lợi ích hợp pháp của cơ quan, tổ chức, cá nhân. Hoạt động mất an ninh mạng diễn biến nhanh, phức tạp, tác động lớn đến đời sống, kinh tế, chính trị, an ninh, quốc phòng. (VN ban hành Luật An ninh mạng 2018.)</td><td>Ban hành chiến lược, luật an ninh mạng; lập lực lượng chuyên trách (an ninh mạng, chiến tranh mạng, phòng chống khủng bố mạng); quốc gia, cơ quan, tổ chức, hãng công nghệ hợp tác chặt chẽ phòng chống tấn công mạng, tội phạm mạng.</td></tr></table></div><h4>2. Sự cần thiết phải bảo vệ hoà bình thế giới</h4><ul><li>Hoà bình là sự bình yên, tự do, hạnh phúc giữa con người và các quốc gia với nhau. Hiện nay vẫn tồn tại nhiều vấn đề đe doạ: chiến tranh, xung đột vũ trang, nội chiến, tranh chấp biên giới lãnh thổ, đói nghèo, biến đổi khí hậu...</li><li>Bảo vệ hoà bình giúp giải quyết các vấn đề an ninh toàn cầu và bảo vệ đất nước ngày càng thịnh vượng; mỗi quốc gia có trách nhiệm duy trì và bảo vệ hoà bình ở quốc gia, khu vực và toàn cầu.</li><li>Biện pháp: tăng cường đối thoại, hợp tác giải quyết mâu thuẫn, xung đột trên cơ sở tôn trọng chủ quyền, quyền tự chủ và trách nhiệm chủ đạo của mỗi quốc gia; các tổ chức quốc tế gia tăng vai trò thúc đẩy và gìn giữ hoà bình.</li></ul>"
+    },
+    {
+      "id": 6,
+      "group": "Khu vực Mỹ La-tinh",
+      "name": "Bài 6 · Mỹ La-tinh: vị trí, tự nhiên, dân cư",
+      "title": "BÀI 6. VỊ TRÍ ĐỊA LÍ, ĐIỀU KIỆN TỰ NHIÊN, DÂN CƯ VÀ XÃ HỘI KHU VỰC MỸ LA-TINH",
+      "sgk": "SGK tr. 22",
+      "html": "<p>Diện tích: khoảng 20 triệu km²; dân số: 652,0 triệu người (năm 2020).</p><h3>I. Phạm vi lãnh thổ và vị trí địa lí</h3><ul><li>Gồm Mê-hi-cô, eo đất Trung Mỹ, các đảo và quần đảo vùng biển Ca-ri-bê, toàn bộ lục địa Nam Mỹ; trải dài từ khoảng vĩ độ 33°B đến gần vĩ độ 54°N (tức 54° Nam); tiếp giáp Đại Tây Dương (đông), Thái Bình Dương (tây) và Nam Đại Dương (nam).</li><li>Nằm hoàn toàn ở bán cầu Tây, tách biệt với các châu lục khác. Phía bắc giáp Bắc Mỹ (Hoa Kỳ, Ca-na-đa) – thị trường tiêu thụ rộng lớn và nguồn đầu tư quan trọng.</li><li>Thuận lợi: tiếp giáp nhiều biển, đại dương → phát triển kinh tế biển, hợp tác với các khu vực khác; kênh đào Pa-na-ma (dài 64 km, nối Thái Bình Dương và Đại Tây Dương) có vai trò đặc biệt với kinh tế và giao thương.</li></ul><h3>II. Điều kiện tự nhiên và tài nguyên thiên nhiên</h3><h4>1. Địa hình và đất</h4><ul><li>Phía tây – miền núi cao: sơn nguyên Mê-hi-cô, núi trẻ Trung Mỹ, hệ thống núi An-đét (cao, đồ sộ nhất thế giới, dài ~9 000 km). Địa hình chia cắt mạnh gây khó khăn cho sản xuất, cư trú, giao thông; nhiều thiên tai (động đất, núi lửa); núi cao ngăn ảnh hưởng của biển vào nội địa.</li><li>Phía đông – núi thấp, sơn nguyên, đồng bằng: sơn nguyên Guy-a-na, Bra-xin (đất feralit hình thành từ dung nham núi lửa); đồng bằng La-nốt, La Pla-ta, A-ma-dôn (phần lớn là đầm lầy, rừng rậm). Thuận lợi trồng cây lương thực, cây công nghiệp, chăn nuôi gia súc.</li><li>Vùng biển Ca-ri-bê: nhiều đảo, đất màu mỡ → thuận lợi trồng cây công nghiệp, cây ăn quả nhiệt đới và du lịch.</li></ul><h4>2. Khí hậu</h4><ul><li>Phần lớn lãnh thổ có khí hậu nóng, ẩm; phân hoá đa dạng do trải dài nhiều vĩ độ và địa hình: khí hậu xích đạo (tây A-ma-dôn, duyên hải tây Cô-lôm-bi-a, Ê-cu-a-đo); cận xích đạo (2 mùa khô – mưa); nhiệt đới (Trung Mỹ, nam A-ma-dôn); cận nhiệt ẩm và ôn đới mát (phía nam Nam Mỹ); khí hậu núi cao (tây Nam Mỹ).</li><li>Thuận lợi: phát triển nông nghiệp nhiệt đới (chuối, dứa, xoài...), cây công nghiệp (cao su, cà phê, mía...). Khó khăn: hoang mạc A-ta-ca-ma quá khô hạn, phía tây A-ma-dôn quá ẩm ướt; Ca-ri-bê, Trung Mỹ chịu bão nhiệt đới và lũ lụt.</li></ul><h4>3. Sông, hồ</h4><ul><li>Mạng lưới sông phát triển, nhiều sông lớn, dài, nhiều nước quanh năm (A-ma-dôn, Ô-ri-nô-cô...): giao thông, nước tưới, thuỷ điện lớn, du lịch. Hồ đa số nhỏ, nguồn gốc kiến tạo, núi lửa, băng hà (hồ Ti-ti-ca-ca ở độ cao 3 800 m, diện tích 8 300 km²).</li></ul><h4>4. Sinh vật</h4><ul><li>Thảm thực vật rất đa dạng: rừng nhiệt đới, rừng cận nhiệt, xa van, rừng thưa, hoang mạc, bán hoang mạc. Động vật phong phú, nhiều loài đặc hữu. Rừng A-ma-dôn (&gt;5 triệu km²) là rừng nhiệt đới rộng nhất thế giới (\"lá phổi xanh\" của Trái Đất).</li><li>Rừng cung cấp gỗ, có ý nghĩa đa dạng sinh học, điều hoà khí hậu; tuy nhiên diện tích rừng tự nhiên đang giảm do khai phá lấy gỗ, đất canh tác, làm đường giao thông.</li></ul><h4>5. Khoáng sản</h4><ul><li>Giàu tài nguyên, tập trung ở núi An-đét và đông nam sơn nguyên Bra-xin: sắt (Bra-xin), đồng (Chi-lê), chì – kẽm, bạc (Bô-li-vi-a, Pê-ru, Ác-hen-ti-na), dầu mỏ, khí tự nhiên (Vê-nê-xu-ê-la, Cô-lôm-bi-a, vùng biển Ca-ri-bê), thiếc, man-gan, ni-ken... Là cơ sở phát triển công nghiệp và xuất khẩu, nhưng nhiều loại có nguy cơ cạn kiệt do khai thác quá mức.</li></ul><h4>6. Biển</h4><ul><li>Giáp ba đại dương, biển rộng; tài nguyên sinh vật biển phong phú (nhất là vùng biển Thái Bình Dương) → khai thác thuỷ sản, xây cảng biển, giao thông vận tải biển; nhiều bãi biển đẹp (Ca-ri-bê) → du lịch biển.</li></ul><h3>III. Dân cư và xã hội</h3><h4>1. Dân cư</h4><ul><li>Dân số 652 triệu người (2020); đông nhất: Bra-xin (211,8 triệu), Mê-hi-cô (127,8 triệu). Tỉ lệ gia tăng dân số giảm mạnh (0,94% năm 2020), có chênh lệch giữa các nước.</li><li>Đa dạng về chủng tộc (Ơ-rô-pê-ô-it, Môn-gô-lô-it, Nê-grô-it và người lai). Đang trong thời kì dân số vàng, xu hướng già hoá: 15–64 tuổi chiếm 67,2%, từ 65 tuổi trở lên 8,9% (2020).</li><li>Mật độ trung bình ~32 người/km² (thấp); tập trung đông ở đảo lớn, vùng ven biển, đồng bằng màu mỡ; thưa thớt ở núi cao, rừng mưa nhiệt đới, vùng khô hạn.</li><li>Ảnh hưởng: lực lượng lao động dồi dào, thị trường tiêu thụ lớn; nhưng phân bố không hợp lí gây khó khăn khai thác tài nguyên; thách thức an ninh xã hội, việc làm, di cư.</li></ul><h4>2. Đô thị hoá</h4><ul><li>Gắn với quá trình nhập cư và lịch sử khai thác lãnh thổ; các đô thị phát triển từ thế kỉ XVI sau khi thực dân Tây Ban Nha, Bồ Đào Nha xâm chiếm.</li><li>Tỉ lệ dân đô thị cao (khoảng 80% năm 2020; U-ru-goay, Ác-hen-ti-na &gt;90%). Tập trung nhiều siêu đô thị (6 siêu đô thị &gt;10 triệu dân: Xao Pao-lô, Mê-hi-cô Xi-ti, Bu-ê-nốt Ai-rét, Ri-ô đê Gia-nê-rô, Bô-gô-ta, Li-ma).</li><li>Đô thị hoá thúc đẩy công nghiệp, dịch vụ, lan toả lối sống đô thị; nhưng đô thị hoá tự phát gây thất nghiệp, ô nhiễm môi trường, tệ nạn xã hội, vấn đề an ninh trật tự.</li></ul><h4>3. Xã hội</h4><ul><li>Nền văn hoá độc đáo (\"văn hoá Mỹ La-tinh\"): lễ hội, ẩm thực, âm nhạc, vũ điệu, kết hợp văn minh cổ đại (In-ca, May-a, A-dơ-tếch) với văn hoá di dân → thu hút du lịch quốc tế.</li><li>Chất lượng cuộc sống chuyển biến tích cực (tuổi thọ, số năm đi học tăng); nhưng vẫn còn chênh lệch giàu nghèo (tỉ lệ nghèo cao), xung đột xã hội ở một số quốc gia.</li></ul>"
+    },
+    {
+      "id": 7,
+      "group": "Khu vực Mỹ La-tinh",
+      "name": "Bài 7 · Mỹ La-tinh: kinh tế",
+      "title": "BÀI 7. KINH TẾ KHU VỰC MỸ LA-TINH",
+      "sgk": "SGK tr. 30",
+      "html": "<h3>I. Tình hình phát triển kinh tế</h3><h4>1. Quy mô GDP</h4><ul><li>Mỹ La-tinh đóng góp khoảng 6% GDP thế giới (2020). Quy mô GDP giữa các nước chênh lệch lớn; lớn nhất: Bra-xin (1 448,7 tỉ USD), Mê-hi-cô (1 073,9 tỉ USD).</li></ul><h4>2. Tốc độ tăng GDP</h4><ul><li>Tiến hành công nghiệp hoá khá sớm (thế kỉ XIX). Nền kinh tế phụ thuộc nhiều vào nước ngoài (vốn, công nghệ, thị trường) cùng bất ổn chính trị, xã hội → tốc độ tăng trưởng GDP luôn biến động (6,2% năm 1961; 6,7% năm 1980; 3,6% năm 2000; 6,4% năm 2010; –6,7% năm 2020).</li></ul><h4>3. Cơ cấu kinh tế</h4><ul><li>Từ 1990 nhiều nước chuyển sang nền kinh tế thị trường; cơ cấu chuyển dịch theo hướng tăng tỉ trọng dịch vụ (dịch vụ chiếm 60,3% GDP năm 2020; công nghiệp – xây dựng 28,3%; nông, lâm, thuỷ sản 6,5%).</li></ul><h3>II. Các ngành kinh tế</h3><h4>1. Nông nghiệp</h4><ul><li>Điều kiện thuận lợi; cơ cấu cây trồng đa dạng: cây lương thực (ngô, lúa mì; 2020 sản xuất hơn 208 triệu tấn; hàng đầu: Bra-xin, Ác-hen-ti-na, Pa-ra-goay, Mê-hi-cô), cây công nghiệp (cà phê, ca cao, đậu tương, mía, thuốc lá, bông, cao su... – là thế mạnh), cây ăn quả.</li><li>Vật nuôi chủ yếu: bò, gia cầm; chăn nuôi phát triển nhất ở Bra-xin, Mê-hi-cô, Ác-hen-ti-na, Cô-lôm-bi-a.</li><li>Xu hướng: phát triển theo hướng chuyên môn hoá, hiện đại hoá (ứng dụng khoa học – công nghệ).</li></ul><h4>2. Công nghiệp</h4><ul><li>Đóng góp quan trọng vào GDP. Công nghiệp khai khoáng rất phát triển (sản xuất 45% lượng đồng, 50% bạc, 21% kẽm thế giới); khai thác nhiều dầu mỏ, khí tự nhiên (Vê-nê-xu-ê-la, Mê-hi-cô...).</li><li>Gần đây chú trọng công nghiệp chế biến, chế tạo, nhiều sản phẩm công nghệ cao (ô tô, máy bay...). Phát triển mạnh nhất: Ác-hen-ti-na, Bra-xin, Chi-lê, Mê-hi-cô.</li></ul><h4>3. Dịch vụ</h4><ul><li>Đóng góp nhiều nhất vào GDP, tỉ trọng có xu hướng tăng. Quan trọng là ngoại thương: xuất khẩu chủ yếu quặng khoáng sản, dầu thô, nông sản nhiệt đới, thịt, sữa; 2020 xuất khẩu 1 189,1 tỉ USD, nhập khẩu 1 146,5 tỉ USD. Đối tác chính: Hoa Kỳ, EU, Trung Quốc.</li><li>Du lịch: thu hút lượng lớn khách nhờ cảnh quan thiên nhiên đa dạng, nền văn hoá đặc sắc (năm 2019 đón ~202 triệu khách quốc tế, doanh thu hơn 75,6 tỉ USD).</li></ul>"
+    },
+    {
+      "id": 9,
+      "group": "Liên minh châu Âu (EU)",
+      "name": "Bài 9 · Liên minh châu Âu (EU)",
+      "title": "BÀI 9. LIÊN MINH CHÂU ÂU – MỘT LIÊN KẾT KINH TẾ KHU VỰC LỚN",
+      "sgk": "SGK tr. 37",
+      "html": "<p>Số thành viên: 27 (năm 2021). Trụ sở: Brúc-xen (Bỉ).</p><h3>I. Quy mô, mục tiêu và thể chế hoạt động của EU</h3><h4>1. Quy mô</h4><ul><li>1957: Cộng đồng kinh tế châu Âu thành lập với 6 nước. 1967: hợp nhất với Cộng đồng Than và Thép châu Âu và Cộng đồng Nguyên tử châu Âu → Cộng đồng châu Âu (tiền thân của EU). 1-11-1993: Hiệp ước Ma-xtrích có hiệu lực → chính thức thành lập EU.</li><li>Quy mô ngày càng mở rộng cả số thành viên, diện tích, dân số, GDP. Năm 2021: 27 thành viên, chiếm khoảng 5,8% dân số, đóng góp 17,8% GDP toàn thế giới. (Anh rời EU tháng 1-2020 sau 47 năm; Cộng hoà Síp thuộc Tây Nam Á nhưng gia nhập EU từ 2004.)</li></ul><div class=\"tbl\"><table><tr><th>Năm</th><th>1957</th><th>1993</th><th>1995</th><th>2004</th><th>2007</th><th>2013</th><th>2021</th></tr><tr><td>Số thành viên</td><td>6</td><td>12</td><td>15</td><td>25</td><td>27</td><td>28</td><td>27</td></tr><tr><td>Dân số (triệu người)</td><td>167,0</td><td>349,1</td><td>445,9</td><td>457,2</td><td>495,0</td><td>506,0</td><td>447,7</td></tr><tr><td>GDP (nghìn tỉ USD)</td><td>1,1</td><td>6,8</td><td>8,3</td><td>11,4</td><td>14,7</td><td>15,3</td><td>17,1</td></tr></table></div><h4>2. Mục tiêu của EU</h4><ul><li>Theo Hiệp ước Ma-xtrích (1993): xây dựng và phát triển liên minh kinh tế và tiền tệ với một đơn vị tiền tệ chung; liên minh về chính sách đối ngoại, an ninh chung; hợp tác về tư pháp, nội vụ. Ba trụ cột: Cộng đồng châu Âu (liên minh thuế quan, thị trường nội địa, liên minh kinh tế và tiền tệ) – Chính sách đối ngoại và an ninh chung – Hợp tác về tư pháp và nội vụ.</li><li>Mục tiêu trong khu vực: thúc đẩy hoà bình, tự do, an ninh, hạnh phúc của công dân; thúc đẩy tiến bộ khoa học – công nghệ; thiết lập thị trường nội bộ, liên minh kinh tế – tiền tệ; phát triển bền vững dựa trên tăng trưởng kinh tế cân bằng, cạnh tranh cao, tiến bộ xã hội.</li><li>Mục tiêu trên thế giới: duy trì và phát huy giá trị, lợi ích của EU; đóng góp cho hoà bình, an ninh, phát triển bền vững của Trái Đất; thương mại tự do, công bằng, xoá đói giảm nghèo.</li></ul><h4>3. Thể chế hoạt động</h4><p>Theo Hiệp ước Ma-xtrích, bốn cơ quan thể chế:</p><ul><li>Hội đồng châu Âu: cơ quan quyền lực cao nhất, gồm 27 nguyên thủ các nước; họp 4 lần/năm; quyết định đường lối chính trị, đối ngoại, an ninh chung, trao đổi về thể chế, hiến pháp, chính sách kinh tế – tiền tệ (không thông qua các dự thảo luật).</li><li>Nghị viện châu Âu: cơ quan làm luật, đại diện cho công dân EU; nhiệm vụ: lập pháp, giám sát, tài chính.</li><li>Uỷ ban châu Âu (Uỷ ban Liên minh châu Âu): cơ quan điều hành, đại diện cho lợi ích chung; đề xuất, giám sát thực hiện luật, quản lí ngân sách, hoà giải tranh chấp nội bộ, đại diện EU đối ngoại, đàm phán quốc tế.</li><li>Hội đồng Bộ trưởng EU (Hội đồng Liên minh châu Âu): cơ quan làm luật, đại diện các chính phủ, nơi các bộ trưởng họp thảo luận dự thảo luật; có 250 tiểu ban, nhóm công tác phụ trách 10 lĩnh vực.</li></ul><p>Ngoài ra EU còn có 3 cơ quan quản lí: Toà án Công lí, Ngân hàng Trung ương châu Âu, Toà án Kiểm toán châu Âu. Các nước thành viên có hiến pháp riêng nhưng phải phù hợp với hiến pháp của EU.</p><h3>II. Vị thế của EU trong nền kinh tế thế giới</h3><h4>1. Quy mô nền kinh tế</h4><ul><li>Năm 2021, GDP của EU chiếm 17,8% GDP toàn cầu, lớn thứ ba thế giới (sau Hoa Kỳ, Trung Quốc). GDP/người cao (38 234 USD), gấp 3,1 lần mức trung bình thế giới.</li><li>Ba nền kinh tế lớn nhất EU: Đức, Pháp, I-ta-li-a – đều thuộc nhóm G7.</li></ul><h4>2. Một số lĩnh vực dịch vụ</h4><ul><li>Thương mại: trung tâm thương mại lớn, đối tác thương mại hàng đầu của 80 quốc gia; trị giá xuất khẩu hàng hoá và dịch vụ cao nhất thế giới (31,0% trị giá toàn cầu năm 2021).</li><li>Đầu tư nước ngoài: giá trị đầu tư ra nước ngoài cao thứ hai thế giới (sau Hoa Kỳ); tập trung vào dầu khí, chế tạo; vốn ODA cao nhất thế giới (19,0 tỉ USD năm 2021).</li><li>Tài chính ngân hàng: tác động đến quy định, sự minh bạch, dịch vụ và công nghệ tài chính của thế giới; trung tâm tài chính lớn: Phrăng-phuốc (Đức), Pa-ri (Pháp), Am-xtéc-đam (Hà Lan).</li></ul><h4>3. Một số lĩnh vực sản xuất</h4><ul><li>Dẫn đầu xu hướng hiện đại hoá: chế tạo máy, hoá chất, hàng không – vũ trụ, sản xuất hàng tiêu dùng. Thị phần xuất khẩu lớn thế giới (2021): dược phẩm 62,9%, máy bay 69,3%, ô tô 49,7%, máy công cụ 55,1%.</li></ul><h3>III. Một số biểu hiện của hợp tác và liên kết trong EU</h3><h4>1. Thiết lập một EU tự do, an ninh và công lí</h4><ul><li>Tự do: bốn quyền tự do: tự do di chuyển, tự do lưu thông dịch vụ, hàng hoá và tiền vốn. Công dân EU được tự do sinh sống, làm việc. Xây dựng thị trường chung (hợp tác chặt chẽ, cạnh tranh bình đẳng, thủ tục minh bạch) → thúc đẩy chuyên môn hoá, tạo việc làm, giảm rào cản thương mại, cải thiện kinh doanh.</li><li>An ninh: chính sách quốc phòng và an ninh chung bảo vệ hoà bình, ổn định; hợp tác phòng chống tội phạm, khủng bố, nhập cư bất hợp pháp, dịch bệnh.</li><li>Công lí: thiết lập các thủ tục chung giúp thực thi công lí nhanh chóng, bình đẳng; phán quyết ở nước này có thể áp dụng ở nước khác.</li></ul><h4>2. Liên minh kinh tế và tiền tệ – đồng tiền chung Ơ-rô</h4><ul><li>Các nước thành viên thống nhất chính sách kinh tế chung, hệ thống tiền tệ chung (ngân hàng trung ương, đồng tiền chung), chính sách tiền tệ chung → thương mại tăng cường, lao động và hàng hoá dịch chuyển dễ, giá cả minh bạch, cạnh tranh công bằng.</li><li>Đồng Ơ-rô (19 quốc gia dùng, 2021): bảo vệ nền kinh tế và hệ thống tài chính khỏi khủng hoảng, giảm phụ thuộc loại tiền khác, thuận tiện sản xuất – kinh doanh, thúc đẩy đầu tư xuyên biên giới, ổn định tài chính. Tuy nhiên vẫn tiềm ẩn rủi ro gây khó khăn cho kinh tế một số nước.</li></ul><h4>3. Hợp tác chuyển đổi kĩ thuật số và phát triển bền vững</h4><ul><li>Chuyển đổi kĩ thuật số: hợp tác tiếp cận, điều tiết thị trường toàn cầu, tiêu chuẩn công nghệ, kiểm soát dữ liệu; lĩnh vực: trí tuệ nhân tạo (AI), điện toán đám mây, thiết bị di động, công nghệ lượng tử.</li><li>Phát triển bền vững: thống nhất mục tiêu phát triển kinh tế xanh (tăng trưởng cân bằng, tiến bộ xã hội, bảo vệ môi trường, khai thác hiệu quả tài nguyên, thúc đẩy khoa học – công nghệ). Thoả thuận Xanh của EU (2020): giảm phát thải khí nhà kính ít nhất 55% vào 2030 (so với 1990).</li><li>Thách thức: cạnh tranh của các trung tâm kinh tế khác, chênh lệch trình độ phát triển giữa các thành viên.</li></ul>"
+    },
+    {
+      "id": 11,
+      "group": "Khu vực Đông Nam Á",
+      "name": "Bài 11 · Đông Nam Á: vị trí, tự nhiên, dân cư",
+      "title": "BÀI 11. VỊ TRÍ ĐỊA LÍ, ĐIỀU KIỆN TỰ NHIÊN, DÂN CƯ VÀ XÃ HỘI KHU VỰC ĐÔNG NAM Á",
+      "sgk": "SGK tr. 46",
+      "html": "<p>Diện tích: khoảng 4,5 triệu km²; dân số: 668,4 triệu người (năm 2020); gồm 11 quốc gia.</p><h3>I. Phạm vi lãnh thổ và vị trí địa lí</h3><ul><li>Gồm 2 bộ phận: Đông Nam Á lục địa (bán đảo Trung Ấn) và Đông Nam Á hải đảo. Nằm ở phía đông nam châu Á, khoảng vĩ độ 28°B – 10°N, kinh độ 92°Đ – 152°Đ. Giáp Đông Á (bắc), Nam Á và vịnh Ben-gan (tây), Thái Bình Dương (đông), Ô-xtrây-li-a và Ấn Độ Dương (nam).</li><li>Thuận lợi: là cầu nối giữa lục địa Á – Âu với lục địa Ô-xtrây-li-a; nơi giao thoa các luồng sinh vật và các vành đai sinh khoáng → tài nguyên phong phú; có tuyến đường biển quốc tế quan trọng đi qua, đặc biệt eo biển Ma-lắc-ca là đầu mối hàng hải lớn; giao thoa nhiều nền văn hoá; vị trí địa – chính trị quan trọng, thuận lợi giao lưu, phát triển kinh tế.</li><li>Khó khăn: thường xuyên chịu thiên tai (bão, động đất, núi lửa, sóng thần); ảnh hưởng trực tiếp đến vấn đề chủ quyền và an ninh quốc phòng.</li></ul><h3>II. Điều kiện tự nhiên và tài nguyên thiên nhiên</h3><h4>1. Địa hình và đất</h4><ul><li>Lục địa: địa hình bị chia cắt mạnh bởi các dãy núi hướng tây bắc – đông nam hoặc bắc – nam; có các đồng bằng châu thổ (sông Hồng, Mê Nam, Xa-lu-en, I-ra-oa-đi, Mê Công...). Đất chủ yếu: feralit ở miền đồi núi, phù sa ở đồng bằng → thuận lợi phát triển nông nghiệp với cơ cấu cây trồng đa dạng; địa hình chia cắt gây khó khăn giao lưu.</li><li>Hải đảo: chủ yếu là núi trẻ nhiều núi lửa; đồng bằng nhỏ hẹp ven biển (đồng bằng lớn ở Ca-li-man-tan, Xu-ma-tra, Niu Ghi-nê). Đất khá màu mỡ.</li></ul><h4>2. Khí hậu</h4><ul><li>Phần lớn nằm trong đới khí hậu xích đạo và nhiệt đới: nhiệt độ cao (21–27°C), độ ẩm lớn (&gt;80%), mưa nhiều (1 000–2 000 mm). Lục địa và phần lớn Phi-líp-pin: nhiệt đới gió mùa; hải đảo: nhiệt đới gió mùa, xích đạo, cận xích đạo; vùng núi cao phân hoá theo đai cao.</li><li>Thuận lợi: phát triển nông nghiệp nhiệt đới, du lịch, cư trú. Khó khăn: thiên tai (bão, áp thấp nhiệt đới, lũ lụt); biến đổi khí hậu và nước biển dâng ảnh hưởng đến vùng ven biển.</li></ul><h4>3. Sông, hồ</h4><ul><li>Lục địa: mạng lưới sông dày đặc, nhiều sông lớn (Mê Công, I-ra-oa-đi, Hồng, Mê Nam...), chế độ nước theo mùa; hải đảo: sông ngắn, nhiều nước. Vai trò: cung cấp nước, bồi đắp phù sa, đánh bắt, nuôi trồng thuỷ sản, giao thông, thuỷ điện.</li><li>Nhiều hồ tự nhiên: Tôn-lê Sáp (Cam-pu-chia) là hồ nước ngọt lớn nhất khu vực; hồ In-lê, Mê-ra, Tô-ba... → trữ nước ngọt, khai thác thuỷ sản, du lịch.</li></ul><h4>4. Sinh vật</h4><ul><li>Tài nguyên sinh vật và đa dạng sinh học phong phú bậc nhất thế giới; rừng nhiệt đới ~2 triệu km² (rừng mưa nhiệt đới và rừng nhiệt đới gió mùa); nhiều loại gỗ quý (lim, nghiến, táu...). Cơ sở cung cấp nguyên liệu cho công nghiệp chế biến, xuất khẩu gỗ. Tuy nhiên bị khai thác quá mức, phá rừng lấy gỗ và đất canh tác là vấn đề cấp bách.</li></ul><h4>5. Khoáng sản</h4><ul><li>Nằm trong vành đai sinh khoáng → đa dạng: thiếc (Ma-lai-xi-a 50% trữ lượng thế giới), than đá, sắt, bô-xít, dầu mỏ, khí tự nhiên, đồng, ni-ken (In-đô-nê-xi-a), crôm (Phi-líp-pin)... Là nguyên liệu cho nhiệt điện, luyện kim, hoá dầu... và nguồn hàng xuất khẩu.</li></ul><h4>6. Biển</h4><ul><li>Vùng biển rộng lớn thuộc Ấn Độ Dương và Thái Bình Dương; giàu hải sản, khoáng sản, nhiều bãi biển đẹp, vịnh biển có thể xây cảng nước sâu → thuận lợi phát triển các ngành kinh tế biển.</li></ul><h3>III. Dân cư và xã hội</h3><h4>1. Dân cư</h4><ul><li>Dân số đông (~8% dân số thế giới, 2020), tỉ lệ tăng tự nhiên giảm nhưng còn cao (1,1% năm 2020). Thuận lợi: thị trường tiêu thụ lớn, thu hút đầu tư; cơ cấu dân số trẻ, nguồn lao động dồi dào. Khó khăn: sức ép nâng cao chất lượng cuộc sống, bảo vệ môi trường, việc làm; một số nước già hoá dân số → an sinh xã hội, chăm sóc y tế.</li><li>Cơ cấu giới tương đối cân bằng (nam 49,98%, nữ 50,02%). Nhiều dân tộc; người Mã Lai là nhóm lớn nhất ở hải đảo; người Hoa sống rải rác khắp khu vực.</li><li>Mật độ trung bình 148 người/km² (2020); đông ở đồng bằng, ven biển, thưa ở vùng núi. Xin-ga-po cao nhất (8 019 người/km²), Lào thấp nhất (32 người/km²).</li><li>Đô thị hoá: tỉ lệ dân thành thị chưa cao (49% năm 2020), chênh lệch giữa các nước, tăng nhanh ở Phi-líp-pin, In-đô-nê-xi-a. Siêu đô thị: Ma-ni-la, Băng Cốc, Gia-các-ta. Đô thị thu hút dân cư, lao động, thúc đẩy tăng trưởng và chuyển dịch cơ cấu; nhưng một số đô thị quá tải về việc làm, nhà ở, dịch vụ, giao thông.</li></ul><h4>2. Xã hội</h4><ul><li>Phong tục, tập quán, sinh hoạt văn hoá có nhiều nét tương đồng → cơ sở thuận lợi để hợp tác cùng phát triển. Có hầu hết các tôn giáo lớn (Thiên Chúa giáo, Phật giáo, Hồi giáo, Ấn Độ giáo...).</li><li>Mức sống chênh lệch giữa các nước (Xin-ga-po, Bru-nây cao nhất khu vực). Tình hình chính trị – xã hội tương đối ổn định là điều kiện thuận lợi để giao lưu hợp tác và phát triển kinh tế – xã hội.</li></ul>"
+    },
+    {
+      "id": 12,
+      "group": "Khu vực Đông Nam Á",
+      "name": "Bài 12 · Đông Nam Á: kinh tế",
+      "title": "BÀI 12. KINH TẾ KHU VỰC ĐÔNG NAM Á",
+      "sgk": "SGK tr. 53",
+      "html": "<h3>I. Tình hình phát triển kinh tế</h3><ul><li>Quy mô GDP tăng liên tục (2000–2020: 614,9 → 3 083,3 tỉ USD) nhưng còn nhỏ so với thế giới (~3,6% GDP toàn cầu, 2020).</li><li>Là khu vực có nền kinh tế phát triển năng động bậc nhất thế giới, tốc độ tăng trưởng cao hơn mức trung bình thế giới (2000: 7,0% so với 4,5%; 2010: 7,8% so với 4,5%; 2020: –1,1% so với –3,3%).</li><li>Cơ cấu kinh tế chuyển dịch theo hướng công nghiệp hoá, hiện đại hoá; một số nước chú trọng phát triển kinh tế tri thức, đẩy mạnh nghiên cứu và phát triển.</li><li>Nguyên nhân thành tựu: tận dụng lợi thế vị trí địa lí, điều kiện tự nhiên, tài nguyên, lực lượng lao động, thu hút đầu tư nước ngoài. Hạn chế: chênh lệch trình độ giữa các nước; nhiều thách thức trong bối cảnh toàn cầu hoá.</li></ul><h3>II. Các ngành kinh tế</h3><h4>1. Nông nghiệp, lâm nghiệp và thuỷ sản</h4><p>Nền nông nghiệp nhiệt đới, cơ cấu sản phẩm đa dạng. Tỉ trọng trong GDP giảm nhưng vẫn quan trọng: đảm bảo lương thực, thực phẩm và là mặt hàng xuất khẩu đem lại ngoại tệ lớn. Một số nước đẩy mạnh nông nghiệp sản xuất hàng hoá quy mô lớn.</p><h5>a) Nông nghiệp</h5><ul><li>Trồng trọt là ngành chính: lúa gạo, cây công nghiệp, cây ăn quả.</li><li>Lúa gạo: cây lương thực truyền thống, quan trọng nhất; sản lượng tăng, đảm bảo nhu cầu và có xuất khẩu. In-đô-nê-xi-a có sản lượng lúa gạo lớn nhất khu vực (54,6 triệu tấn, thứ ba thế giới, 2020). Thái Lan và Việt Nam là hai nước xuất khẩu gạo hàng đầu thế giới.</li><li>Cây công nghiệp: giá trị xuất khẩu cao; đứng hàng đầu thế giới: cao su, cọ dầu, cà phê, hồ tiêu. Cao su: Ma-lai-xi-a, In-đô-nê-xi-a, Thái Lan, Việt Nam; cọ dầu: In-đô-nê-xi-a, Ma-lai-xi-a; cà phê và hồ tiêu: Việt Nam, In-đô-nê-xi-a, Ma-lai-xi-a, Thái Lan.</li><li>Cây ăn quả: rất đa dạng (xoài, chôm chôm, sầu riêng, dứa, chuối...), là mặt hàng xuất khẩu đáng kể.</li><li>Chăn nuôi được chú trọng: trâu, bò (Mi-an-ma, In-đô-nê-xi-a, Thái Lan, Việt Nam); lợn (Việt Nam, Phi-líp-pin, Thái Lan, In-đô-nê-xi-a); gia cầm phổ biến.</li></ul><h5>b) Lâm nghiệp</h5><ul><li>Quan trọng ở In-đô-nê-xi-a, Lào, Thái Lan, Mi-an-ma, Việt Nam. Sản lượng gỗ tròn tăng (2020: 302,0 triệu m³, ~7,7% thế giới). Xu hướng: giảm khai thác gỗ rừng tự nhiên, tăng diện tích và sản lượng gỗ rừng trồng, xây dựng và bảo vệ vườn quốc gia → lâm nghiệp bền vững, bảo tồn đa dạng sinh học.</li></ul><h5>c) Thuỷ sản</h5><ul><li>Ngành truyền thống, phát triển mạnh; 2020 đóng góp ~25% sản lượng thuỷ sản toàn cầu. Sản xuất lớn: In-đô-nê-xi-a, Việt Nam, Phi-líp-pin. Xuất khẩu chủ lực: tôm, cá ngừ đại dương, cá da trơn.</li></ul><p>Khai thác theo hướng công nghiệp hoá, hiện đại hoá, bền vững; chú trọng nuôi trồng (Thái Lan, Việt Nam, Phi-líp-pin). Thách thức: suy giảm nguồn tài nguyên thuỷ sản.</p><h4>2. Công nghiệp</h4><ul><li>Vai trò quan trọng: thúc đẩy chuyển dịch cơ cấu theo hướng công nghiệp hoá, hiện đại hoá; tạo việc làm; tăng nguồn thu ngoại tệ. Trung tâm công nghiệp lớn: Băng Cốc, Gia-các-ta, TP. Hồ Chí Minh...</li><li>Cơ khí chế tạo: động lực chính thúc đẩy tăng trưởng và tăng khả năng cạnh tranh; thế mạnh của Thái Lan, In-đô-nê-xi-a, Xin-ga-po, Việt Nam.</li><li>Điện tử – tin học: ngành mũi nhọn của nhiều nước (Xin-ga-po, Thái Lan, Ma-lai-xi-a, Việt Nam...); dựa vào nguồn lao động trẻ, trình độ kĩ thuật, thu hút đầu tư nước ngoài; tham gia chuỗi giá trị toàn cầu.</li><li>Chế biến thực phẩm và sản xuất hàng tiêu dùng: dựa vào nông sản nhiệt đới, thị trường tiêu thụ lớn, lao động dồi dào; phân bố ở mọi nước, nhất là In-đô-nê-xi-a, Thái Lan, Việt Nam, Phi-líp-pin.</li><li>Khai thác khoáng sản: quan trọng ở nhiều nước; thiếc (Ma-lai-xi-a, In-đô-nê-xi-a, Mi-an-ma, Thái Lan); dầu mỏ, khí tự nhiên (Bru-nây, Ma-lai-xi-a, In-đô-nê-xi-a, Việt Nam).</li></ul><h4>3. Dịch vụ</h4><p>Ngày càng có vai trò quan trọng, tỉ trọng lao động và giá trị trong GDP tăng.</p><ul><li>Thương mại: nội thương phát triển nhanh (siêu thị, trung tâm thương mại, thương mại điện tử; mạnh ở Xin-ga-po, In-đô-nê-xi-a, Ma-lai-xi-a, Thái Lan); ngoại thương đóng vai trò then chốt, đối tác lớn: Trung Quốc, Hoa Kỳ, Hàn Quốc; hầu hết các nước xuất siêu; xuất khẩu: nông sản, thuỷ sản, khoáng sản, dệt may; nhập khẩu: máy móc, hàng tiêu dùng. Thương mại nội khối chiếm ~25% tổng trị giá xuất nhập khẩu toàn khu vực (2020: xuất khẩu 1 676,3 tỉ USD, nhập khẩu 1 526,6 tỉ USD).</li><li>Giao thông vận tải: được chú trọng hiện đại hoá. Đường bộ: Hành lang Đông – Tây, đường cao tốc Xuyên Á... Đường sắt: phổ biến ở lục địa (~20 000 km, 2020); đường biển: &gt;500 cảng (Hải Phòng, Sài Gòn, Y-an-gun, Băng Cốc, Xin-ga-po...; Xin-ga-po là cảng nhộn nhịp bậc nhất thế giới); hàng không: sân bay lớn Chan-gi (Xin-ga-po), Xu-va-na-bu-mi (Thái Lan), Cu-a-la Lăm-pơ (Ma-lai-xi-a), Tân Sơn Nhất, Nội Bài.</li><li>Tài chính ngân hàng: đang phát triển, hội nhập thế giới; dần thành động lực thúc đẩy kinh tế; trung tâm lớn: Xin-ga-po, Cu-a-la Lăm-pơ, Băng Cốc, Gia-các-ta, TP. Hồ Chí Minh.</li><li>Du lịch: vai trò ngày càng quan trọng (2019 đóng góp hơn 393 tỉ USD vào GDP; thu hút ~10% khách du lịch toàn cầu). Nước mạnh: Thái Lan, Việt Nam, In-đô-nê-xi-a, Xin-ga-po. Điểm nổi tiếng:</li></ul><p>Ăng-co Vát, vịnh Hạ Long, Ba-li, Ba-gan, Cu-a-la Lăm-pơ, Băng Cốc.</p>"
+    },
+    {
+      "id": 13,
+      "group": "Khu vực Đông Nam Á",
+      "name": "Bài 13 · ASEAN",
+      "title": "BÀI 13. HIỆP HỘI CÁC QUỐC GIA ĐÔNG NAM Á (ASEAN)",
+      "sgk": "SGK tr. 61",
+      "html": "<h3>I. Mục tiêu và cơ chế hoạt động của ASEAN</h3><p>ASEAN thành lập 8-8-1967 tại Băng Cốc (Thái Lan) với 5 nước ban đầu: In-đô-nê-xi-a, Ma-lai-xi-a, Phi-líp-pin, Xin-ga-po, Thái Lan. Hiện nay 10/11 quốc gia khu vực là thành viên (Đông Ti-mo được kết nạp nguyên tắc 11-2022). Năm 2015, Cộng đồng ASEAN ra đời dựa trên 3 trụ cột: Cộng đồng Chính trị – An ninh, Cộng đồng Kinh tế, Cộng đồng Văn hoá – Xã hội.</p><h4>1. Mục tiêu</h4><p>Hiến chương ASEAN (có hiệu lực 2008) khẳng định lại mục tiêu của Tuyên bố Băng Cốc (1967), bổ sung thêm 15 mục tiêu. Mục tiêu chung: đoàn kết, hợp tác vì một ASEAN hoà bình, an ninh, ổn định, cùng phát triển – hướng tới \"Một Tầm nhìn, Một Bản sắc, Một Cộng đồng\".</p><ul><li>Thúc đẩy tăng trưởng kinh tế, tiến bộ xã hội và phát triển văn hoá, thu hẹp khoảng cách phát triển.</li><li>Thúc đẩy hoà bình, ổn định khu vực; duy trì khu vực không có vũ khí hạt nhân và vũ khí huỷ diệt hàng loạt.</li><li>Thúc đẩy hợp tác tích cực, hỗ trợ lẫn nhau về các vấn đề cùng quan tâm (kinh tế, văn hoá, xã hội, giáo dục, khoa học, hành chính...).</li><li>Duy trì hợp tác chặt chẽ cùng có lợi giữa ASEAN với các nước hoặc tổ chức quốc tế.</li></ul><h4>2. Cơ chế hoạt động</h4><p>Nguyên tắc chủ đạo: không can thiệp vào công việc nội bộ, tham vấn và ra quyết định bằng đồng thuận.</p><div class=\"tbl\"><table><tr><th>Cơ quan</th><th>Chức năng, nhiệm vụ</th></tr><tr><td>Cấp cao ASEAN</td><td>Cơ quan hoạch định chính sách cao nhất; đưa ra chỉ đạo về chính sách và quyết định các vấn đề quan trọng liên quan thực hiện mục tiêu, lợi ích các thành viên. Họp 2 lần/năm do nước giữ chức Chủ tịch ASEAN chủ trì.</td></tr><tr><td>Hội đồng Điều phối ASEAN</td><td>Chuẩn bị các cuộc họp Cấp cao (các Bộ trưởng ngoại giao), điều phối thực hiện các thoả thuận, quyết định của Hội nghị Cấp cao; theo dõi tổng thể các hoạt động.</td></tr><tr><td>Các Hội đồng Cộng đồng ASEAN</td><td>Bảo đảm thực hiện các quyết định của Cấp cao liên quan; điều phối công việc trong các lĩnh vực phụ trách.</td></tr><tr><td>Các cơ quan chuyên ngành cấp Bộ trưởng ASEAN</td><td>Thực hiện thoả thuận, quyết định của Cấp cao trong phạm vi phụ trách; tăng cường hợp tác trong các lĩnh vực chuyên ngành.</td></tr></table></div><h3>II. Một số hợp tác của ASEAN</h3><h4>1. Hợp tác về kinh tế</h4><ul><li>Hợp tác nội khối: khu vực thương mại tự do AFTA (1992, xoá bỏ rào cản thuế quan); Hiệp định Thương mại hàng hoá ASEAN ATIGA (2009); Cộng đồng Kinh tế ASEAN (AEC) chính thức ra đời 2015 (Cu-a-la Lăm-pơ); các khu kinh tế đặc biệt (SEZ) ở Thái Lan, In-đô-nê-xi-a, Phi-líp-pin, Việt Nam...</li><li>Hợp tác với các nước, khu vực ngoài ASEAN: liên kết kinh tế, thương mại với Hoa Kỳ, Nhật Bản, Trung Quốc, Ấn Độ, Ô-xtrây-li-a, EU...; lập các quỹ hợp tác (ASEAN – Trung Quốc, ASEAN – Nhật Bản, ASEAN – Hàn Quốc...).</li></ul><h4>2. Hợp tác về văn hoá, y tế</h4><ul><li>Xây dựng Cộng đồng Văn hoá – Xã hội ASEAN (ASCC): cộng đồng hài hoà, đoàn kết, chia sẻ, hướng tới người dân, thu hẹp khoảng cách phát triển, tạo bản sắc chung (\"Thống nhất trong đa dạng\").</li><li>Giáo dục: trao đổi nhân sự, dịch vụ giáo dục xuyên biên giới; Mạng lưới các trường đại học ASEAN (AUN), SEAMEO...; hợp tác với các nước ngoài ASEAN.</li><li>Y tế: Kho dự phòng vật tư y tế khẩn cấp khu vực (2020), Quỹ ASEAN ứng phó COVID-19. Thể thao:</li></ul><p>SEA Games, ASEAN Para Games.</p><h3>III. Thành tựu và thách thức</h3><div class=\"tbl\"><table><tr><th>Lĩnh vực</th><th>Thành tựu</th><th>Thách thức</th></tr><tr><td>Kinh tế</td><td>Trở thành khu vực kinh tế năng động, tốc độ tăng trưởng cao hơn thế giới; hội nhập sâu rộng vào kinh tế toàn cầu; nhiều hiệp định quan trọng, đặc biệt RCEP.</td><td>Trình độ phát triển còn chênh lệch, liên kết kinh tế chưa cao.</td></tr><tr><td>Văn hoá, xã hội</td><td>Đời sống người dân cải thiện; chất lượng, thể lực lao động tăng; phát triển cơ sở hạ tầng và phong cách sống tích cực; HDI cải thiện.</td><td>Vẫn còn đói nghèo; vấn đề tôn giáo, dân tộc, ô nhiễm môi trường...</td></tr><tr><td>An ninh, chính trị</td><td>Tạo dựng môi trường hoà bình, ổn định; hợp tác quốc phòng được đẩy mạnh, hợp tác đảm bảo an ninh biển.</td><td>Các diễn biến phức tạp trên Biển Đông.</td></tr></table></div><h3>IV. Sự hợp tác và vai trò của Việt Nam trong ASEAN</h3><h4>1. Sự hợp tác của Việt Nam</h4><p>Việt Nam gia nhập ASEAN ngày 28-7-1995, tích cực thúc đẩy các cơ chế hợp tác chung, tham gia nhiều lĩnh vực: kinh tế, văn hoá, bảo vệ môi trường, an ninh khu vực, qua: các hội nghị (Bộ trưởng Kinh tế, ADMM, Môi trường, Văn hoá ASEAN...); các hiệp ước, hiệp định, tuyên bố (Hiệp ước Đông Nam Á không vũ khí hạt nhân, RCEP, ATIGA, DOC – Tuyên bố ứng xử của các bên ở Biển Đông); các diễn đàn; các dự án, chương trình; các hoạt động văn hoá, thể thao (SEA Games, Liên hoan nghệ thuật</p><p>ASEAN...).</p><h4>2. Vai trò của Việt Nam</h4><p>Là một trong những thành viên tích cực nhất, đưa ra nhiều sáng kiến thúc đẩy liên kết nội và ngoại khối:</p><ul><li>Vai trò kết nạp các thành viên mới (Lào, Mi-an-ma, Cam-pu-chia); xây dựng thuận lợi hợp tác kinh tế nội khối.</li><li>Thúc đẩy kí kết các tuyên bố, thể chế: cùng xây dựng Hiến chương ASEAN (2008), DOC và Bộ Quy tắc ứng xử ở Biển Đông (COC); Hội nghị Bộ trưởng Quốc phòng ASEAN mở rộng (ADMM+, 2010); mở rộng Hội nghị Cấp cao Đông Á (Nga, Hoa Kỳ tham gia 2010); kí RCEP tại Hà Nội (2020).</li><li>Đảm nhiệm nhiều vai trò: Chủ nhà Hội nghị cấp cao ASEAN 6, Chủ tịch Uỷ ban thường trực ASEAN (2000–2001), Chủ tịch ASEAN (2010, 2020), Chủ tịch luân phiên Uỷ ban các nước ASEAN (2022).</li></ul>"
+    },
+    {
+      "id": 15,
+      "group": "Khu vực Tây Nam Á",
+      "name": "Bài 15 · Tây Nam Á: vị trí, tự nhiên, dân cư",
+      "title": "BÀI 15. VỊ TRÍ ĐỊA LÍ, ĐIỀU KIỆN TỰ NHIÊN, DÂN CƯ VÀ XÃ HỘI KHU VỰC TÂY NAM Á",
+      "sgk": "SGK tr. 67",
+      "html": "<p>Diện tích đất: khoảng 7 triệu km²; dân số: 402,5 triệu người (năm 2020); gồm 20 quốc gia.</p><h3>I. Phạm vi lãnh thổ và vị trí địa lí</h3><ul><li>Nằm ở phía tây nam châu Á, khoảng vĩ độ 12°B – 42°B, kinh độ 27°Đ – 73°Đ. Vị trí tiếp xúc của các mảng kiến tạo lớn, trên vành đai sinh khoáng Địa Trung Hải; \"cầu nối\" giữa ba châu lục: Á, Âu, Phi.</li><li>Tiếp giáp nhiều biển và vịnh biển (Biển Đỏ, biển A-ráp, vịnh Péc-xích, Địa Trung Hải, Biển Đen), thông ra Đại Tây Dương (bắc) và Ấn Độ Dương (nam). Kênh Xuy-ê nối Địa Trung Hải với Ấn Độ Dương → rút ngắn đường hàng hải quốc tế.</li><li>Khí hậu chủ yếu khô nóng nhưng tài nguyên khoáng sản phong phú. Vị trí địa – chính trị quan trọng bậc nhất: nằm giữa ba châu lục, án ngữ các tuyến giao thông quan trọng; có tuyến đường biển huyết mạch dẫn đến các mỏ dầu khí lớn vùng vịnh Péc-xích.</li></ul><h3>II. Điều kiện tự nhiên và tài nguyên thiên nhiên</h3><h4>1. Địa hình và đất</h4><ul><li>Núi, sơn nguyên: dãy Cáp-ca, Hin-đu Cúc, sơn nguyên I-ran, A-na-tô-li, A-ráp; địa hình chia cắt, hiểm trở gây khó khăn giao thông, trồng trọt, cư trú. Đất chủ yếu nâu đỏ xa van → phát triển chăn nuôi gia súc.</li><li>Đồng bằng: lớn nhất là Lưỡng Hà (sông Ti-grơ và Ơ-phrát bồi đắp), đồng bằng nhỏ ven vịnh Péc-xích, Địa Trung Hải; bằng phẳng, đất phù sa màu mỡ → thuận lợi nông nghiệp và cư trú. Nhiều hoang mạc lớn (Xi-ri, Nê-phút, Rúp-en Kha-li); đất xám hoang mạc và bán hoang mạc, không thuận lợi canh tác.</li></ul><h4>2. Khí hậu</h4><ul><li>Nằm trong đới khí hậu cận nhiệt và nhiệt đới, kiểu khí hậu lục địa là chủ yếu: khô, nóng vào mùa hạ, khô lạnh vào mùa đông. Phân hoá bắc – nam: phía bắc cận nhiệt (ven Địa Trung Hải mưa ~500 mm, vào sâu lục địa mưa giảm); phía nam nhiệt đới (mưa 100–300 mm/năm, chênh lệch nhiệt độ ngày – đêm, hai mùa lớn); miền núi phân hoá theo độ cao.</li><li>Nhìn chung ít thuận lợi cho cư trú, trồng trọt; vùng ven biển thuận lợi hơn.</li></ul><h4>3. Sông, hồ</h4><ul><li>Mạng lưới sông thưa thớt, phần lớn bắt nguồn từ núi, sơn nguyên phía bắc. Hai sông lớn: Ti-grơ (1 900 km) và Ơ-phrát (2 800 km) → đồng bằng Lưỡng Hà màu mỡ, canh tác nông nghiệp, nôi văn minh Lưỡng Hà. Các sông khác ít nước, thường chỉ có nước vào mùa mưa → thiếu nước sản xuất, sinh hoạt.</li><li>Hồ: Van (Thổ Nhĩ Kỳ), Ga-li-lê (I-xra-en), Biển Chết (hồ có độ mặn cao nhất thế giới). Nước ngầm là nguồn quan trọng nhưng nằm sâu, khó khai thác.</li></ul><h4>4. Khoáng sản</h4><ul><li>Sở hữu trên 50% trữ lượng dầu mỏ và khoảng 40% trữ lượng khí tự nhiên của thế giới (2020), tập trung ở các nước vùng vịnh Péc-xích (I-ran, Cô-oét, A-rập Xê-út, Ca-ta, Ba-ranh, UAE).</li></ul><p>Trữ lượng dầu mỏ lớn nhất: A-rập Xê-út (40,9 tỉ tấn), I-ran (21,7), I-rắc (19,6); khí tự nhiên: I-ran (32,1 nghìn tỉ m³), Ca-ta (24,7). Còn than đá, sắt, crôm, đồng, phốt phát...</p><ul><li>Dầu khí là động lực phát triển kinh tế nhiều nước, nhưng cũng là một nguyên nhân dẫn đến mâu thuẫn, tranh chấp kéo dài.</li></ul><h4>5. Sinh vật</h4><ul><li>Nghèo nàn: hoang mạc, bán hoang mạc là cảnh quan điển hình, thực vật chủ yếu cây bụi gai, động vật bò sát, gặm nhấm nhỏ; ven Địa Trung Hải có rừng lá cứng. Có khu bảo tồn, vườn quốc gia (E-in A-dat, Đu-bai) có giá trị du lịch.</li></ul><h4>6. Biển</h4><ul><li>Tiếp giáp Địa Trung Hải, Biển Đen, Biển Đỏ, biển A-ráp, Ca-xpi → thuận lợi phát triển kinh tế biển; tuyến đường biển Địa Trung Hải – Biển Đỏ – Ấn Độ Dương là tuyến thương mại huyết mạch; thông qua Biển Đen và biển Ca-xpi kết nối với châu Á, châu Âu; thuỷ sản, du lịch biển.</li></ul><h3>III. Dân cư và xã hội</h3><h4>1. Dân cư</h4><ul><li>Ít dân (402,5 triệu người, 5,2% thế giới, 2020); tăng tự nhiên còn khá cao (1,6%). Phần lớn là người Ả-rập (&gt;50%); ngoài ra Thổ Nhĩ Kỳ, Ba Tư, Do Thái, Cuốc...</li><li>Tỉ lệ nam nhiều hơn nữ (nam 52%, nữ 48%, 2020), có xu hướng tăng. Cơ cấu dân số trẻ, nhiều nước vào thời kì dân số vàng → lực lượng lao động dồi dào; nhiều lao động nhập cư (UAE ~90% lao động là nhập cư).</li><li>Mật độ thấp (~60 người/km²); chênh lệch giữa các vùng; tập trung đông ở phía bắc, đồng bằng, ven biển, vùng khai thác dầu mỏ.</li><li>Tỉ lệ dân thành thị cao (72% năm 2020; Cô-oét 100%, I-xra-en 92,6%, Gioóc-đa-ni 91,4%; thấp nhất Y-ê-men 37,9%). Thành phố lớn: I-xtan-bun, Bát-đa, Tê-hê-ran, Ri-át; là trung tâm kinh tế phát triển, thu hút dân cư, lao động.</li></ul><h4>2. Xã hội</h4><ul><li>Nơi khởi nguồn của ba tôn giáo lớn: Do Thái giáo, Ki-tô giáo, Hồi giáo (Hồi giáo phổ biến nhất). Nơi xuất hiện một trong những nền văn minh cổ đại, nhiều di sản được UNESCO công nhận (thành cổ Pê-tra, Shi-bam, Sa-ma-ra...), nhiều lễ hội, phong tục đặc sắc → thuận lợi phát triển du lịch.</li><li>Chất lượng cuộc sống ngày càng nâng cao nhưng có sự phân hoá giữa các nước, các nhóm dân cư.</li></ul><p>Xung đột sắc tộc, tôn giáo, sự can thiệp của một số cường quốc, tình hình an ninh chính trị bất ổn tác động tiêu cực đến phát triển kinh tế – xã hội.</p>"
+    },
+    {
+      "id": 16,
+      "group": "Khu vực Tây Nam Á",
+      "name": "Bài 16 · Tây Nam Á: kinh tế",
+      "title": "BÀI 16. KINH TẾ KHU VỰC TÂY NAM Á",
+      "sgk": "SGK tr. 74",
+      "html": "<h3>I. Tình hình phát triển kinh tế</h3><h4>1. Quy mô</h4><ul><li>GDP tăng liên tục 2000–2020; năm 2020 đạt 3 184,4 tỉ USD, chiếm 3,7% GDP toàn cầu. Quy mô GDP giữa các nước chênh lệch lớn (Thổ Nhĩ Kỳ 720,0; A-rập Xê-út 703,4; I-xra-en 407,1; UAE 358,8 tỉ USD năm 2020...). Nguyên nhân: phân bố tài nguyên dầu mỏ không đều, chính sách phát triển, mức độ đầu tư khoa học – công nghệ, sự tác động của các cường quốc...</li></ul><h4>2. Tăng trưởng kinh tế</h4><ul><li>Thế kỉ XX: nhiều nước chuyển từ nền kinh tế dựa vào nông nghiệp và hàng thủ công sang nền kinh tế dựa vào công nghiệp dầu khí. Tăng trưởng biến động do bất ổn xã hội, cuộc chiến giá dầu (2010: 6,0%; 2015: 1,1%; 2020: –6,3%).</li><li>Thế kỉ XXI: một số nước giảm phụ thuộc vào dầu khí, chuyển hướng kinh tế tri thức, đẩy mạnh nghiên cứu và phát triển.</li></ul><h4>3. Cơ cấu kinh tế</h4><ul><li>Nông nghiệp ~10% GDP và 25% lực lượng lao động (2020), sản xuất khó khăn do khí hậu khô hạn, diện tích đất canh tác ít. Một số nước có nền nông nghiệp tiên tiến (I-xra-en, UAE, Thổ Nhĩ Kỳ).</li></ul><p>Công nghiệp và dịch vụ chiếm hơn 80% GDP, có xu hướng tăng.</p><h3>II. Một số hoạt động kinh tế nổi bật</h3><h4>1. Nông nghiệp</h4><ul><li>Trồng trọt: cây lương thực (lúa gạo, lúa mì), cây công nghiệp (bông, thuốc lá, cà phê, ô-liu), cây ăn quả. Phát triển nhất: Thổ Nhĩ Kỳ, I-ran, I-rắc, A-rập Xê-út, I-xra-en.</li><li>Chăn nuôi nhìn chung kém phát triển; chăn thả vẫn là hình thức phổ biến (bò, dê, cừu ở A-rập Xê-út, Xi-ri, Y-ê-men, I-ran, Áp-ga-ni-xtan, Thổ Nhĩ Kỳ). Thuỷ sản phát triển ở ven Địa Trung Hải (Thổ Nhĩ Kỳ), Biển Đỏ (A-rập Xê-út), vịnh Péc-xích (Ô-man).</li></ul><h4>2. Công nghiệp</h4><ul><li>Chiếm hơn 40% GDP (2020). Khai thác, chế biến dầu khí là ngành then chốt, đóng góp lớn vào GDP nhiều nước. Công nghiệp dệt may phát triển khá mạnh (nguyên liệu bông từ Thổ Nhĩ Kỳ, Xi-ri, I-ran, I-rắc). Công nghiệp thực phẩm và hàng tiêu dùng chưa phát triển → nhập khẩu nhiều.</li></ul><h4>3. Dịch vụ</h4><ul><li>Đóng góp hơn 40% GDP, xu hướng tăng. Vị trí thuận lợi để phát triển giao thông quốc tế: hàng hải (cảng lớn Ten A-víp, En Cô-oét, I-xtan-bun, A-đen), hàng không (sân bay Đu-bai, Đô-ha, An-ca-ra, Ba-cu).</li><li>Ngoại thương: nổi bật nhất là xuất khẩu dầu khí (hơn 2/3 mặt hàng xuất khẩu là nhiên liệu, dầu nhờn, hoá chất); đối tác chính: châu Á, EU, Hoa Kỳ; nhập khẩu: nguyên liệu thô, nông sản.</li><li>Du lịch: nhiều nước thu hút lượng lớn khách nhờ đầu tư cơ sở hạ tầng và chính sách khuyến khích.</li></ul><p>Năm 2019 đón 146 triệu khách, đứng đầu là Thổ Nhĩ Kỳ (45 triệu).</p>"
+    },
+    {
+      "id": 18,
+      "group": "Hợp chúng quốc Hoa Kỳ",
+      "name": "Bài 18 · Hoa Kỳ: vị trí, tự nhiên, dân cư",
+      "title": "BÀI 18. VỊ TRÍ ĐỊA LÍ, ĐIỀU KIỆN TỰ NHIÊN VÀ DÂN CƯ HOA KỲ",
+      "sgk": "SGK tr. 81",
+      "html": "<p>Diện tích: khoảng 9,5 triệu km²; dân số: 331,5 triệu người (năm 2020); thủ đô: Oa-sinh-tơn.</p><h3>I. Vị trí địa lí</h3><ul><li>Diện tích rộng lớn (~9,5 triệu km²), gồm: phần lãnh thổ trung tâm Bắc Mỹ (~8 triệu km², vĩ độ 25°B – 49°B, kinh độ 125°T – 67°T), bán đảo A-la-xca (&gt;1,5 triệu km²) ở tây bắc châu Mỹ và quần đảo Ha-oai (&gt;16 nghìn km²) giữa Thái Bình Dương.</li><li>Nằm hoàn toàn ở bán cầu Tây, cách xa các trung tâm kinh tế khác; giáp Bắc Băng Dương (bắc), Đại Tây Dương (đông), Thái Bình Dương (tây) → dễ giao lưu với thế giới bằng đường biển; giáp Ca-na-đa và Mê-hi-cô (tài nguyên phong phú, thị trường tiêu thụ rộng lớn).</li><li>Vị trí địa lí tạo điều kiện thuận lợi giao lưu, phát triển kinh tế; lãnh thổ rộng lớn, thiên nhiên phân hoá → phát triển kinh tế đa dạng.</li></ul><h3>II. Điều kiện tự nhiên và tài nguyên thiên nhiên</h3><h4>1. Địa hình và đất (phần trung tâm Bắc Mỹ phân hoá tây – đông)</h4><ul><li>Phía tây: hệ thống núi Coóc-đi-e (Rốc-ki, Nê-va-đa...), cao trung bình &gt;3 000 m, xen các bồn địa, cao nguyên, hoang mạc, bán hoang mạc; đất đỏ nâu, xám hoang mạc; khó khăn giao thông, cư trú nhưng nhiều cảnh đẹp thu hút du lịch. Ven Thái Bình Dương: thung lũng, đồng bằng nhỏ hẹp đất màu mỡ → trồng cây ăn quả, chăn nuôi.</li><li>Phía đông: dãy A-pa-lát (núi già, cao 1 000–1 500 m, nhiều thung lũng rộng, khai thác từ sớm) và vùng đồng bằng duyên hải Đại Tây Dương (rộng, bằng phẳng, phù sa màu mỡ → cây lương thực, cây ăn quả).</li><li>Ở giữa: vùng rộng lớn gồm đồng bằng Trung tâm, đồng bằng Lớn, đồng bằng ven vịnh Mê-hi-cô; đất đen, phù sa, nâu xám rừng lá rộng → thuận lợi nông nghiệp và cư trú.</li><li>A-la-xca: núi trẻ xen đồng bằng, chia cắt, không thuận lợi giao thông và cư trú. Ha-oai: nguồn gốc núi lửa, đồi núi, bờ biển → du lịch.</li></ul><h4>2. Khí hậu</h4><ul><li>Phân hoá đa dạng: phần phía bắc chủ yếu ôn đới (ôn đới lục địa và ôn đới hải dương); phần phía nam chủ yếu cận nhiệt (cận nhiệt địa trung hải và cận nhiệt hải dương); vùng núi cao phân hoá theo độ cao; A-la-xca cận cực; Ha-oai nhiệt đới.</li><li>Thuận lợi cho sản xuất và cư trú, nông nghiệp có cơ cấu cây trồng, vật nuôi đa dạng (ôn đới, cận nhiệt, nhiệt đới). Khó khăn: bão nhiệt đới, bão tuyết, vòi rồng, lốc xoáy, mưa đá...</li></ul><h4>3. Sông, hồ</h4><ul><li>Nhiều sông lớn (Mi-xi-xi-pi, Mít-xu-ri, Cô-lô-ra-đô, Cô-lum-bi-a...), chế độ nước phức tạp; giá trị thuỷ lợi, giao thông, thuỷ điện, du lịch. Nhiều hồ lớn; vùng Ngũ Hồ (5 hồ, ~245 000 km², biên giới Hoa Kỳ – Ca-na-đa) điều hoà khí hậu, cấp nước, giao thông, đánh cá, du lịch.</li></ul><h4>4. Sinh vật</h4><ul><li>Thảm thực vật đa dạng, thay đổi bắc – nam, tây – đông: đài nguyên và rừng lá kim (A-la-xca, phía tây ven Thái Bình Dương), rừng lá rộng (phía đông ven Đại Tây Dương), rừng lá cứng (tây nam).</li></ul><p>Diện tích rừng 309,8 triệu ha (2020; 7,6% thế giới) → cơ sở lâm nghiệp, công nghiệp chế biến lâm sản. Động vật: đại bàng đầu trắng, bò Bi-đông, gấu nâu...</p><h4>5. Khoáng sản</h4><ul><li>Phong phú, giàu có bậc nhất thế giới, đầy đủ các nhóm: năng lượng (than, dầu mỏ, khí tự nhiên – phía đông bắc, ven vịnh Mê-hi-cô); kim loại đen (sắt, crôm, mô-líp-đen – nam Ngũ Hồ); kim loại màu (đồng, vàng, chì – kẽm... – phía tây); phi kim loại (phốt phát...). Nhiều loại trữ lượng hàng đầu thế giới (2020: dầu mỏ 8,2 tỉ tấn; khí 445,6 nghìn tỉ m³; than đá 248,9 tỉ tấn; đồng 85 triệu tấn; chì – kẽm 28 triệu tấn) → công nghiệp khai thác, chế biến khoáng sản.</li></ul><h4>6. Biển</h4><ul><li>Giáp hai đại dương lớn với nhiều biển, vịnh (Mê-hi-cô, A-la-xca, Xác-gát...). Tài nguyên sinh vật biển phong phú → khai thác thuỷ sản; nhiều vịnh → cảng biển; nhiều bãi biển đẹp → du lịch biển; thềm lục địa chứa dầu mỏ, khí tự nhiên.</li></ul><h3>III. Dân cư</h3><h4>1. Quy mô và cơ cấu dân số</h4><ul><li>Đông dân, đứng thứ ba thế giới (331,5 triệu người, 2020) → nguồn lao động và thị trường tiêu thụ lớn. Tỉ lệ tăng dân số giảm (1,6% năm 1960 → 0,59% năm 2020).</li><li>Cơ cấu dân số già: tỉ lệ người từ 65 tuổi trở lên tăng (12,6% năm 1990 → 16,6% năm 2020); nhóm tuổi lao động chiếm tỉ lệ cao (65%) → thuận lợi phát triển kinh tế nhưng khó khăn giải quyết việc làm, tăng chi phí y tế, phúc lợi xã hội.</li></ul><h4>2. Chủng tộc và vấn đề nhập cư</h4><ul><li>Gồm nhiều chủng tộc, dân tộc từ khắp nơi, nhiều phong tục, tập quán → nền văn hoá đa dạng, góp phần phong phú, linh hoạt trong đời sống, kinh tế – xã hội; nhưng cũng gây khó khăn nhất định trong quản lí xã hội.</li><li>Là đất nước của những người nhập cư; người nhập cư đem lại nguồn lao động có trình độ cao, giàu kinh nghiệm sản xuất.</li></ul><h4>3. Phân bố dân cư và đô thị hoá</h4><ul><li>Mật độ trung bình 35 người/km² (thấp). Phân bố không đều: tập trung đông ở các bang ven biển, đặc biệt ven Đại Tây Dương; thưa ở các bang nội địa và vùng núi phía tây.</li><li>Đô thị hoá cao: dân thành thị 82,7% (2020); dân cư chủ yếu sống ở vùng phụ cận và đô thị vệ tinh. Đô thị lớn: Niu Oóc (18,8 triệu), Lốt An-giơ-lét (12,4), Si-ca-gô (8,9), Hao-xtơn (6,4).</li></ul>"
+    },
+    {
+      "id": 19,
+      "group": "Hợp chúng quốc Hoa Kỳ",
+      "name": "Bài 19 · Hoa Kỳ: kinh tế",
+      "title": "BÀI 19. KINH TẾ HOA KỲ",
+      "sgk": "SGK tr. 88",
+      "html": "<h3>I. Nền kinh tế hàng đầu thế giới</h3><h4>1. Biểu hiện</h4><ul><li>Quy mô GDP lớn nhất thế giới (20 893,7 tỉ USD năm 2020, chiếm 24,6% GDP thế giới);</li></ul><p>GDP/người cao hàng đầu (hơn 63 nghìn USD).</p><ul><li>Cơ cấu đa dạng, dịch vụ chiếm tỉ trọng rất cao (2020: dịch vụ 80,1%; công nghiệp và xây dựng 18,4%; nông, lâm, thuỷ sản 0,9%). Tập trung vào lĩnh vực trình độ khoa học – công nghệ cao, nghiên cứu và phát triển.</li><li>Ảnh hưởng lớn tới kinh tế thế giới: biến động ở thị trường tài chính, xuất nhập khẩu... tác động đến kinh tế thế giới; nhiều lĩnh vực đứng đầu, dẫn dắt (công nghệ thông tin, hàng không – vũ trụ, dược phẩm...); có vai trò quan trọng trong nhiều tổ chức, diễn đàn kinh tế thế giới.</li></ul><h4>2. Nguyên nhân</h4><ul><li>Vị trí địa lí thuận lợi cho giao lưu, trao đổi hàng hoá; tài nguyên thiên nhiên phong phú.</li><li>Nguồn lao động dồi dào, trình độ kĩ thuật, năng suất lao động cao.</li><li>Tham gia toàn cầu hoá kinh tế, phát triển nền kinh tế tri thức từ sớm, kinh tế thị trường phát triển ở mức rất cao.</li><li>Quá trình sản xuất luôn gắn liền với nghiên cứu khoa học – kĩ thuật.</li></ul><h3>II. Các ngành kinh tế</h3><h4>1. Nông nghiệp, lâm nghiệp và thuỷ sản</h4><p>Nền nông nghiệp phát triển bậc nhất thế giới; chỉ chiếm 0,9% GDP, ~1% lao động nhưng sản lượng đứng hàng đầu.</p><ul><li>Nông nghiệp: quy mô lớn, năng suất cao; hình thức chủ yếu là trang trại quy mô rất lớn, dùng máy móc, kĩ thuật hiện đại. Cây trồng chính: lúa mì, lúa gạo, ngô, đậu tương, cây ăn quả...; vật nuôi: bò, lợn, gia cầm. Là nước xuất khẩu nông sản lớn thế giới. Chuyên canh theo vùng: phía nam Ngũ Hồ (cây thực phẩm, bò sữa); đồng bằng Trung tâm (lúa mì, ngô); ven vịnh Mê-hi-cô (lúa gạo, bông, đậu tương, cây ăn quả); đồng bằng Lớn (bò thịt).</li><li>Lâm nghiệp: quy mô lớn, mang tính công nghiệp; sản lượng gỗ tròn lớn nhất thế giới (429,7 triệu m³, 2020); trồng rừng được chú trọng; tập trung ở vùng núi Rốc-ki, ven vịnh Mê-hi-cô.</li><li>Thuỷ sản: khai thác phát triển mạnh (nguồn lợi dồi dào, phương tiện và công nghệ hiện đại); 2020 sản lượng khai thác 4,3 triệu tấn (thứ sáu thế giới); nuôi trồng còn thấp (0,5 triệu tấn) nhưng có xu hướng tăng.</li></ul><h4>2. Công nghiệp</h4><ul><li>Cường quốc công nghiệp: công nghiệp và xây dựng chiếm 18,4% GDP; hơn 10% lao động nhưng giá trị sản xuất công nghiệp đứng thứ hai thế giới; nguồn hàng xuất khẩu chủ yếu. Cơ cấu đa dạng, nhiều ngành khoa học – công nghệ cao, sản lượng hàng đầu.</li><li>Năng lượng: than khai thác ở phía đông (A-pa-lát); dầu mỏ, khí tự nhiên ở Tếch-dát, vịnh Mê-hi-cô, A-la-xca; sản lượng điện đứng hàng đầu (thuỷ điện, nhiệt điện, điện nguyên tử); dẫn đầu thế giới về năng lượng tái tạo, đặc biệt năng lượng mặt trời.</li><li>Công nghiệp chế biến: chiếm phần lớn giá trị xuất khẩu; các ngành truyền thống (hoá chất, dệt may, thực phẩm, luyện kim, ô tô, đóng tàu) giảm tỉ trọng; ngành hiện đại (hàng không – vũ trụ, điện tử – tin học) tăng tỉ trọng. Hàng không – vũ trụ hàng đầu thế giới (trung tâm: Hao-xtơn, Đa-lát, Lốt An-giơ-lét, Xít-tơn...); điện tử – tin học (linh kiện điện tử, phần mềm, chất bán dẫn) chiếm lĩnh thị trường thế giới, tập trung ở đông bắc và phía tây.</li><li>Sản xuất tập trung mạnh nhất ở đông bắc; từ cuối thế kỉ XX dịch chuyển về các bang phía nam và ven Thái Bình Dương → hình thành Vành đai Mặt Trời.</li></ul><h4>3. Dịch vụ</h4><p>Ngành quan trọng nhất, quy mô và mức độ hiện đại đứng đầu thế giới (2020: 80,1% GDP, thu hút ~80% lao động).</p><ul><li>Thương mại: nội thương quy mô đứng đầu thế giới; ngoại thương: tổng trị giá xuất nhập khẩu hàng hoá 2020 chiếm 10,7% thế giới (xuất khẩu 1 424,9 tỉ USD; nhập khẩu 2 406,9 tỉ USD → nhập siêu). Xuất khẩu: nông sản, hàng công nghiệp (hoá chất, máy móc, thiết bị giao thông, dược phẩm...); nhập khẩu: thuỷ sản, hoa quả, dầu thô, thiết bị công nghiệp, hàng tiêu dùng. Đối tác:</li></ul><p>Ca-na-đa, Mê-hi-cô, EU, Trung Quốc, Nhật Bản.</p><ul><li>Giao thông vận tải: hiện đại bậc nhất thế giới. Đường ô tô ~6,5 triệu km (lớn nhất, cao tốc chất lượng tốt); sân bay nhiều nhất thế giới (Át-lan-ta, Si-ca-gô, Lốt An-giơ-lét, Đa-lát); đường sắt dài nhất thế giới (&gt;239 nghìn km), tự động hoá cao, chuyên chở ~30% hàng hoá; đường sông, hồ &gt;41 nghìn km (Mi-xi-xi-pi, Ngũ Hồ, sông ven biển); đường biển quan trọng với ngoại thương (cảng Niu Oóc-lin, Lốt An-giơ-lét, Hao-xtơn, Niu Oóc).</li><li>Tài chính ngân hàng: một trong những thị trường tài chính lớn nhất, ảnh hưởng nhất thế giới;</li></ul><p>&gt;20% GDP, ~4% lao động; trung tâm quan trọng nhất là Niu Oóc (Phố Uôn).</p><ul><li>Du lịch: phát triển nhờ tài nguyên phong phú, cơ sở vật chất hiện đại; 2019 đón 79,4 triệu lượt khách quốc tế (thứ ba thế giới); doanh thu 193,3 tỉ USD (đứng đầu thế giới).</li></ul><h3>III. Sự phân hoá lãnh thổ kinh tế</h3><div class=\"tbl\"><table><tr><th>Khu vực</th><th>Đặc điểm nổi bật</th></tr><tr><td>Đông Bắc</td><td>Kinh tế phát triển sớm nhất và mạnh nhất; công nghiệp dệt, luyện kim, hoá chất, chế tạo máy, đóng tàu...; tập trung nhiều công ti tài chính, bảo hiểm, thương mại, cảng biển lớn nhất; trung tâm: Niu Oóc, Phi-la-đen-phi-a, Bô-xtơn.</td></tr><tr><td>Trung Tây</td><td>Kinh tế phát triển tương đối sớm; vành đai rau, chăn nuôi bò sữa (nam Ngũ Hồ), vành đai ngô, lúa mì (Đồng bằng Trung tâm); công nghiệp chế biến phát triển; nhiều trung tâm dịch vụ lớn; trung tâm: Đi-troi, Si-ca-gô, Can-dát Xi-ti.</td></tr><tr><td>Phía Nam</td><td>Kinh tế phát triển mạnh từ cuối thế kỉ XX với Vành đai Mặt Trời; nông sản nhiệt đới, cận nhiệt đới; công nghiệp truyền thống (chế biến thực phẩm, máy nông nghiệp, khai thác, chế biến dầu khí) và hiện đại (hàng không – vũ trụ, điện tử – tin học); dịch vụ thông tin, phần mềm; trung tâm: Át-lan-ta, Hao-xtơn, Mai-a-mi.</td></tr><tr><td>Phía Tây</td><td>Phía tây nam là vùng nông nghiệp hàng đầu; phía tây bắc khai thác hải sản, đồng bằng Lớn chăn nuôi bò thịt; công nghiệp phát triển nhanh từ giữa thế kỉ XX, nổi tiếng thung lũng Si-li-côn (công nghệ thông tin); du lịch; trung tâm: Lốt An-giơ-lét, Xan Phran-xi-xcô, Xít-tơn.</td></tr></table></div><p>Ngoài ra: A-la-xca (khai thác dầu khí, đánh cá, khai thác gỗ, nuôi tuần lộc); Ha-oai (du lịch là ngành chính, trồng cây công nghiệp nhiệt đới).</p>"
+    },
+    {
+      "id": 20,
+      "group": "Liên bang Nga",
+      "name": "Bài 20 · Liên bang Nga: vị trí, tự nhiên, dân cư",
+      "title": "BÀI 20. VỊ TRÍ ĐỊA LÍ, ĐIỀU KIỆN TỰ NHIÊN, DÂN CƯ VÀ XÃ HỘI LIÊN BANG NGA",
+      "sgk": "SGK tr. 97",
+      "html": "<p>Diện tích đất: khoảng 17 triệu km²; dân số: 145,9 triệu người (năm 2020); thủ đô: Mát-xcơ-va.</p><h3>I. Phạm vi lãnh thổ và vị trí địa lí</h3><ul><li>Nằm trên cả hai châu lục (Á và Âu); gồm phần lớn đồng bằng Đông Âu, khu vực Bắc Á và vùng Ca-li-nin-grát. Quốc gia rộng lớn nhất thế giới, chiếm 1/8 bề mặt đất liền; phần đất liền từ vĩ độ 41°B đến 77°B, kinh độ 169°T đến 27°Đ; trải dài trên nhiều múi giờ và nhiều đới khí hậu.</li><li>Tiếp giáp 14 quốc gia (tây và nam); giáp Bắc Băng Dương (bắc), Thái Bình Dương (đông), nhiều biển (Ca-ra, Ba-ren, Ô-khốt...).</li><li>Thuận lợi: giao thương, phát triển kinh tế, văn hoá. Khó khăn: khai thác lãnh thổ và an ninh quốc phòng.</li></ul><h3>II. Điều kiện tự nhiên và tài nguyên thiên nhiên</h3><h4>1. Địa hình và đất</h4><ul><li>Địa hình đa dạng, cao ở phía đông, thấp ở phía tây; sông I-ê-nít-xây chia lãnh thổ thành hai phần.</li><li>Phía Tây: chủ yếu đồng bằng và đồi núi thấp. Đồng bằng Đông Âu tương đối cao, xen đồi thấp, tiềm năng nông nghiệp, tập trung phần lớn dân cư; đồng bằng Tây Xi-bia thấp, nhiều đầm lầy, không thuận lợi nông nghiệp; dãy U-ran (núi già, cao ~1 000 m) là ranh giới tự nhiên giữa châu Âu và châu Á.</li><li>Phía Đông: chủ yếu núi, cao nguyên, đồng bằng nhỏ; không thuận lợi nông nghiệp song có tài nguyên thiên nhiên phong phú và trữ năng thuỷ điện lớn.</li><li>Đất: đài nguyên, pốt dôn, nâu xám, đất đen... thích hợp trồng trọt, chăn nuôi, rừng; tuy nhiên hơn 40% diện tích thường xuyên nằm dưới lớp băng tuyết.</li></ul><h4>2. Khí hậu</h4><ul><li>Chủ yếu đới ôn đới, phân hoá theo lãnh thổ: từ vòng cực Bắc trở lên là cận cực rất khắc nghiệt; từ vòng cực Bắc trở xuống: phía tây (đồng bằng Đông Âu) ôn đới chịu ảnh hưởng biển, nội địa châu Á ôn đới lục địa, ven Thái Bình Dương ôn đới gió mùa.</li><li>Thuận lợi: cơ cấu cây trồng, vật nuôi đa dạng (nông sản ôn đới). Khó khăn: nhiều vùng rộng khí hậu giá lạnh, khắc nghiệt.</li></ul><h4>3. Sông, hồ</h4><ul><li>Mạng lưới sông phát triển, nhiều hệ thống sông lớn: Von-ga, Ô-bi, I-ê-nít-xây, Lê-na (phần lớn bắt nguồn từ núi nam Xi-bia, chảy về phía bắc). Giá trị: giao thông đường thuỷ (Von-ga), thuỷ điện (Ô-bi, I-ê-nít-xây), nước sinh hoạt và sản xuất, thuỷ sản. Hạn chế: mùa đông sông đóng băng.</li><li>Nhiều hồ lớn; hồ Bai-can sâu nhất thế giới, chứa nước ngọt lớn nhất hành tinh → thuỷ sản, du lịch, bảo vệ tự nhiên.</li></ul><h4>4. Sinh vật</h4><ul><li>Rất đa dạng, phân hoá theo vùng. Diện tích rừng đứng đầu thế giới (~20% rừng thế giới); chủ yếu rừng lá kim (tai-ga) ~60% diện tích rừng, tập trung ở Xi-bia và phía bắc châu Âu (vân sam, thông, tùng rụng lá...); nguồn nguyên liệu cho khai thác, chế biến gỗ. Rừng lá rộng ở đông nam; thảo nguyên phía nam đồng bằng Tây Xi-bia → chăn nuôi; đài nguyên phía bắc (gấu trắng, hải cẩu, tuần lộc).</li></ul><h4>5. Khoáng sản</h4><ul><li>Rất giàu: than, dầu mỏ, khí tự nhiên, kim cương, vàng, thiếc, đồng... Dầu mỏ, khí tự nhiên trữ lượng hàng đầu thế giới (tập trung ở đồng bằng Tây Xi-bia); than tập trung ở U-ran và phía đông. Trữ lượng 2020: dầu mỏ 14,8 tỉ tấn; khí 37,4 nghìn tỉ m³; than 162,2 tỉ tấn; quặng sắt 25,0 tỉ tấn.</li><li>Là cơ sở nguyên liệu phát triển công nghiệp, thúc đẩy ngoại thương, tăng vị thế của Nga. Khó khăn: nhiều mỏ nằm ở nơi địa hình phức tạp, khí hậu khắc nghiệt.</li></ul><h4>6. Biển</h4><ul><li>Đường bờ biển dài ~37 000 km (thứ ba thế giới); nhiều biển lớn (Ba-ren, Ca-ra, Ô-khốt...); sinh vật biển phong phú (cá hồi, cá thu, cá trích) → thuỷ sản, giao thông vận tải biển, thương mại, du lịch; thềm lục địa (biển Ô-khốt) có trữ lượng lớn dầu mỏ, khí tự nhiên. Vùng biển phía bắc đóng băng kéo dài gây khó khăn giao thông.</li></ul><h3>III. Dân cư và xã hội</h3><h4>1. Dân cư</h4><ul><li>Đông dân (thứ 9 thế giới, 145,9 triệu người, 2020); tỉ lệ gia tăng tự nhiên thấp (0,05% giai đoạn 2015–2020); dân số có xu hướng giảm trong thập niên 90 thế kỉ XX, từ 2010 bắt đầu tăng nhẹ.</li></ul><p>~72,8 triệu lao động; cơ cấu dân số già (≥65 tuổi 15,5%), tỉ suất sinh thấp → thiếu hụt lao động; nữ nhiều hơn nam.</p><ul><li>Đa sắc tộc (~100 dân tộc, hơn 80% là người Nga).</li><li>Mật độ rất thấp (~9 người/km²); phân bố không đều: ~75% dân cư tập trung ở phía tây dãy U-ran;</li></ul><p>Xi-bia, Viễn Đông rất thưa. Dân cư đông ở nơi kinh tế phát triển, điều kiện tự nhiên thuận lợi.</p><ul><li>Đô thị hoá ở mức cao: dân thành thị 74,8% (2020); đô thị phần lớn nhỏ và trung bình; lớn nhất:</li></ul><p>Mát-xcơ-va (gần 13 triệu), Xanh Pê-téc-bua (gần 6 triệu) – trung tâm chính trị, tài chính, công nghiệp, dịch vụ, giao thông.</p><h4>2. Xã hội</h4><ul><li>Đa dạng dân tộc, sắc tộc → nền văn hoá đa dạng, độc đáo; tôn giáo chủ yếu Chính thống giáo (ngoài ra Hồi giáo, Phật giáo...). Nền văn hoá lớn, phát triển lâu đời (kiến trúc, văn học, hội hoạ, âm nhạc, khoa học, vũ trụ...).</li><li>Chất lượng cuộc sống cải thiện đáng kể; trình độ học vấn cao (số năm đi học trung bình 12,8 năm); đứng hàng đầu thế giới về các ngành khoa học cơ bản; nền tảng khoa học – công nghệ lâu đời → thuận lợi phát triển kinh tế, thu hút đầu tư nước ngoài.</li><li>Thách thức: phân hoá trình độ phát triển kinh tế giữa các khu vực, nhiều vấn đề xã hội phức tạp.</li></ul>"
+    },
+    {
+      "id": 21,
+      "group": "Liên bang Nga",
+      "name": "Bài 21 · Liên bang Nga: kinh tế",
+      "title": "BÀI 21. KINH TẾ LIÊN BANG NGA",
+      "sgk": "SGK tr. 105",
+      "html": "<h3>I. Tình hình phát triển kinh tế</h3><ul><li>Quy mô GDP khá lớn: 2020 đạt ~1,5 nghìn tỉ USD (~1,7% GDP toàn cầu). Tốc độ tăng trưởng GDP không ổn định (10,0% năm 2000; 4,0% năm 2010; –3,0% năm 2020).</li><li>Cơ cấu kinh tế chuyển dịch theo hướng tăng tỉ trọng dịch vụ và các ngành có hàm lượng khoa học – kĩ thuật cao (2020: dịch vụ 56,1%; công nghiệp – xây dựng 29,9%; nông, lâm, thuỷ sản 4,0%).</li></ul><h3>II. Các ngành kinh tế</h3><h4>1. Nông nghiệp, lâm nghiệp và thuỷ sản</h4><p>Vai trò quan trọng: khai thác hiệu quả tài nguyên đất, nước, khí hậu; cung cấp lương thực, thực phẩm trong nước và thế giới; bảo vệ môi trường. 2020 đóng góp 4,0% GDP, thu hút ~6% lao động.</p><ul><li>Nông nghiệp: ứng dụng khoa học – công nghệ. Trồng trọt ~40% giá trị nông nghiệp; cây lương thực (lúa mì, ngô, khoai tây), cây công nghiệp (củ cải đường, thuốc lá, hướng dương), cây ăn quả; vùng trồng trọt chính: đồng bằng Đông Âu. Chăn nuôi: lợn, bò, cừu và vật nuôi đặc trưng xứ lạnh (hươu, tuần lộc).</li><li>Lâm nghiệp: diện tích rừng lớn nhất thế giới (~815 triệu ha, gần 50% lãnh thổ); sản lượng gỗ tròn tăng (158,1 triệu m³ năm 2000 → 217,0 triệu m³ năm 2020, thứ tư thế giới); gỗ và sản phẩm từ gỗ là mặt hàng xuất khẩu chính.</li><li>Thuỷ sản: nhiều điều kiện thuận lợi (nhiều biển, đại dương, sông, hồ); sản lượng khai thác chiếm 6,1% thế giới (2020), là nước xuất khẩu thuỷ sản lớn; tập trung ở ngư trường Viễn Đông, phía Nam, vùng biển Ca-xpi; nuôi trồng còn nhỏ nhưng tăng. Sản phẩm: cá hồi, cá thu, cá trích, cá tuyết.</li></ul><h4>2. Công nghiệp</h4><p>Giữ vai trò chủ đạo: 2020 công nghiệp và xây dựng chiếm 30% GDP, thu hút ~27% lao động; ngành chính: năng lượng, chế tạo, luyện kim.</p><ul><li>Năng lượng: là nhà sản xuất đầu mỏ và khí tự nhiên lớn thứ hai thế giới (sau Hoa Kỳ), tập trung ở U-ran và Tây Xi-bia; thứ năm thế giới về khai thác than (5,2%); điện chiếm ~4% sản lượng thế giới (thứ tư thế giới), gồm thuỷ điện, nhiệt điện, điện nguyên tử, năng lượng tái tạo.</li><li>Chế tạo: động lực phát triển kinh tế; sản phẩm quan trọng: tàu vũ trụ, tên lửa, máy bay, tàu ngầm, tàu phá băng, ô tô, động cơ, máy công cụ, máy kéo...</li><li>Luyện kim: lịch sử lâu đời; sản xuất thép quan trọng nhất (3,8% sản lượng thế giới, 2020); phân bố ở Tây Xi-bia, U-ran, Trung ương.</li><li>Phân bố: chuyên môn hoá, các ngành khai thác, sơ chế ở miền Đông; các ngành chế biến, công nghệ cao tập trung ở miền Tây (đồng bằng Đông Âu, U-ran, Tây Xi-bia) và dọc các đường giao thông quan trọng.</li></ul><h4>3. Dịch vụ</h4><p>Ngày càng quan trọng: chiếm 56,3% GDP, thu hút 67,3% lực lượng lao động (2020). Nổi bật: thương mại, giao thông vận tải, du lịch, tài chính ngân hàng.</p><ul><li>Thương mại: nội thương phát triển (hệ thống bán buôn, bán lẻ rộng khắp); ngoại thương lớn, luôn xuất siêu (2020: xuất khẩu 378,6 tỉ USD; nhập khẩu 305,0 tỉ USD). Xuất khẩu: dầu mỏ, khí tự nhiên, kim loại, hoá chất, thực phẩm, gỗ; nhập khẩu: máy móc, thiết bị, ô tô, rau quả, hàng dệt may, da giày. Đối tác: Trung Quốc, Ấn Độ, Hoa Kỳ, một số nước Đông Nam Á, các nước châu Âu.</li><li>Giao thông vận tải: mạng lưới phát triển, Mát-xcơ-va là đầu mối lớn nhất. Đường sắt dài ~87 000 km (hàng đầu thế giới; tuyến xuyên Xi-bia &gt;9 000 km, tuyến BAM dài 3 200 km); đường bộ &gt;1 triệu km; đường sông &gt;100 nghìn km (nhất là sông Von-ga); đường biển (cảng Xanh Pê-téc-bua, Vla-đi-vô-xtốc, Ma-ga-đan); đường ống rất phát triển (dài thứ hai thế giới); hàng không &gt;1 200 sân bay.</li><li>Du lịch: tài nguyên tự nhiên và văn hoá phong phú; 2019 đón 24,6 triệu khách quốc tế, doanh thu 11 tỉ USD; trung tâm: Mát-xcơ-va, Xanh Pê-téc-bua; điểm nổi tiếng: hồ Bai-can, Cung điện Crem-lin...</li><li>Tài chính ngân hàng: phát triển đa dạng (trái phiếu, chứng khoán, tín dụng); trung tâm:</li></ul><p>Mát-xcơ-va, Xanh Pê-téc-bua.</p><h3>III. Một số vùng kinh tế</h3><p>Liên bang Nga có 12 vùng kinh tế; quan trọng: Trung ương, Trung tâm đất đen, U-ran, Viễn Đông.</p><div class=\"tbl\"><table><tr><th>Vùng kinh tế</th><th>Đặc điểm nổi bật</th></tr><tr><td>Trung ương</td><td>Diện tích 482,3 nghìn km²; ở trung tâm phần châu Âu; vùng kinh tế lâu đời, phát triển nhất; công nghiệp chủ yếu: dệt may, hoá chất, chế tạo máy; thành phố lớn: Mát-xcơ-va, Xmô-len, Tu-la.</td></tr><tr><td>Trung tâm đất đen</td><td>Diện tích 167 nghìn km²; tập trung dải đất đen phì nhiêu, nguồn nước dồi dào; hoạt động chính: nông nghiệp và công nghiệp phục vụ nông nghiệp; thành phố: Vô-rô-ne-giơ, Bê-gô-rốt.</td></tr><tr><td>U-ran</td><td>Diện tích 832,3 nghìn km²; rất giàu khoáng sản (than đá, sắt, kim cương, vàng, đồng); công nghiệp: khai thác khoáng sản, luyện kim, cơ khí, hoá chất, chế biến gỗ; nông nghiệp hạn chế; thành phố: Ê-ca-tê-rin-bua, Ma-nhi-tơ-gioóc.</td></tr><tr><td>Viễn Đông</td><td>Diện tích 6 900 nghìn km²; giàu tài nguyên (nhất là than và rừng); hoạt động: khai thác khoáng sản, gỗ, đóng tàu, cơ khí, khai thác và chế biến thuỷ sản; thành phố: Vla-đi-vô-xtốc, Kha-ba-rốp.</td></tr></table></div>"
+    },
+    {
+      "id": 23,
+      "group": "Nhật Bản",
+      "name": "Bài 23 · Nhật Bản: vị trí, tự nhiên, dân cư",
+      "title": "BÀI 23. VỊ TRÍ ĐỊA LÍ, ĐIỀU KIỆN TỰ NHIÊN, DÂN CƯ VÀ XÃ HỘI NHẬT BẢN",
+      "sgk": "SGK tr. 114",
+      "html": "<p>Diện tích đất: khoảng 378,0 nghìn km²; dân số: 126,2 triệu người (năm 2020); thủ đô: Tô-ky-ô.</p><h3>I. Vị trí địa lí</h3><ul><li>Quốc gia quần đảo ở phía đông bắc châu Á, gồm hàng nghìn đảo; bốn đảo lớn nhất: Hô-cai-đô, Hôn-su, Xi-cô-cư, Kiu-xiu. Cách lục địa châu Á ~190 km về phía đông.</li><li>Khoảng vĩ độ 20°B – 45°B, kinh độ 123°Đ – 154°Đ; đông và nam giáp Thái Bình Dương, tây giáp biển Nhật Bản, bắc giáp biển Ô-khốt; gần Liên bang Nga, Trung Quốc, Hàn Quốc, Triều Tiên. Nằm trong khu vực phát triển kinh tế năng động châu Á – Thái Bình Dương.</li><li>Thuận lợi: giao thương quốc tế, xây dựng hải cảng, phát triển tổng hợp kinh tế biển. Khó khăn: nằm trên vành đai lửa Thái Bình Dương → chịu nhiều thiên tai, nhất là động đất và sóng thần.</li></ul><h3>II. Điều kiện tự nhiên và tài nguyên thiên nhiên</h3><p>Nhìn chung không thực sự thuận lợi cho phát triển kinh tế – xã hội.</p><h4>1. Địa hình và đất</h4><ul><li>Nhiều đồi núi, địa hình chia cắt phức tạp. Đồi núi chiếm ~4/5 diện tích, phần lớn núi trẻ, độ cao trung bình 1 500–2 000 m; nhiều núi lửa (~10% núi lửa đang hoạt động trên thế giới); núi Phú Sĩ cao 3 776 m. Đất pốt dôn, đất nâu... thích hợp phát triển rừng, chăn nuôi.</li><li>Đồng bằng nhỏ hẹp, phân bố ven biển; lớn nhất là đồng bằng Can-tô (đảo Hôn-su, ~17 000 km²), nơi tập trung đông dân nhất. Đất đồng bằng ít nên nhiều sườn đồi núi được khai thác canh tác.</li></ul><h4>2. Khí hậu</h4><ul><li>Đới khí hậu ôn đới, mang tính chất gió mùa; phần lớn lãnh thổ mưa &gt;1 000 mm/năm. Phân hoá rõ rệt: bắc – nam: phía bắc ôn đới, mùa đông dài, lạnh, hay có bão tuyết; phía nam cận nhiệt, mùa đông ít lạnh, mùa hạ nóng, mưa to và bão. Đông – tây: phía đông đảo ấm, mưa nhiều mùa hạ, lạnh khô mùa đông; phía tây đảo có mùa đông lạnh hơn, nhiều tuyết. Vùng núi cao phân hoá theo độ cao.</li><li>Thuận lợi cho sản xuất và sinh hoạt; ảnh hưởng đến cơ cấu cây trồng, vật nuôi, mùa vụ, loại hình du lịch.</li></ul><h4>3. Sông, hồ</h4><ul><li>Mạng lưới sông khá dày, đa số sông ngắn, dốc, tốc độ chảy lớn; dài nhất là sông Si-na-nô. Giá trị thuỷ điện, hạn chế giao thông. Nhiều hồ (lớn nhất Bi-oa, hồ núi lửa Ku-sa-rô, Si-cốt-sư...), có cảnh đẹp khai thác du lịch.</li></ul><h4>4. Sinh vật</h4><ul><li>Khá phong phú: rừng lá kim (chủ yếu đảo Hô-cai-đô), rừng lá rộng (Hôn-su, Kiu-xiu), rừng nhiệt đới.</li></ul><p>Rừng là tài nguyên quan trọng → lâm nghiệp, công nghiệp chế biến gỗ.</p><h4>5. Khoáng sản</h4><ul><li>Nghèo khoáng sản. Trữ lượng lớn nhất: than đá (Hô-cai-đô, Kiu-xiu), đồng (Hôn-su); vàng, chì – kẽm, dầu mỏ, khí tự nhiên... không đáng kể → phải nhập khẩu phần lớn khoáng sản. Nhiều suối khoáng nóng tự nhiên → du lịch nghỉ dưỡng.</li></ul><h4>6. Biển</h4><ul><li>Đường bờ biển dài ~29 000 km, vùng biển rộng, phần lớn không đóng băng, bờ biển cắt xẻ tạo nhiều vũng vịnh → xây cảng biển. Đa dạng sinh học cao (25% loài cá biển thế giới); nơi giao nhau dòng biển nóng Cư-rô-si-vô và dòng lạnh Ôi-a-si-vô → ngư trường lớn (cá ngừ, cá thu, cá trích, cá hồi) → thuỷ sản phát triển.</li></ul><h3>III. Dân cư và xã hội</h3><h4>1. Dân cư</h4><ul><li>Đông dân (126,2 triệu người, thứ 11 thế giới) → thị trường nội địa mạnh. Tỉ lệ gia tăng dân số rất thấp, âm (–0,3% năm 2020). Thành phần dân tộc khá đồng nhất; nam ít hơn nữ.</li><li>Dân số già (từ 65 tuổi trở lên: 28,4% năm 2020), tuổi thọ trung bình cao nhất thế giới → thiếu hụt lao động, áp lực phúc lợi xã hội, giảm khả năng cạnh tranh.</li><li>Mật độ cao (338 người/km²); phân bố không đều; ~60% dân sống trên 3% diện tích, tập trung ở các đồng bằng ven biển, nhất là dải đồng bằng ven Thái Bình Dương (đảo Hôn-su).</li><li>Đô thị hoá cao (91,8% năm 2020); Tô-ky-ô là vùng đô thị lớn nhất thế giới; các thành phố lớn khác: Ô-xa-ca, Na-gôi-a. Mức sống, cơ sở hạ tầng hiện đại; nhưng dân cư tập trung đông gây vấn đề nhà ở, việc làm.</li></ul><h4>2. Xã hội</h4><ul><li>Phong tục, tập quán độc đáo, văn hoá đặc sắc (đạo Shin-tô, lễ hội, nghệ thuật truyền thống: cắm hoa I-kê-ba-na, gấp giấy, tranh in, đồ gỗ sơn mài, gốm sứ); di tích lịch sử, giá trị văn hoá góp phần phát triển du lịch.</li><li>Người dân chăm chỉ, kỉ luật, có trách nhiệm cao, ý chí vươn lên → vượt qua khó khăn về điều kiện tự nhiên; thuộc nhóm dẫn đầu về số bằng sáng chế (trí tuệ nhân tạo, công nghệ).</li><li>Chất lượng cuộc sống cao: HDI 0,923 (2020, nhóm rất cao); tuổi thọ trung bình 84,7 năm; số năm đi học trung bình 13,4 năm; chú trọng đầu tư giáo dục; hệ thống y tế phát triển, 100% dân số tham gia bảo hiểm y tế, chi y tế ~10% GDP.</li></ul>"
+    },
+    {
+      "id": 24,
+      "group": "Nhật Bản",
+      "name": "Bài 24 · Nhật Bản: kinh tế",
+      "title": "BÀI 24. KINH TẾ NHẬT BẢN",
+      "sgk": "SGK tr. 121",
+      "html": "<h3>I. Tình hình phát triển kinh tế</h3><ul><li>1955–1972: tái thiết và phát triển kinh tế thành công; tốc độ tăng GDP cao (bình quân ~10%/năm), trở thành nước công nghiệp; từ 1968 kinh tế vươn lên đứng thứ hai thế giới (sau Hoa Kỳ).</li><li>1973–1992: khủng hoảng năng lượng thập niên 70 và \"thời kì bong bóng kinh tế\" năm 1991 dẫn đến kinh tế trì trệ kéo dài.</li><li>1992 đến nay: sau giai đoạn tăng trưởng cao 2002–2006, khủng hoảng tài chính toàn cầu 2007–2008 cùng thiên tai, dịch bệnh khiến tăng trưởng thấp. 2020: đứng thứ ba thế giới về quy mô GDP (sau Hoa Kỳ, Trung Quốc), thành viên G7 và G20.</li><li>Cơ cấu GDP: dịch vụ cao nhất (gần 70%), nông nghiệp thấp nhất (~1%). Nền kinh tế trình độ cao, nhiều ngành ứng dụng thành tựu khoa học – công nghệ.</li><li>Thách thức: dân số già, nợ công cao, phụ thuộc nguyên liệu bên ngoài, cạnh tranh gay gắt, thiên tai. Hiện đang tập trung phát triển kinh tế số (rô-bốt, trí tuệ nhân tạo, công nghệ thực tế ảo).</li></ul><h3>II. Các ngành kinh tế</h3><h4>1. Nông nghiệp, lâm nghiệp và thuỷ sản</h4><p>Chiếm tỉ lệ nhỏ (~1% GDP, ~3% lao động, 2020); đáp ứng một phần nhu cầu lương thực, thực phẩm và tạo ra một số mặt hàng xuất khẩu giá trị cao.</p><ul><li>Nông nghiệp: sản xuất thâm canh, quy mô nhỏ, áp dụng công nghệ tiên tiến → năng suất cao, chất lượng hàng đầu thế giới. Trồng trọt &gt;60% giá trị nông nghiệp, cơ giới hoá rất cao; sản phẩm: lúa gạo, lúa mì, rau, cây ăn quả; chú trọng sản phẩm trồng trọt cao cấp. Chăn nuôi tương đối phát triển (bò, lợn, gia cầm; bò sữa tập trung ở Hô-cai-đô).</li><li>Lâm nghiệp: diện tích và tỉ lệ che phủ rừng lớn; rừng chống xói mòn, bảo vệ môi trường; rừng trồng ~40% diện tích rừng; vẫn nhập gỗ nguyên liệu và nhiều sản phẩm từ gỗ.</li><li>Thuỷ sản: lịch sử lâu đời, đã công nghiệp hoá; sản lượng khai thác 2020: 3,2 triệu tấn (thứ tám thế giới), chủ yếu khai thác xa bờ, đội tàu thuộc hàng đầu thế giới; loài chính: cá ngừ, cá hồi, cá thu, cua, tôm, mực ống. Nuôi trồng ~1 triệu tấn (thứ 14 thế giới): tôm, rong biển, trai lấy ngọc, hàu.</li></ul><h4>2. Công nghiệp</h4><ul><li>Vai trò quan trọng: ~29% GDP, ~27% lao động, tạo khối lượng hàng hoá xuất khẩu lớn nhất. Cơ cấu đa dạng, nhiều ngành đứng đầu thế giới về kĩ thuật, công nghệ tiên tiến. Các trung tâm công nghiệp lớn nằm dọc bờ biển hoặc gần các vịnh lớn (Tô-ky-ô, Na-gôi-a, Ô-xa-ca – Hôn-su;</li></ul><p>Phu-cu-ô-ca – Kiu-xiu; Xáp-pô-rô – Hô-cai-đô; Cô-chi – Xi-cô-cư).</p><ul><li>Chế tạo: ~40% giá trị hàng công nghiệp xuất khẩu; tàu biển (~20% sản lượng thế giới), ô tô (~10% sản lượng thế giới)... tập trung ở Hôn-su, Xi-cô-cư.</li><li>Điện tử – tin học: đứng hàng đầu thế giới (điện tử tiêu dùng, máy tính, ti vi, chất bán dẫn ~10% thế giới, rô-bốt ~45% sản lượng thế giới).</li><li>Hiện đầu tư mạnh: năng lượng hạt nhân, năng lượng tái tạo, hàng không – vũ trụ, công nghệ sinh học, dược phẩm.</li></ul><h4>3. Dịch vụ</h4><p>Đóng góp ~69,5% GDP, thu hút 72,9% lao động (2020). Quan trọng: thương mại, giao thông vận tải, tài chính ngân hàng, du lịch.</p><ul><li>Thương mại: nội thương đóng góp ~13–14% GDP (chợ truyền thống, siêu thị, trung tâm thương mại, thương mại điện tử). Ngoại thương: tổng trị giá xuất nhập khẩu &gt;1 500 tỉ USD (2020: xuất khẩu 784,2; nhập khẩu 796,3 tỉ USD); xuất khẩu: phương tiện giao thông, máy móc, thiết bị điện tử, y tế, hoá chất, nhựa; nhập khẩu: năng lượng, nguyên liệu công nghiệp, nông sản. Đối tác: Hoa Kỳ, Trung Quốc, EU, Đông Nam Á, Ô-xtrây-li-a.</li><li>Giao thông vận tải: đồng bộ, hiện đại; đường sắt (tàu cao tốc Sin-can-xen), đường bộ &gt;1,2 triệu km (&gt;90% vận tải hàng hoá trong nước), hàng không (176 sân bay: Ha-nê-đa, Na-ri-ta, Can-sai), cảng biển lớn (Tô-ky-ô, Ô-xa-ca, Cô-bê).</li><li>Tài chính ngân hàng: một trong những trung tâm tài chính quan trọng của thế giới; Tô-ky-ô là trung tâm lớn nhất.</li><li>Du lịch: ~7% GDP (2019); 31,8 triệu khách quốc tế (thứ 12 thế giới); doanh thu 46,1 tỉ USD (thứ 7). Điểm nổi tiếng: Ni-xê-cô, Phu-ta-nô, Mát-su-si-ma, Ha-cư-ba, Ka-na-da-oa, núi Phú Sĩ.</li></ul><h3>III. Các vùng kinh tế</h3><p>Các vùng kinh tế gắn với bốn đảo lớn.</p><div class=\"tbl\"><table><tr><th>Đảo</th><th>Đặc điểm nổi bật</th></tr><tr><td>Hô-cai-đô</td><td>Diện tích 83,4 nghìn km², ~3,4% GDP; rừng diện tích lớn, khoáng sản chủ yếu là than; giá trị nông, lâm, thuỷ sản lớn nhất Nhật Bản (lúa mì, khoai tây, rong biển, thịt bò); công nghiệp chế biến thực phẩm, chế biến gỗ, luyện kim đen, giấy; du lịch phát triển; trung tâm: Xáp-pô-rô, Cu-si-rô.</td></tr><tr><td>Hôn-su</td><td>Diện tích 231,2 nghìn km² (~60% diện tích Nhật Bản), dân số đông nhất, kinh tế phát triển nhất (5 vùng nhỏ: Tô-hô-cư, Can-tô, Chu-bu, Can-sai, Chu-gô-cư); khí hậu phân hoá bắc – nam, đông – tây; nông nghiệp (lúa gạo, hoa quả, thuỷ sản); công nghiệp mạnh, tập trung ở bờ Thái Bình Dương; dịch vụ phát triển nhất; trung tâm: Tô-ky-ô, I-ô-cô-ha-ma, Ca-oa-xa-ki, Ô-xa-ca, Cô-bê, Ky-ô-tô.</td></tr><tr><td>Xi-cô-cư</td><td>Diện tích ~18 nghìn km² (~5% diện tích nước), ~3% GDP; nông nghiệp quan trọng; điện tử – tin học, đóng tàu, công nghệ sinh học, nano rất phát triển; trung tâm: Cô-chi, Mát-xu-ya-ma.</td></tr><tr><td>Kiu-xiu</td><td>Diện tích 42,2 nghìn km², ~10% GDP; nông sản: lúa gạo, thuốc lá, cây ăn quả; công nghiệp tự động và bán dẫn chiếm ưu thế; thương mại và giao thông vận tải biển phát triển; trung tâm: Phu-cu-ô-ca, Na-ga-xa-ki.</td></tr></table></div>"
+    },
+    {
+      "id": 26,
+      "group": "Trung Quốc",
+      "name": "Bài 26 · Trung Quốc: vị trí, tự nhiên, dân cư",
+      "title": "BÀI 26. VỊ TRÍ ĐỊA LÍ, ĐIỀU KIỆN TỰ NHIÊN, DÂN CƯ VÀ XÃ HỘI TRUNG QUỐC",
+      "sgk": "SGK tr. 131",
+      "html": "<p>Diện tích: khoảng 9,6 triệu km²; dân số: 1 439,3 triệu người (năm 2020); thủ đô: Bắc Kinh.</p><h3>I. Phạm vi lãnh thổ và vị trí địa lí</h3><ul><li>Nằm ở Đông Á, diện tích ~9,6 triệu km²; phần đất liền từ vĩ độ 20°B đến 53°B, kinh độ 73°Đ đến 135°Đ.</li><li>Tiếp giáp 14 quốc gia (bắc, tây, nam); phần lớn đường biên giới trên đất liền là núi cao, hiểm trở, khó khăn giao thương. Có vùng biển rộng thuộc Thái Bình Dương (Hoàng Hải, Hoa Đông...) và nhiều đảo, quần đảo → thuận lợi giao lưu, liên kết kinh tế – thương mại với Đông Á, Đông Nam Á, các nước trên thế giới và phát triển kinh tế biển.</li><li>Lãnh thổ rộng, thiên nhiên phân hoá, tài nguyên phong phú → phát triển nền kinh tế đa dạng.</li></ul><h3>II. Điều kiện tự nhiên và tài nguyên thiên nhiên</h3><p>Thiên nhiên khác biệt giữa miền Đông và miền Tây; kinh tuyến 105°Đ là ranh giới giữa hai miền.</p><h4>1. Địa hình và đất</h4><ul><li>Địa hình đa dạng: núi, sơn nguyên, cao nguyên chiếm hơn 70% diện tích; thấp dần từ tây sang đông.</li><li>Miền Đông: chủ yếu đồng bằng và đồi núi thấp. Các đồng bằng châu thổ (Đông Bắc, Hoa Bắc, Hoa Trung, Hoa Nam) đất phù sa màu mỡ, là những vùng nông nghiệp trù phú, dân cư đông đúc.</li></ul><p>Phía đông nam đồi núi thấp (&lt;400 m), đất feralit → cây công nghiệp, cây ăn quả nhiệt đới và cận nhiệt.</p><ul><li>Miền Tây: nhiều dãy núi cao đồ sộ (Hi-ma-lay-a, Côn Luân, Thiên Sơn), cao nguyên (Tây Tạng, Vân Quý), bồn địa (Ta-rim, Duy Ngô Nhĩ, Tuốc-phan) và hoang mạc (Tác-la Ma-can, Gô-bi); địa hình hiểm trở, chia cắt mạnh; đất xám hoang mạc, bán hoang mạc nghèo dinh dưỡng, khô cằn → không thuận lợi sản xuất; một số nơi trồng rừng, trên cao nguyên chăn nuôi đồng cỏ.</li></ul><h4>2. Khí hậu</h4><ul><li>Phần lớn lãnh thổ ôn đới, phía nam cận nhiệt; phân hoá đa dạng theo đông – tây, bắc – nam và độ cao.</li><li>Miền Đông: khí hậu gió mùa (mùa hạ nóng ẩm, mưa nhiều; mùa đông lạnh khô; mưa 750–2 000 mm/năm), từ nam lên bắc: cận nhiệt đới gió mùa → ôn đới gió mùa. Thuận lợi sản xuất nông nghiệp và cư trú; nhưng mưa tập trung vào mùa hạ gây lũ lụt ở hạ lưu một số sông.</li><li>Miền Tây: khí hậu ôn đới lục địa khắc nghiệt, nhiệt độ chênh lệch ngày – đêm, các mùa lớn; mưa ít (~250 mm, có nơi &lt;100 mm) → nhiều nơi hoang mạc, dân cư thưa thớt. Vùng núi, cao nguyên có khí hậu núi cao.</li></ul><h4>3. Sông, hồ</h4><ul><li>Hàng nghìn sông lớn nhỏ; lớn nhất: Hoàng Hà, Trường Giang, Hắc Long Giang, Châu Giang.</li></ul><p>Đa số bắt nguồn từ vùng núi phía tây và chảy ra các biển ở phía đông. Miền Tây: sông chảy mạnh, giàu tiềm năng thuỷ điện; miền Đông: cung cấp nước, nuôi trồng, đánh bắt thuỷ sản, giao thông đường thuỷ; mùa hạ mực nước dâng cao gây lũ lụt.</p><ul><li>Hồ: Động Đình, Phiên Dương... (nước ngọt, thuỷ lợi, du lịch); hồ nước mặn Thanh Hải, Nam-so... phát triển du lịch.</li></ul><h4>4. Sinh vật</h4><ul><li>Thực vật đa dạng, phân hoá bắc – nam, đông – tây. Rừng tập trung ở miền Đông (từ nam lên bắc: rừng nhiệt đới, rừng lá rộng, rừng lá kim); miền Tây chủ yếu hoang mạc, bán hoang mạc, thảo nguyên. Rừng cung cấp nguyên liệu cho công nghiệp chế biến gỗ; thảo nguyên miền Tây dùng chăn nuôi gia súc.</li><li>Động vật phong phú, &gt;100 loài đặc hữu, quý hiếm (gấu trúc, bò Tây Tạng, cá sấu...).</li></ul><h4>5. Khoáng sản</h4><ul><li>Gần 150 loại khoáng sản. Năng lượng: than trữ lượng &gt;143 tỉ tấn (&gt;13% thế giới), tập trung ở Đông Bắc, Hoa Bắc, Tây Bắc; dầu mỏ, khí tự nhiên ở Đông Bắc, Hoa Nam, bồn địa Tứ Xuyên. Kim loại: đen (sắt, man-gan), màu (đồng, thiếc, bô-xít... trữ lượng lớn hàng đầu thế giới); đất hiếm trữ lượng đứng đầu thế giới (44 triệu tấn) – nguyên liệu quan trọng cho công nghệ cao; tập trung phía đông nam. Phi kim loại: phốt pho, lưu huỳnh, muối mỏ...</li></ul><h4>6. Biển</h4><ul><li>Giàu tài nguyên biển: dầu mỏ, khí tự nhiên lớn (Hoàng Hải, Hoa Đông, gần đảo Hải Nam); nhiều hải sản giá trị (tôm hùm, cá ngừ, mực, bạch tuộc, rong biển) → nuôi trồng, khai thác thuỷ sản; nhiều vũng vịnh → cảng biển, giao thông vận tải biển; một số vùng biển, đảo (Hải Nam) có tiềm năng du lịch.</li></ul><h3>III. Dân cư và xã hội</h3><h4>1. Dân cư</h4><ul><li>Đông dân nhất thế giới: hơn 1,4 tỉ người (2020), &gt;18% dân số thế giới → thị trường tiêu thụ lớn, nguồn lao động dồi dào. Tỉ lệ tăng tự nhiên giảm (1,3% năm 1978 → 0,3% năm 2020). Từ 1979 thực hiện chính sách mỗi gia đình chỉ có 1 con; từ 2016 cho phép sinh con thứ hai, 2021 khuyến khích con thứ ba.</li><li>Cơ cấu dân số: đang trong thời kì cơ cấu dân số vàng (15–64 tuổi chiếm 70%, 2020), nhưng già hoá nhanh (≥65 tuổi: 5,6% năm 1990 → 13,0% năm 2020) → thách thức; cơ cấu giới chênh lệch (nam 51,3%, nữ 48,7%).</li><li>&gt;56 dân tộc, người Hán &gt;90%; các dân tộc ít người (Choang, Ui-gua, Tạng, Hồi, Mông Cổ...) sống ở các khu tự trị vùng núi và biên giới.</li><li>Mật độ khá cao (~150 người/km²) nhưng phân bố rất không đều: ~90% dân cư tập trung ở phía đông, phía tây thưa thớt → nguyên nhân chênh lệch trình độ phát triển kinh tế giữa hai miền.</li><li>Đô thị hoá nhanh (dân thành thị 61,0% năm 2020); nhiều thành phố &gt;10 triệu dân (Thượng Hải, Bắc Kinh, Trùng Khánh, Quảng Châu, Thiên Tân...). Công nghiệp hoá nông thôn làm thay đổi diện mạo làng xã.</li></ul><h4>2. Xã hội</h4><ul><li>Một trong những cái nôi của nền văn minh thế giới; văn hoá phong phú, nhiều công trình kiến trúc, nghệ thuật, tác phẩm văn học, hội hoạ...; nhiều phát minh (la bàn, kĩ thuật in, thuốc súng, giấy, gốm sứ, địa chấn kế, kĩ thuật rèn sắt) → động lực phát triển.</li><li>Chất lượng cuộc sống ngày càng cải thiện (2020: HDI 0,764 – mức cao; GNI/người 10 530 USD; tuổi thọ 78,1 năm; số năm đi học 7,6 năm); giáo dục được chú trọng, truyền thống lao động cần cù, sáng tạo; chăm sóc sức khoẻ được đẩy mạnh (~1,3 tỉ dân có bảo hiểm y tế).</li><li>Xây dựng nông thôn mới đạt nhiều thành tựu, rút ngắn khoảng cách thành thị – nông thôn; tuy nhiên vẫn còn chênh lệch giữa các miền (Đông – Tây, nông thôn – thành thị).</li></ul>"
+    },
+    {
+      "id": 27,
+      "group": "Trung Quốc",
+      "name": "Bài 27 · Trung Quốc: kinh tế",
+      "title": "BÀI 27. KINH TẾ TRUNG QUỐC",
+      "sgk": "SGK tr. 139",
+      "html": "<h3>I. Đặc điểm chung</h3><h4>1. Thành tựu và vị thế của nền kinh tế</h4><ul><li>Năm 1978 Trung Quốc cải cách từ nền kinh tế kế hoạch hoá tập trung sang nền kinh tế theo định hướng thị trường, đạt nhiều thành tựu; trở thành quốc gia có vị thế quan trọng với nền kinh tế thế giới.</li><li>Quy mô lớn thứ hai thế giới; đóng góp trung bình hằng năm vào tăng trưởng thế giới &gt;30%.</li></ul><p>Xuất nhập khẩu, đầu tư nước ngoài tác động ngày càng lớn, là động lực tăng trưởng kinh tế toàn cầu.</p><ul><li>GDP tăng nhanh liên tục; 2010 vượt Nhật Bản thành nền kinh tế lớn thứ hai thế giới (sau Hoa Kỳ). 2020: GDP 14 687,7 tỉ USD, chiếm 17,3% toàn cầu. Tốc độ tăng GDP biến động nhưng luôn ở mức cao (11,3% năm 1978; 8,5% năm 2000; 10,6% năm 2010; 2,2% năm 2020).</li><li>Cơ cấu GDP chuyển dịch theo hướng công nghiệp hoá, hiện đại hoá: tăng tỉ trọng công nghiệp – xây dựng và dịch vụ, giảm nông, lâm, thuỷ sản (2020: nông nghiệp 7,7%; công nghiệp – xây dựng 37,8%; dịch vụ 54,5%).</li><li>Tổng kim ngạch xuất nhập khẩu tăng nhanh; luôn xuất siêu; 2020: 5 080,4 tỉ USD (đứng đầu thế giới); từ 2017 đến 2021 là quốc gia thương mại hàng đầu thế giới. Là một trong những nước nhận FDI lớn nhất (2020: 163 tỉ USD, đứng đầu thế giới).</li></ul><h4>2. Nguyên nhân</h4><ul><li>Nguồn lực tự nhiên đa dạng, phong phú; nguồn lao động dồi dào, trình độ ngày càng nâng cao; chú trọng phát triển nguồn nhân lực chất lượng cao, thu hút nhân lực chất lượng cao từ nước ngoài.</li><li>Cơ sở hạ tầng phát triển, thị trường rộng lớn và năng động.</li><li>Nhà nước có chính sách, chiến lược phát triển năng động, điều chỉnh kịp thời; mở cửa thu hút FDI sau 1978 là chính sách quan trọng nhất (thành lập các đặc khu kinh tế); chú trọng ứng dụng khoa học – công nghệ, chuyển đổi cơ cấu sản xuất.</li></ul><h3>II. Các ngành kinh tế</h3><h4>1. Nông nghiệp, lâm nghiệp và thuỷ sản</h4><p>Nhằm đáp ứng nhu cầu của hơn 1,4 tỉ dân và xuất khẩu; cung cấp nguyên liệu cho công nghiệp chế biến. 2020: đóng góp 7,7% GDP, ~22% lao động.</p><ul><li>Nông nghiệp: trồng trọt &gt;60% giá trị nông nghiệp; cây lương thực giữ vị trí quan trọng; cây công nghiệp: đậu tương, bông, lạc, củ cải đường, mía, chè...; cây thực phẩm, cây ăn quả; phát triển mạnh ở đồng bằng (Đông Bắc, Hoa Bắc, Hoa Trung, Hoa Nam). Chăn nuôi: lợn, bò, gia cầm (đồng bằng); dê, cừu (Đông Bắc, Hoa Bắc, khu tự trị phía Tây). 2020: lương thực 617,5 triệu tấn.</li><li>Lâm nghiệp: sản lượng gỗ tròn 350,6 triệu m³ (thứ ba thế giới, sau Hoa Kỳ, Ấn Độ); hướng tới bảo vệ rừng, kiểm soát chặt khai thác rừng tự nhiên, trồng rừng tăng độ che phủ.</li><li>Thuỷ sản: lâu đời, rất phát triển; sản lượng khai thác và nuôi trồng đứng đầu thế giới; ngư trường: biển Hoa Đông, Hoa Nam; nuôi trồng tăng nhanh (52,3 triệu tấn năm 2020, vượt xa khai thác 12,7 triệu tấn): cá, tôm, trai lấy ngọc, rong biển.</li></ul><h4>2. Công nghiệp</h4><p>Quy mô lớn, cơ cấu đa dạng, nhiều sản phẩm sản lượng đứng đầu thế giới. 2020: công nghiệp và xây dựng đóng góp 37,8% GDP; chuyển dịch theo hướng hiện đại, gia tăng ngành hàm lượng khoa học – công nghệ cao. Ngành quan trọng: chế tạo, năng lượng, luyện kim, điện tử – tin học.</p><ul><li>Chế tạo: phát triển nhanh, đặc biệt máy móc chính xác (máy nông nghiệp, ô tô, tàu biển, chi tiết máy hàng không – vũ trụ). Ô tô: ~30% sản lượng thế giới (đứng đầu, 2020).</li><li>Năng lượng: khai thác than lớn nhất thế giới (thường &gt;50% sản lượng thế giới); sản xuất và tiêu thụ điện lớn nhất thế giới (~29% sản lượng điện toàn cầu); đang đa dạng hoá nguồn điện, phát triển năng lượng tái tạo, năng lượng hạt nhân.</li><li>Luyện kim: sản xuất thép nhiều nhất thế giới (56,5% sản lượng thép thế giới, 2020).</li><li>Điện tử – tin học: phát triển nhanh, ngành mũi nhọn; máy tính, thiết bị điện tử, điện tử tiêu dùng, thiết bị viễn thông đứng đầu thế giới.</li><li>Phân bố: các trung tâm lớn tập trung ở miền Đông, đặc biệt duyên hải: Thượng Hải, Thâm Quyến, Bắc Kinh, Quảng Châu, Thiên Tân...</li></ul><h4>3. Dịch vụ</h4><p>Ngày càng quan trọng: 2020 đóng góp 54,5% GDP. Các trung tâm lớn: Bắc Kinh, Thiên Tân, Thượng Hải, Thâm Quyến...</p><ul><li>Thương mại: nội thương – thị trường nội địa là động lực quan trọng; doanh thu bán lẻ khoảng 5 400 tỉ USD (2020); trung tâm: Bắc Kinh, Thượng Hải, Thiên Tân, Hồng Công, Thâm Quyến. Ngoại thương: 2020 tổng trị giá xuất nhập khẩu lớn nhất thế giới (chiếm 11,5% thế giới; xuất khẩu 12,1%, nhập khẩu 10,1%); quan hệ với &gt;200 nước; đối tác: Nhật Bản, Hoa Kỳ, EU, ASEAN, Hàn Quốc; thường xuất siêu (2020: xuất khẩu 2 723,3 tỉ USD; nhập khẩu 2 357,1 tỉ USD).</li><li>Giao thông vận tải: mạng lưới hiện đại, các loại hình đều phát triển. Đường sắt &gt;130 nghìn km (&gt;40 nghìn km cao tốc, &gt;200 km/h); đường ô tô ~5 triệu km (150 nghìn km đường cao tốc – đứng đầu thế giới); cảng biển lớn: Thượng Hải, Ninh Ba – Chu Sơn, Thâm Quyến; hàng không: Bắc Kinh, Phố Đông (Thượng Hải). Đang đầu tư hạ tầng miền Tây.</li><li>Du lịch: điểm đến hấp dẫn; 2019 đứng thứ 4/10 nước có nhiều khách quốc tế nhất, thứ 11 về doanh thu du lịch quốc tế; doanh thu ngành ~1 000 tỉ USD. Nổi tiếng: Vạn Lý Trường Thành, Tử Cấm Thành, Lăng mộ Tần Thuỷ Hoàng, bến Thượng Hải.</li><li>Tài chính ngân hàng: ngày càng phát triển; doanh thu 1 071 tỉ USD (2020); nhiều ngân hàng nước ngoài gia nhập thị trường vốn; trung tâm: Thượng Hải, Thiên Tân, Thâm Quyến.</li></ul>"
+    },
+    {
+      "id": 30,
+      "group": "Cộng hoà Nam Phi",
+      "name": "Bài 30 · Nam Phi: vị trí, tự nhiên, dân cư",
+      "title": "BÀI 30. VỊ TRÍ ĐỊA LÍ, ĐIỀU KIỆN TỰ NHIÊN, DÂN CƯ VÀ XÃ HỘI CỘNG HOÀ NAM PHI",
+      "sgk": "SGK tr. 152",
+      "html": "<p>Diện tích: khoảng 1,2 triệu km²; dân số: 59,3 triệu người (năm 2020); thủ đô: Prê-tô-ri-a (hành chính), Kếp-tao (lập pháp), Blôm-em-phôn-ten (tư pháp).</p><h3>I. Vị trí địa lí</h3><ul><li>Nằm hoàn toàn ở bán cầu Nam, là vùng đất cuối cùng ở phía nam châu Phi; chung biên giới với 6 quốc gia (Na-mi-bi-a, Bốt-xoa-na, Dim-ba-bu-ê, Mô-dăm-bích, E-xoa-ti-ni, Lê-xô-thô – nước này nằm lọt hoàn toàn trong lãnh thổ Nam Phi); tiếp giáp hai đại dương: Đại Tây Dương và Ấn Độ Dương.</li></ul><p>Phần đất liền trải dài từ khoảng vĩ độ 22°N đến gần 35°N (Nam) và kinh độ 17°Đ đến 33°Đ.</p><ul><li>Án ngữ con đường biển quan trọng giữa Đại Tây Dương và Ấn Độ Dương. Thuận lợi: phát triển kinh tế biển, giao lưu kinh tế – xã hội với các nước trên thế giới.</li></ul><h3>II. Điều kiện tự nhiên và tài nguyên thiên nhiên</h3><h4>1. Địa hình và đất</h4><ul><li>Phần lớn là cao nguyên (độ cao trung bình ~2 000 m). Ba khu vực chính: nội địa (cao nguyên tương đối bằng phẳng, nhiều bậc địa hình; đất xám hoang mạc, bán hoang mạc, xa van khô cằn → chăn nuôi gia súc); dãy Đrê-ken-béc (dài &gt;1 000 km, ranh giới giữa cao nguyên nội địa và đồng bằng ven Ấn Độ Dương; địa hình chia cắt gây khó khăn giao thông); ven biển và thung lũng sông (đồng bằng, đất màu mỡ → nông nghiệp, cư trú).</li></ul><h4>2. Khí hậu</h4><ul><li>Trong các đới nhiệt đới và cận nhiệt, phân hoá bắc – nam, tây – đông, ven biển – nội địa. Nội địa và duyên hải tây: nhiệt đới lục địa khô hạn (hoang mạc, xa van, cây bụi → chăn nuôi); duyên hải đông nam: nhiệt đới ẩm, mưa nhiều (mía, chè, cọ dầu, chuối, dứa); ven biển tây nam: cận nhiệt địa trung hải (nho, cam, chanh).</li><li>Khí hậu tương đối khô hạn, chỉ ~1/3 diện tích đủ mưa cho trồng trọt → đầu tư nhiều công trình thuỷ lợi.</li></ul><h4>3. Sông, hồ</h4><ul><li>Sông ngắn, dốc; bắt nguồn từ cao nguyên nội địa và dãy Đrê-ken-béc, chảy ra Ấn Độ Dương và Đại Tây Dương; hai sông lớn: O-ran-giơ, Lim-pô-pô. Nguồn nước chủ yếu là nước mưa nên có mùa lũ; giá trị thuỷ điện, cung cấp nước (khai thác khoáng sản, nông nghiệp), ít giao thông. Ít hồ tự nhiên, chủ yếu hồ nhân tạo (tưới tiêu, thuỷ điện).</li></ul><h4>4. Sinh vật</h4><ul><li>Xa van là hệ sinh thái điển hình (34,3% diện tích). Động vật phong phú, nhiều loài đặc hữu (sư tử, báo, voi, tê giác, hươu cao cổ, ngựa vằn, hà mã...). Nhiều vườn quốc gia, khu bảo tồn (Kru-gơ, Núi Bàn) → thu hút du lịch.</li></ul><h4>5. Khoáng sản</h4><ul><li>Phong phú, trữ lượng lớn: kim loại (đặc biệt kim loại quý), năng lượng... tập trung ở vùng cao nguyên nội địa. Trữ lượng 2020 (so với thế giới): crôm 200 tỉ tấn (72%), man-gan 520 triệu tấn (80%), PGMs – nhóm bạch kim 63 triệu tấn (88%), vàng 2,7 nghìn tấn (13%), than 53,2 tỉ tấn (3,5%), u-ra-ni-um 279 nghìn tấn (5,2%). Có ý nghĩa then chốt thúc đẩy công nghiệp khai khoáng, tạo việc làm, thu ngoại tệ.</li></ul><h4>6. Biển</h4><ul><li>Nhiều dòng biển chảy qua; vùng biển tây nam trữ lượng thuỷ sản lớn nhất, nhiều loài giá trị cao → khai thác thuỷ sản; thuận lợi giao thông vận tải biển (cảng nước sâu Kếp-tao, Po Ê-li-da-bét) và du lịch.</li></ul><h3>III. Dân cư và xã hội</h3><h4>1. Dân cư</h4><ul><li>Một trong sáu quốc gia đông dân nhất châu Phi; tỉ lệ tăng tự nhiên còn khá cao nhưng đang giảm (1,6% năm 2010 → 1,2% năm 2020); dân số đông, gia tăng nhanh → thị trường tiêu thụ lớn, nguồn lao động dồi dào.</li><li>Thành phần dân tộc, chủng tộc đa dạng, phức tạp (chủ yếu người gốc Phi 80,9%; ngoài ra người gốc Âu, gốc Á và người lai).</li><li>Cơ cấu dân số trẻ (15–64 tuổi chiếm 65% năm 2020, tăng); nữ nhiều hơn nam (50,7%) → nguồn lao động dồi dào nhưng thách thức giải quyết việc làm.</li><li>Mật độ thấp (49 người/km², 2020); phân bố rất không đều: tập trung ở vùng đông bắc, các vùng duyên hải phía đông và phía nam (khoáng sản phong phú, tự nhiên thuận lợi); vùng hoang mạc, bán hoang mạc nội địa thưa.</li><li>Đô thị hoá nhanh (dân thành thị 67,4% năm 2020; thuộc loại nhanh nhất thế giới); nhiều đô thị hình thành từ thu hút lao động đến khu mỏ; trình độ đô thị hoá thấp → nhiều vấn đề kinh tế, xã hội, môi trường. Đô thị đông dân: Giô-han-ne-xbua (5,8 triệu), Kếp-tao (4,6 triệu), Đuốc-ban (3,2 triệu).</li></ul><h4>2. Xã hội</h4><ul><li>Nền văn hoá hết sức đặc sắc: đậm nét truyền thống châu Phi, giao thoa với văn hoá châu Âu, châu Á; phong phú ẩm thực, ngôn ngữ, tôn giáo, lễ hội → thu hút du lịch.</li><li>Người dân có trình độ kĩ thuật cao, kinh nghiệm sản xuất phong phú (đặc biệt khai thác khoáng sản). Chất lượng cuộc sống ngày càng nâng cao (2020: tuổi thọ 65,3 năm; số năm đi học 11,4 năm).</li><li>Vấn đề xã hội: dịch bệnh (nhất là HIV/AIDS), thất nghiệp cao, khoảng cách giàu nghèo lớn, tuổi thọ trung bình thấp → sức ép lớn với mục tiêu an sinh xã hội.</li></ul>"
+    },
+    {
+      "id": 31,
+      "group": "Cộng hoà Nam Phi",
+      "name": "Bài 31 · Nam Phi: kinh tế",
+      "title": "BÀI 31. KINH TẾ CỘNG HOÀ NAM PHI",
+      "sgk": "SGK tr. 159",
+      "html": "<h3>I. Tình hình phát triển kinh tế</h3><ul><li>Một trong ba nền kinh tế lớn nhất châu Phi (cùng Ni-giê-ri-a và Ai Cập); quốc gia duy nhất ở châu Phi thuộc G20 (2020).</li><li>GDP: 151,8 (2000) → 417,4 (2010) → 387,9 (2019) → 335,4 tỉ USD (2020); tốc độ tăng GDP: 4,2% → 3,0% → 0,1% → –6,4%. Cơ cấu GDP 2020: nông, lâm, thuỷ sản 2,5%; công nghiệp – xây dựng 23,4%; dịch vụ 64,6%.</li><li>Trình độ khoa học – công nghệ phát triển nhất châu Phi, cơ sở hạ tầng hiện đại; thu hút nhiều vốn đầu tư từ Hoa Kỳ, Anh, Pháp, Đức, Nhật Bản... Tổng FDI vào Nam Phi 3 tỉ USD (2020), lớn thứ ba châu Phi (sau Ai Cập và Cộng hoà Công-gô).</li></ul><h3>II. Các ngành kinh tế</h3><h4>1. Nông nghiệp, lâm nghiệp và thuỷ sản</h4><p>Chỉ đóng góp 2,5% GDP (2020) nhưng có ý nghĩa quan trọng: giải quyết việc làm ở nông thôn, thu ngoại tệ nhờ xuất khẩu nông sản, đảm bảo an ninh lương thực quốc gia.</p><ul><li>Nông nghiệp: đất trồng trọt chỉ chiếm 1/5 diện tích đất nông nghiệp; cây trồng chính: ngô, đậu tương, lúa mì, mía, hướng dương, cây ăn quả. Chăn nuôi quảng canh chiếm 4/5 diện tích đất nông nghiệp; vật nuôi: bò, cừu, dê, lợn. Phân hoá theo vùng: trồng trọt thâm canh và chăn nuôi hỗn hợp tập trung ở nơi đất và nước thuận lợi (ven biển đông nam, phía nam) → hình thành vùng chuyên canh cây lương thực, cây công nghiệp, cây ăn quả; chăn nuôi gia súc ở các vùng khô hạn nội địa.</li><li>Lâm nghiệp: chỉ ~0,6% GDP nhưng cung cấp nguyên liệu cho giấy, bột giấy; ý nghĩa lớn với bảo tồn đa dạng sinh học, sử dụng bền vững tài nguyên. Rừng trồng cung cấp 15–18 triệu m³ gỗ/năm; mô hình đồn điền cây lấy gỗ (thông, bạch đàn, muồng) được đầu tư phát triển.</li><li>Thuỷ sản: chưa thực sự phát triển (~0,1% GDP); sản lượng khai thác 602,7 nghìn tấn, nuôi trồng 9,7 nghìn tấn (2020); nuôi trồng được chú trọng theo hướng bền vững.</li></ul><h4>2. Công nghiệp</h4><ul><li>Một trong những nước có nền công nghiệp phát triển nhất châu Phi; chiếm 23,4% GDP và ~25% lao động (2020); tạo nhiều mặt hàng xuất khẩu quan trọng.</li><li>Công nghiệp khai thác khoáng sản là ngành mũi nhọn: tạo việc làm cho 451,4 nghìn người (2020), mang lại nguồn thu ngoại tệ quan trọng; Nam Phi là nhà sản xuất lớn nhất thế giới về bạch kim, vàng, crôm; tập trung ở khu vực nội địa. Sản lượng 2020: bạch kim 226 tấn; vàng 96 tấn; kim cương 8,5 triệu ca-ra; than đá 248,1 triệu tấn; sắt 55,6 triệu tấn.</li><li>Ngành quan trọng khác: sản xuất ô tô, luyện kim, dệt may, hoá chất, chế biến thực phẩm, chế biến lâm sản. Trung tâm công nghiệp chính: Kếp-tao, Giô-han-ne-xbua, Po Ê-li-da-bét, Đông Luân Đôn, Đuốc-ban.</li></ul><h4>3. Dịch vụ</h4><p>Ngành kinh tế quan trọng nhất: 64,6% GDP, 72,4% lao động (2020). Nổi bật: ngoại thương, giao thông vận tải, tài chính ngân hàng, du lịch.</p><ul><li>Ngoại thương: xuất khẩu chủ yếu quặng kim loại (bạch kim, quặng sắt, than đá, vàng, kim cương) và nông sản; nhập khẩu: máy móc thiết bị, hoá chất, sản phẩm xăng dầu, thực phẩm, dược phẩm. Đối tác hàng đầu: Trung Quốc, Đức, Hoa Kỳ, Nhật Bản, Ấn Độ, Anh. 2020: xuất khẩu 93,2 tỉ USD; nhập khẩu 78,3 tỉ USD (xuất siêu 14,9 tỉ USD).</li><li>Giao thông vận tải: cơ sở hạ tầng khá phát triển với đủ các loại hình, nhưng một số vùng (núi cao, hoang mạc) còn hạn chế. Đường bộ là loại hình vận tải chính; đường sắt dài thứ 10 thế giới, kết nối nhiều mạng lưới đường sắt khu vực cận Xa-ha-ra; đường biển quan trọng (cảng Kếp-tao, Po Ê-li-da-bét, Đuốc-ban); hàng không phát triển nhanh (sân bay Prê-tô-ri-a, Giô-han-ne-xbua, Kếp-tao).</li><li>Tài chính ngân hàng: hệ thống tài chính phát triển; sàn giao dịch chứng khoán nằm trong nhóm 20 quốc gia hàng đầu thế giới về giá trị vốn hoá thị trường; hệ thống ngân hàng phát triển tốt, quản lí hiệu quả; Kếp-tao là trung tâm tài chính lớn nhất đất nước.</li><li>Du lịch: một trong những ngành mũi nhọn; 2019 thu hút 10,2 triệu khách quốc tế (thứ hai châu Phi), doanh thu 8,4 tỉ USD; nhiều loại hình (mạo hiểm, khám phá thiên nhiên, văn hoá...). Trung tâm lớn: Giô-han-ne-xbua, Kếp-tao, Đuốc-ban.</li></ul>"
+    },
+    {
+      "id": 0,
+      "group": "Phụ lục",
+      "name": "Phụ lục · Bảng giải thích thuật ngữ",
+      "title": "PHỤ LỤC. BẢNG GIẢI THÍCH THUẬT NGỮ",
+      "sgk": "",
+      "html": "<div class=\"tbl\"><table><tr><th>Thuật ngữ</th><th>Giải thích</th></tr><tr><td>Bảo hộ thương mại</td><td>Việc áp dụng nâng cao một số tiêu chuẩn (chất lượng, vệ sinh, an toàn, lao động, môi trường, xuất xứ...) hay việc áp đặt thuế xuất, nhập khẩu cao đối với một số mặt hàng nhập khẩu nào đó để bảo vệ ngành sản xuất các mặt hàng tương tự (hay dịch vụ) trong một quốc gia nào đó.</td></tr><tr><td>Cải cách kinh tế</td><td>Thay đổi cách thức quản lí, cơ chế quản trị và các cơ chế sử dụng, sở hữu để tạo ra động lực đột phá, phù hợp hơn với thực tiễn cuộc sống.</td></tr><tr><td>Chuỗi giá trị toàn cầu</td><td>Một dây chuyền sản xuất kinh doanh theo phương thức toàn cầu hoá, trong đó có nhiều nước tham gia, chủ yếu là các doanh nghiệp tham gia vào các công đoạn khác nhau từ thiết kế, chế tạo, tiếp thị đến phân phối và hỗ trợ người tiêu dùng.</td></tr><tr><td>Chuyển dịch cơ cấu kinh tế</td><td>Sự thay đổi cơ cấu kinh tế từ trạng thái này sang trạng thái khác cho phù hợp với môi trường phát triển.</td></tr><tr><td>Công nghệ</td><td>Tập hợp các phương pháp, quy trình, kĩ năng, bí quyết, công cụ và phương tiện để biến đổi các nguồn lực thành các sản phẩm hay dịch vụ, phục vụ cho đời sống xã hội.</td></tr><tr><td>Công ty đa quốc gia</td><td>Công ty có cơ sở sở hữu hay quyền kiểm soát khả năng sản xuất hoặc dịch vụ ở bên ngoài biên giới của một nước mà công ty đó có trụ sở chính.</td></tr><tr><td>Dân tộc</td><td>Một cộng đồng chính trị – xã hội tương đối ổn định, được hình thành trong một quá trình lịch sử, có những mối quan hệ chung về lãnh thổ cư trú, tâm lí dân tộc, ngôn ngữ, kinh tế và một số đặc trưng về văn hoá, hình thành trên cơ sở phát triển của bộ tộc.</td></tr><tr><td>Kinh tế tri thức</td><td>Nền kinh tế phát triển dựa trên sức mạnh của tri thức để sử dụng hiệu quả các nguồn lực của kinh tế; bao gồm các hoạt động chuyển giao, cải tiến, nghiên cứu các công nghệ với mục đích tạo ra nhiều của cải vật chất, nâng cao chất lượng sống của người dân.</td></tr><tr><td>Trí tuệ nhân tạo</td><td>Trí tuệ do con người tạo nên với mục tiêu giúp máy tính có thể tự động hoá các hành vi thông minh như con người.</td></tr></table></div>"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "A · Quy đổi đơn vị và lưu ý chung",
+      "secs": [
+        {
+          "t": "A1. Các bước làm bài tập tính toán",
+          "note": "",
+          "rows": [
+            [
+              "Bước",
+              "Nội dung"
+            ],
+            [
+              "Bước 1",
+              "Đọc kĩ câu hỏi, xác định đề (hỏi đại lượng nào, đơn vị nào)."
+            ],
+            [
+              "Bước 2",
+              "Chọn công thức phù hợp; chú ý yêu cầu làm tròn, lấy phần thập phân… mà đề bài đưa ra."
+            ],
+            [
+              "Bước 3",
+              "Tính toán, điền kết quả, tô phiếu cẩn thận đúng đáp án."
+            ]
+          ]
+        },
+        {
+          "t": "A2. Đơn vị quy đổi",
+          "note": "",
+          "rows": [
+            [
+              "Đại lượng",
+              "Quy đổi",
+              "Ghi chú"
+            ],
+            [
+              "Khối lượng",
+              "1 tấn = 10 tạ = 1000 kg",
+              ""
+            ],
+            [
+              "Diện tích",
+              "1 ha = 10 000 m² = 0,01 km² ; 1 km² = 1 000 000 m² = 100 ha",
+              ""
+            ],
+            [
+              "Chiều dài",
+              "1 km = 1000 m = 100 000 cm",
+              ""
+            ],
+            [
+              "Diện tích lớn",
+              "1 triệu ha = 1000 nghìn ha = 1 000 000 ha",
+              "Tài liệu gốc ghi “1 triệu ha = 1000 ha” – đã chỉnh lại cho đúng"
+            ],
+            [
+              "Hải lí",
+              "1 hải lí = 1852 m. Lãnh hải rộng 12 hải lí; vùng đặc quyền kinh tế rộng 200 hải lí (tính từ đường cơ sở).",
+              ""
+            ],
+            [
+              "‰ → %",
+              "Chia cho 10 (lùi dấu phẩy 1 số). Ví dụ: 15‰ = 1,5%.",
+              ""
+            ],
+            [
+              "Tấn/ha → tạ/ha",
+              "Nhân 10 (vì 1 tấn = 10 tạ).",
+              "Suy ra từ 1 tấn = 10 tạ"
+            ],
+            [
+              "USD hoặc Người",
+              "1 nghìn = 10³ ; 1 triệu = 10⁶ ; 1 tỷ = 10⁹ ; 1 nghìn tỷ = 10¹²",
+              "Ví dụ: đổi từ người sang triệu người thì chia cho 10⁶; đổi từ triệu người sang người thì nhân với 10⁶."
+            ]
+          ]
+        },
+        {
+          "t": "A3. Từ khóa nhận biết phép tính",
+          "note": "",
+          "rows": [
+            [
+              "Lời dẫn / câu hỏi",
+              "Phép tính"
+            ],
+            [
+              "Hỏi “ít hơn / nhiều hơn”, “tăng / giảm bao nhiêu (đơn vị)”",
+              "Dùng phép trừ"
+            ],
+            [
+              "Hỏi “nhanh hơn / chậm hơn”, “gấp bao nhiêu lần”",
+              "Dùng phép chia (gấp lần)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B · Công thức chung: tỉ lệ, cơ cấu, tăng trưởng",
+      "secs": [
+        {
+          "t": "B1. Tỉ lệ %, cơ cấu, tỉ trọng",
+          "note": "",
+          "rows": [
+            [
+              "Chỉ tiêu",
+              "Công thức",
+              "Đơn vị / Ghi chú"
+            ],
+            [
+              "Tỉ lệ % của một đối tượng trong tổng (cơ cấu, tỉ trọng)",
+              "% A = Giá trị của A ÷ Tổng giá trị các thành phần × 100 (hoặc: Từng phần ÷ Tổng thể × 100)",
+              "%"
+            ],
+            [
+              "Giá trị của đối tượng khi biết tỉ lệ %",
+              "Giá trị = Tỉ lệ % của đối tượng × Tổng ÷ 100",
+              "Cùng đơn vị với tổng"
+            ]
+          ]
+        },
+        {
+          "t": "B2. Tốc độ tăng trưởng, gấp bao nhiêu lần, tăng/giảm",
+          "note": "",
+          "rows": [
+            [
+              "Chỉ tiêu",
+              "Công thức",
+              "Đơn vị / Ghi chú"
+            ],
+            [
+              "Tốc độ tăng trưởng (lấy năm đầu / năm gốc = 100%)",
+              "Tốc độ tăng trưởng năm sau = Giá trị năm sau ÷ Giá trị năm gốc × 100",
+              "%"
+            ],
+            [
+              "Tốc độ tăng trưởng trung bình mỗi năm (ít gặp)",
+              "[(Giá trị năm sau − Giá trị năm đầu) ÷ Giá trị năm đầu × 100] ÷ Khoảng cách năm",
+              "%/năm"
+            ],
+            [
+              "Gấp bao nhiêu lần",
+              "Giá trị năm sau ÷ Giá trị năm đầu",
+              "lần"
+            ],
+            [
+              "Tăng / giảm tuyệt đối",
+              "Giá trị năm sau − Giá trị năm đầu",
+              "Đơn vị của số liệu"
+            ],
+            [
+              "Tăng / giảm bao nhiêu %",
+              "Tốc độ tăng trưởng − 100 (%)",
+              "Suy ra từ công thức tốc độ tăng trưởng"
+            ]
+          ]
+        },
+        {
+          "t": "B3. Biểu đồ tròn",
+          "note": "",
+          "rows": [
+            [
+              "Chỉ tiêu",
+              "Công thức",
+              "Đơn vị / Ghi chú"
+            ],
+            [
+              "Bán kính hình tròn năm thứ n",
+              "rn = rđầu × √( Tổng giá trị năm thứ n ÷ Tổng giá trị năm đầu )",
+              "Đơn vị bán kính"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C · Địa lí trái đất và bản đồ",
+      "secs": [
+        {
+          "t": "C1. Múi giờ",
+          "note": "",
+          "rows": [
+            [
+              "Chỉ tiêu",
+              "Công thức",
+              "Đơn vị / Ghi chú"
+            ],
+            [
+              "Giờ khi biết giờ GMT",
+              "Tm = T0 + m  (Tm: giờ của múi m; T0: giờ GMT; m: số thứ tự múi giờ)",
+              "giờ"
+            ],
+            [
+              "Xác định múi giờ – bán cầu Đông",
+              "Múi giờ = Kinh độ ÷ 15° (làm tròn số)",
+              ""
+            ],
+            [
+              "Xác định múi giờ – bán cầu Tây",
+              "Múi giờ = −(Kinh độ Tây ÷ 15°) (làm tròn số) Hoặc: Múi giờ = −[(360° − kinh độ) ÷ 15°] (làm tròn số)",
+              "Dấu “−” đặt trước kết quả"
+            ],
+            [
+              "Chênh lệch giữa 2 múi giờ",
+              "Chênh lệch = |Múi giờ B − Múi giờ A|",
+              "giờ"
+            ],
+            [
+              "Tính giờ khi chưa biết giờ GMT",
+              "Giờ tại B = Giờ tại A + (Múi giờ B − Múi giờ A)",
+              "Múi giờ lớn hơn thì giờ sớm hơn, và ngược lại"
+            ]
+          ]
+        },
+        {
+          "t": "C2. Tỉ lệ bản đồ và khoảng cách",
+          "note": "",
+          "rows": [
+            [
+              "Chỉ tiêu",
+              "Công thức",
+              "Đơn vị / Ghi chú"
+            ],
+            [
+              "Ý nghĩa tỉ lệ 1 : n",
+              "1 cm trên bản đồ tương ứng n cm ngoài thực địa = n × −5 10 km",
+              "1 km = 100 000 cm"
+            ],
+            [
+              "Khoảng cách thực tế",
+              "Khoảng cách thực tế = Khoảng cách trên bản đồ × n (mẫu số của tỉ lệ)",
+              "Đổi ra km: chia 100 000"
+            ],
+            [
+              "Khoảng cách trên bản đồ",
+              "Khoảng cách trên bản đồ = Khoảng cách thực tế ÷ n",
+              "Cùng đơn vị (đổi km → cm trước)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "D · Địa lí tự nhiên",
+      "secs": [
+        {
+          "t": "D1. Nhiệt độ",
+          "note": "",
+          "rows": [
+            [
+              "Chỉ tiêu",
+              "Công thức",
+              "Đơn vị / Ghi chú"
+            ],
+            [
+              "Nhiệt độ trung bình ngày",
+              "(Nhiệt độ lúc 5h + 13h + 21h) ÷ 3",
+              "°C"
+            ],
+            [
+              "Nhiệt độ trung bình tháng",
+              "Tổng nhiệt độ trung bình các ngày trong tháng ÷ n (số ngày)",
+              "°C"
+            ],
+            [
+              "Nhiệt độ trung bình năm",
+              "Tổng nhiệt độ 12 tháng ÷ 12",
+              "°C"
+            ],
+            [
+              "Biên độ nhiệt năm",
+              "Nhiệt độ tháng cao nhất − Nhiệt độ tháng thấp nhất",
+              "°C"
+            ],
+            [
+              "Biên độ nhiệt ngày",
+              "Nhiệt độ cao nhất trong ngày − Nhiệt độ thấp nhất trong ngày",
+              "°C"
+            ]
+          ]
+        },
+        {
+          "t": "D2. Lượng mưa, cân bằng ẩm",
+          "note": "",
+          "rows": [
+            [
+              "Chỉ tiêu",
+              "Công thức",
+              "Đơn vị / Ghi chú"
+            ],
+            [
+              "Tổng lượng mưa tháng",
+              "Tổng lượng mưa của các ngày trong tháng",
+              "mm"
+            ],
+            [
+              "Tổng lượng mưa năm",
+              "Tổng lượng mưa của 12 tháng",
+              "mm"
+            ],
+            [
+              "Lượng mưa trung bình năm",
+              "Tổng lượng mưa 12 tháng ÷ 12",
+              "mm"
+            ],
+            [
+              "Cân bằng ẩm",
+              "Lượng mưa − Lượng bốc hơi",
+              "mm"
+            ],
+            [
+              "Xác định tháng mưa, tháng khô, mùa mưa",
+              "P′ = Tổng lượng mưa của năm ÷ 12 Tháng có lượng mưa ≥ 100 mm là tháng mưa; tháng còn lại là tháng khô. Mùa mưa gồm từ 3 tháng mưa liên tiếp trở lên.",
+              "mm"
+            ]
+          ]
+        },
+        {
+          "t": "D3. Nhiệt độ thay đổi theo độ cao (núi)",
+          "note": "Gọi h là độ cao của núi (m); Tchân, Tđỉnh là nhiệt độ ở chân núi và đỉnh núi (°C).",
+          "rows": [
+            [
+              "Chỉ tiêu",
+              "Công thức",
+              "Đơn vị / Ghi chú"
+            ],
+            [
+              "Sườn đón gió (lên cao 100 m, nhiệt độ giảm 0,6°C)",
+              "Tđỉnh = Tchân − (h × 0,6 ÷ 100) ; Tchân = Tđỉnh + (h × 0,6 ÷ 100) ; h = (Tchân − Tđỉnh) ÷ 0,6 × 100",
+              "°C; m"
+            ],
+            [
+              "Sườn khuất gió (xuống 100 m, nhiệt độ tăng 1°C)",
+              "Tđỉnh = Tchân − (h × 1 ÷ 100) ; Tchân = Tđỉnh + (h × 1 ÷ 100) ; h = (Tchân − Tđỉnh) ÷ 1 × 100",
+              "°C; m"
+            ],
+            [
+              "Biết nhiệt độ 2 chân núi (sườn đón và sườn khuất)",
+              "h = (Tchân khuất − Tchân đón) ÷ 0,4 × 100",
+              "Vì cứ 100 m, chênh lệch giữa hai sườn là 1 − 0,6 = 0,4°C"
+            ],
+            [
+              "Nhiệt độ ở độ cao khác (sườn đón gió)",
+              "T tại độ cao h2 = T tại độ cao h1 − (h2 − h1) × 0,6 ÷ 100",
+              "Suy ra từ quy luật giảm 0,6°C/100 m"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "E · Địa lí dân cư – xã hội",
+      "secs": [
+        {
+          "t": "E1. Dân số và mật độ dân số",
+          "note": "",
+          "rows": [
+            [
+              "Chỉ tiêu",
+              "Công thức",
+              "Đơn vị / Ghi chú"
+            ],
+            [
+              "Mật độ dân số",
+              "Dân số ÷ Diện tích",
+              "người/km²"
+            ],
+            [
+              "Dân số trung bình năm",
+              "(Dân số đầu năm + Dân số cuối năm) ÷ 2",
+              "triệu người"
+            ]
+          ]
+        },
+        {
+          "t": "E2. Sinh, tử và gia tăng dân số tự nhiên",
+          "note": "",
+          "rows": [
+            [
+              "Chỉ tiêu",
+              "Công thức",
+              "Đơn vị / Ghi chú"
+            ],
+            [
+              "Tỉ suất sinh thô",
+              "Số trẻ em sinh ra còn sống ÷ Dân số trung bình × 1000",
+              "‰"
+            ],
+            [
+              "Tỉ suất tử thô",
+              "Số người chết trong năm ÷ Dân số trung bình × 1000",
+              "‰"
+            ],
+            [
+              "Tỉ lệ gia tăng dân số tự nhiên (cách 1)",
+              "Tg (%) = (Tỉ suất sinh thô ‰ − Tỉ suất tử thô ‰) ÷ 10",
+              "% (đổi ‰ → % chia 10)"
+            ],
+            [
+              "Tỉ lệ gia tăng dân số tự nhiên (cách 2)",
+              "Tg (%) = (Số trẻ em sinh ra còn sống − Số người chết) ÷ Dân số trung bình × 100",
+              "%"
+            ]
+          ]
+        },
+        {
+          "t": "E3. Di cư và gia tăng dân số",
+          "note": "",
+          "rows": [
+            [
+              "Chỉ tiêu",
+              "Công thức",
+              "Đơn vị / Ghi chú"
+            ],
+            [
+              "Tỉ suất nhập cư",
+              "Số người nhập cư đến vùng trong năm ÷ Dân số trung bình của vùng × 1000",
+              "‰"
+            ],
+            [
+              "Tỉ suất xuất cư",
+              "Số người xuất cư khỏi vùng trong năm ÷ Dân số trung bình của vùng × 1000",
+              "‰"
+            ],
+            [
+              "Tỉ lệ gia tăng dân số cơ học (cách 1)",
+              "(Tỉ suất nhập cư − Tỉ suất xuất cư) ÷ 10",
+              "%"
+            ],
+            [
+              "Tỉ lệ gia tăng dân số cơ học (cách 2)",
+              "(Số người nhập cư − Số người xuất cư) ÷ Dân số trung bình × 100",
+              "%"
+            ],
+            [
+              "Tỉ lệ (tỉ suất) gia tăng dân số",
+              "Tỉ lệ gia tăng tự nhiên + Tỉ lệ gia tăng cơ học",
+              "%"
+            ]
+          ]
+        },
+        {
+          "t": "E4. Cơ cấu dân số theo giới và theo thành thị – nông thôn",
+          "note": "",
+          "rows": [
+            [
+              "Chỉ tiêu",
+              "Công thức",
+              "Đơn vị / Ghi chú"
+            ],
+            [
+              "Tỉ số giới tính",
+              "Dân số nam ÷ Dân số nữ × 100",
+              "nam/100 nữ (cứ 100 nữ có bao nhiêu nam)"
+            ],
+            [
+              "Tỉ lệ giới tính (nam hoặc nữ)",
+              "Số dân nam (hoặc nữ) ÷ Tổng số dân × 100",
+              "% trong tổng dân số"
+            ],
+            [
+              "Tỉ lệ dân thành thị / nông thôn",
+              "Số dân thành thị (hoặc nông thôn) ÷ Tổng số dân × 100",
+              "%"
+            ]
+          ]
+        },
+        {
+          "t": "E5. Cơ cấu dân số theo tuổi, tỉ lệ phụ thuộc",
+          "note": "",
+          "rows": [
+            [
+              "Chỉ tiêu",
+              "Công thức",
+              "Đơn vị / Ghi chú"
+            ],
+            [
+              "Tỉ lệ phụ thuộc chung",
+              "Số dân ở độ tuổi phụ thuộc (0–14 tuổi và từ 65 tuổi trở lên) ÷ Số dân ở độ tuổi 15–64 × 100",
+              "%"
+            ],
+            [
+              "Tỉ lệ phụ thuộc trẻ em",
+              "Số trẻ em từ 0–14 tuổi ÷ Số dân độ tuổi 15–64 × 100",
+              "%"
+            ],
+            [
+              "Tỉ lệ phụ thuộc người già",
+              "Số người từ 65 tuổi trở lên ÷ Số dân độ tuổi 15–64 × 100",
+              "%"
+            ],
+            [
+              "Cách viết khác của tỉ lệ phụ thuộc",
+              "Số người không tham gia lao động ÷ Số người trong độ tuổi lao động × 100 (không tham gia lao động = dưới tuổi lao động + trên tuổi lao động)",
+              "%"
+            ]
+          ]
+        },
+        {
+          "t": "E6. Dự báo và biến động dân số",
+          "note": "Lưu ý: khi dùng Tg trong công thức Dn, đổi % thành số thập phân (ví dụ 1,2% = 0,012).",
+          "rows": [
+            [
+              "Chỉ tiêu",
+              "Công thức",
+              "Đơn vị / Ghi chú"
+            ],
+            [
+              "Dân số năm sau / năm trước",
+              "Dn = D0 × (1 + Tg)ⁿ  (D0: dân số năm gốc; Tg: tỉ lệ gia tăng, viết dạng số thập phân; n: số năm)",
+              "triệu người"
+            ],
+            [
+              "Trung bình mỗi năm dân số tăng",
+              "(Dân số năm cuối − Dân số năm đầu) ÷ Khoảng cách giữa năm cuối và năm đầu",
+              "triệu người/năm"
+            ],
+            [
+              "Số người tăng thêm mỗi năm",
+              "Dân số × Tỉ suất gia tăng",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "F · Địa lí kinh tế",
+      "secs": [
+        {
+          "t": "F1. Chỉ tiêu bình quân đầu người",
+          "note": "",
+          "rows": [
+            [
+              "Chỉ tiêu",
+              "Công thức",
+              "Đơn vị / Ghi chú"
+            ],
+            [
+              "GDP bình quân đầu người",
+              "GDP ÷ Tổng số dân",
+              "USD/người"
+            ],
+            [
+              "Bình quân thu nhập đầu người",
+              "Tổng thu nhập ÷ Số dân",
+              "nghìn đồng/người hoặc USD/người"
+            ]
+          ]
+        },
+        {
+          "t": "F2. Ngoại thương (xuất – nhập khẩu)",
+          "note": "",
+          "rows": [
+            [
+              "Chỉ tiêu",
+              "Công thức",
+              "Đơn vị / Ghi chú"
+            ],
+            [
+              "Tổng kim ngạch (tổng giá trị) xuất nhập khẩu",
+              "Giá trị xuất khẩu + Giá trị nhập khẩu",
+              "USD, nghìn USD, tỉ USD, triệu đồng"
+            ],
+            [
+              "Cán cân xuất nhập khẩu",
+              "Giá trị xuất khẩu − Giá trị nhập khẩu",
+              "Cùng đơn vị trên"
+            ],
+            [
+              "Tỉ lệ xuất nhập khẩu",
+              "Giá trị xuất khẩu ÷ Giá trị nhập khẩu × 100",
+              "%"
+            ],
+            [
+              "Tỉ trọng xuất khẩu (hoặc nhập khẩu)",
+              "Giá trị xuất khẩu (hoặc nhập khẩu) ÷ Tổng giá trị xuất nhập khẩu × 100",
+              "%"
+            ],
+            [
+              "Tìm xuất khẩu X và nhập khẩu Y khi biết tổng và cán cân",
+              "Giải hệ: X + Y = Tổng giá trị XNK; X − Y = Cán cân XNK ⇒ X = (Tổng giá trị XNK + Cán cân XNK) ÷ 2 ⇒ Y = Tổng giá trị XNK − X",
+              "Cùng đơn vị trên"
+            ],
+            [
+              "Tìm xuất, nhập khẩu khi biết tổng và tỉ lệ XK so với NK (k%)",
+              "NK = Tổng giá trị XNK ÷ (1 + k ÷ 100); XK = Tổng − NK",
+              "Suy ra từ công thức tỉ lệ XNK"
+            ]
+          ]
+        },
+        {
+          "t": "F3. Giao thông vận tải",
+          "note": "",
+          "rows": [
+            [
+              "Chỉ tiêu",
+              "Công thức",
+              "Đơn vị / Ghi chú"
+            ],
+            [
+              "Cự li vận chuyển trung bình",
+              "Khối lượng luân chuyển ÷ Khối lượng vận chuyển",
+              "km"
+            ],
+            [
+              "Khối lượng luân chuyển (suy ra)",
+              "Khối lượng vận chuyển × Cự li vận chuyển",
+              "tấn.km hoặc hành khách.km"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "G · Bảng tra nhanh theo cách hỏi",
+      "secs": [
+        {
+          "t": "",
+          "note": "",
+          "rows": [
+            [
+              "Đề hỏi",
+              "Công thức cần dùng",
+              "Xem mục"
+            ],
+            [
+              "Chiếm bao nhiêu %; tỉ trọng; cơ cấu",
+              "Giá trị ÷ Tổng × 100",
+              "B1"
+            ],
+            [
+              "Tốc độ tăng trưởng (năm đầu = 100%)",
+              "Giá trị năm sau ÷ Giá trị năm gốc × 100",
+              "B2"
+            ],
+            [
+              "Gấp bao nhiêu lần",
+              "Giá trị sau ÷ Giá trị đầu",
+              "B2"
+            ],
+            [
+              "Tăng / giảm bao nhiêu (đơn vị); nhiều hơn / ít hơn",
+              "Phép trừ",
+              "A3, B2"
+            ],
+            [
+              "Tăng bao nhiêu %",
+              "Tốc độ tăng trưởng − 100",
+              "B2"
+            ],
+            [
+              "Mật độ dân số",
+              "Dân số ÷ Diện tích",
+              "E1"
+            ],
+            [
+              "Gia tăng dân số tự nhiên",
+              "(Sinh thô − Tử thô) ÷ 10",
+              "E2"
+            ],
+            [
+              "Dân số năm sau",
+              "D0 × (1 + Tg)ⁿ",
+              "E6"
+            ],
+            [
+              "Cán cân xuất nhập khẩu",
+              "Xuất khẩu − Nhập khẩu",
+              "F2"
+            ],
+            [
+              "Cự li vận chuyển trung bình",
+              "Luân chuyển ÷ Vận chuyển",
+              "F3"
+            ],
+            [
+              "Cân bằng ẩm",
+              "Lượng mưa − Bốc hơi",
+              "D2"
+            ],
+            [
+              "Biên độ nhiệt",
+              "Nhiệt độ cao nhất − Nhiệt độ thấp nhất",
+              "D1"
+            ],
+            [
+              "Giờ ở nơi khác",
+              "Giờ A + (Múi B − Múi A)",
+              "C1"
+            ],
+            [
+              "Khoảng cách thực tế",
+              "Khoảng cách trên bản đồ × mẫu số tỉ lệ",
+              "C2"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "qTheory": [
+    {
+      "q": "Mật độ dân số được xác định bằng công thức nào?",
+      "o": [
+        "Dân số × diện tích",
+        "Dân số / diện tích",
+        "Diện tích / dân số",
+        "Dân số + diện tích"
+      ],
+      "a": 1,
+      "why": "Mật độ dân số = dân số chia cho diện tích.",
+      "topic": "Dân cư – công thức"
+    },
+    {
+      "q": "Đơn vị thường dùng để biểu thị mật độ dân số là gì?",
+      "o": [
+        "Người/km²",
+        "Km/người",
+        "%",
+        "Tấn/ha"
+      ],
+      "a": 0,
+      "why": "Mật độ dân số thường được tính bằng người trên một km².",
+      "topic": "Dân cư – đơn vị"
+    },
+    {
+      "q": "Tỉ trọng của một thành phần trong tổng thể được tính bằng cách nào?",
+      "o": [
+        "Thành phần chia tổng thể rồi nhân 100%",
+        "Tổng thể chia thành phần",
+        "Lấy tổng thể trừ thành phần",
+        "Cộng các thành phần rồi chia 100"
+      ],
+      "a": 0,
+      "why": "Tỉ trọng = giá trị thành phần / tổng giá trị × 100%.",
+      "topic": "Cơ cấu"
+    },
+    {
+      "q": "Khi tính tốc độ tăng trưởng định gốc, năm gốc thường được quy ước là bao nhiêu phần trăm?",
+      "o": [
+        "0%",
+        "10%",
+        "100%",
+        "1000%"
+      ],
+      "a": 2,
+      "why": "Giá trị của năm gốc được quy ước bằng 100%.",
+      "topic": "Tăng trưởng"
+    },
+    {
+      "q": "Khi so sánh cơ cấu của các thành phần, dạng biểu đồ nào thường phù hợp?",
+      "o": [
+        "Biểu đồ tròn",
+        "Biểu đồ miền địa hình",
+        "Sơ đồ lát cắt",
+        "Bản đồ khí áp"
+      ],
+      "a": 0,
+      "why": "Biểu đồ tròn thường dùng thể hiện cơ cấu tại một hoặc một vài thời điểm.",
+      "topic": "Biểu đồ"
+    }
+  ],
+  "qCalc": [
+    {
+      "q": "Một khu vực có 2.400.000 người và diện tích 6.000 km². Mật độ dân số là bao nhiêu?",
+      "unit": "người/km²",
+      "answer": 400,
+      "tolerance": 0,
+      "why": "2.400.000 / 6.000 = 400 người/km².",
+      "topic": "Dân cư – mật độ"
+    },
+    {
+      "q": "Dân thành thị là 3 triệu người, tổng dân số là 8 triệu người. Tỉ lệ dân thành thị là bao nhiêu %?",
+      "unit": "%",
+      "answer": 37.5,
+      "tolerance": 0.05,
+      "why": "(3 / 8) × 100 = 37,5%.",
+      "topic": "Dân cư – cơ cấu"
+    },
+    {
+      "q": "Giá trị GDP tăng từ 20 nghìn tỉ đồng lên 25 nghìn tỉ đồng. Tốc độ tăng trưởng định gốc (năm đầu = 100%) là bao nhiêu %?",
+      "unit": "%",
+      "answer": 125,
+      "tolerance": 0.05,
+      "why": "(25 / 20) × 100 = 125%.",
+      "topic": "Tăng trưởng"
+    },
+    {
+      "q": "Tỉ suất sinh thô là 18‰, tỉ suất tử thô là 6‰. Tỉ suất gia tăng tự nhiên là bao nhiêu ‰?",
+      "unit": "‰",
+      "answer": 12,
+      "tolerance": 0,
+      "why": "18 − 6 = 12‰.",
+      "topic": "Dân cư – gia tăng"
+    }
+  ]
+}
