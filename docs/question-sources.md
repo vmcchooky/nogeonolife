@@ -2,7 +2,7 @@
 
 ## Quy mô hiện tại
 
-- Ngân hàng luyện tập có 86 câu đã duyệt: 46 câu trong `src/content/questions-reviewed.json` và 40 câu trong `src/content/questions-practice.json`.
+- Ngân hàng luyện tập có 101 câu đã duyệt: 61 câu trong `src/content/questions-reviewed.json` và 40 câu trong `src/content/questions-practice.json`.
 - Có trắc nghiệm một đáp án, nhiều đáp án, đúng/sai bốn mệnh đề, đọc bảng, đọc lược đồ, tình huống và tính toán.
 - 21 nhiệm vụ thực địa, 5 câu lý thuyết kỹ năng và 4 câu tính toán mẫu nằm trong `src/content/source.json`, được ghép vào cùng một ngân hàng khi chạy ứng dụng.
 - Câu hỏi tình huống và bảng có số liệu ghi rõ là dữ liệu minh hoạ. Chúng không mô tả dữ liệu quốc gia thực.

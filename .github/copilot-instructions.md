@@ -18,7 +18,7 @@ npx eslint src
 ## Bản đồ mã
 
 - `src/content/source.json` — 21 bài, công thức, câu lý thuyết và tính toán mẫu.
-- `src/content/questions-reviewed.json`, `questions-practice.json` — ngân hàng đã duyệt (hiện 86 câu).
+- `src/content/questions-reviewed.json`, `questions-practice.json` — ngân hàng đã duyệt (hiện 101 câu).
 - `src/lib/questions.ts` — ghép ngân hàng, dựng lượt luyện.
 - `src/lib/evaluate.ts` — chấm điểm. Mọi dạng câu mới phải có nhánh ở đây và case trong `scripts/test-question-engine.mjs`.
 - `src/lib/progress.ts` — XP, streak, 6 thành tựu. Đừng thêm thành tựu trang trí; id cũ trong localStorage phải bị bỏ qua, không reset tiến độ.
@@ -40,8 +40,8 @@ npx eslint src
 
 Ưu tiên theo `docs/content-audit.md`:
 
-1. Thêm câu Đúng/Sai cho các bài chưa có dạng này (hiện chỉ 7/21 bài).
-2. Bổ sung câu vận dụng cho bài 4, 7, 15, 16 (mỗi bài mới có 2 câu).
+1. Bổ sung câu vận dụng cho bài 4, 7, 15, 16.
+2. Mỗi bài đã có câu Đúng/Sai; chỉ thêm câu mới khi làm rõ một mục SGK chưa được hỏi.
 3. Cập nhật số liệu “đến 2021” (WTO, IMF, EU) bằng câu mới ghi mốc thời gian, không sửa im lặng câu cũ.
 4. Đối chiếu SGK khi có bản sách; ghi kết quả vào `docs/content-audit.md`.
 5. Supabase/deploy chỉ khi có project thật: migration ở `supabase/migrations/`, không commit key.
