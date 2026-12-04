@@ -170,6 +170,18 @@
    colour. */
 [data-theme="dark"] .topbar { background: rgba(11, 13, 20, .86); }
 [data-theme="dark"] .mobile-nav { background: rgba(11, 13, 20, .94); }
+
+/* Success-tinted small text (done pill, "Nhận biết" tag) takes MoonStorm's
+   dark success green at night; the light-theme ink (#14532D) would sink
+   into the dark soft surface. */
+[data-theme="dark"] .pill--done,
+[data-theme="dark"] .tag--nhan-biet { color: #7EE2A8; }
+
+/* The keyboard focus ring must stay visible on the dark ground, and the
+   outline button's hover wash must not lift it to mid-grey behind pale
+   text. */
+[data-theme="dark"] :focus-visible { outline-color: var(--lime); }
+[data-theme="dark"] .button--outline:hover { background: rgba(255, 255, 255, .08); }
 [data-theme="dark"] .meter { background: var(--line); }
 
 html {

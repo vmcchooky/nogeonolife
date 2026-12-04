@@ -57,29 +57,10 @@
 @media (max-width: 960px) {
   .app { grid-template-columns: minmax(0, 1fr); }
 
-  .sidebar {
-    position: fixed;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 276px;
-    height: 100%;
-    transform: translateX(-102%);
-    transition: transform .28s cubic-bezier(.2, .7, .2, 1);
-    box-shadow: 0 0 60px rgba(10, 11, 16, .4);
-  }
-
-  .sidebar.is-open { transform: none; }
-
-  .scrim {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 35;
-    background: rgba(10, 11, 16, .42);
-    backdrop-filter: blur(2px);
-    animation: fade-in .2s ease both;
-  }
+  /* The sidebar is desktop-only; phones navigate with the bottom bar.
+     (It used to be an off-canvas drawer here, but nothing ever opened
+     it — the state that toggled it had no caller.) */
+  .sidebar { display: none; }
 
   .mobile-nav {
     position: fixed;

@@ -373,8 +373,6 @@
 
 .mobile-nav { display: none; }
 
-.scrim { display: none; }
-
 /* --------------------------------------------------------------- buttons -- */
 
 .button {
@@ -555,7 +553,7 @@
 }
 
 .tag--difficulty { border-radius: 6px; }
-.tag--nhan-biet { background: var(--forest-soft); border-color: transparent; color: #2C4E3D; }
+.tag--nhan-biet { background: var(--forest-soft); border-color: transparent; color: #14532D; }
 .tag--thong-hieu { background: var(--gold-soft); border-color: transparent; color: var(--gold-ink); }
 .tag--van-dung { background: var(--coral-soft); border-color: transparent; color: var(--coral); }
 
@@ -569,7 +567,7 @@
   font-weight: 600;
 }
 
-.pill--done { background: var(--forest-soft); color: #24503E; }
+.pill--done { background: var(--forest-soft); color: #14532D; }
 
 .pill--ghost {
   background: transparent;
