@@ -136,6 +136,10 @@ export function PracticeView({ progress, request, onFinish, onGoHome, onOpenLess
     return (
       <div className="page page--practice">
         <section className="card result-hero">
+          <div className="result-stamp" aria-hidden="true">
+            <span>{correct}/{records.length}</span>
+            <small>CÂU ĐÚNG</small>
+          </div>
           <div className="result-hero__score">
             <div className="score-dial" style={{ ["--score" as string]: `${(correct / total) * 100}%` }}>
               <span><strong>{score}</strong><small>/10</small></span>
@@ -172,7 +176,7 @@ export function PracticeView({ progress, request, onFinish, onGoHome, onOpenLess
           </div>
           <div className="review__list">
             {records.map((record, recordIndex) => (
-              <article className={`review-row ${record.correct ? "is-correct" : "is-wrong"}`} key={`${record.question.id}-${recordIndex}`}>
+              <article className={`review-row ${record.correct ? "is-correct" : "is-wrong"}`} key={`${record.question.id}-${recordIndex}`} style={{ animationDelay: `${Math.min(recordIndex, 8) * 45}ms` }}>
                 <span className="review-row__icon">{record.correct ? <Icon name="check" size={13} /> : <Icon name="close" size={13} />}</span>
                 <div>
                   <b>{recordIndex + 1}. {record.question.prompt}</b>
