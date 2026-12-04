@@ -36,7 +36,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0F3A2E",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#EDF1FB" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B0D14" },
+  ],
 };
 
 /* Runs before the app paints: applies the saved theme (or the system
