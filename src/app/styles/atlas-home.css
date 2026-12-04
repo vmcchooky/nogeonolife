@@ -185,6 +185,15 @@
 
 .atlas--compact .atlas__art { border-radius: var(--radius-md); }
 
+/* Land lighting follows region progress: fog-pale (or near-vanished at
+   night) while unexplored, standard atlas tone at base, brightest
+   silver once the owning region is complete. Fills are per-state
+   gradients in the SVG; strokes resolve here. */
+.atlas__land path { stroke: var(--land-stroke-base); }
+.atlas__land path[data-state="locked"] { stroke: var(--land-stroke-locked); }
+.atlas__land path[data-state="complete"] { stroke: var(--land-stroke-lit); }
+.atlas__glows { mix-blend-mode: screen; }
+
 .atlas--compact .atlas__pin-ring {
   width: 25px;
   height: 25px;
@@ -309,7 +318,10 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent-ground);
+  /* The pulse only ever sits in the hero kicker, i.e. on the black
+     card in both themes — silver is correct here; --accent-ground
+     would be a dark dot on black in light theme. */
+  background: var(--lime);
   box-shadow: 0 0 0 0 rgba(22, 22, 28, .35);
   animation: pulse 2.6s ease-out infinite;
 }
