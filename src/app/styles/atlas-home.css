@@ -30,8 +30,6 @@
    bản đồ khi cần. */
 .atlas2__stage { position: relative; }
 
-
-
 .atlas2__canvas {
   position: relative;
   overflow: hidden;
@@ -85,19 +83,6 @@
 
 .atlas2__route-arrow { fill: var(--atlas-route); }
 
-.atlas2__route-note {
-  fill: var(--ink-2);
-  font-family: var(--sans);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  paint-order: stroke;
-  stroke: var(--atlas-water);
-  stroke-width: 3px;
-  stroke-linejoin: round;
-}
-
 @keyframes route-march {
   to { stroke-dashoffset: -16; }
 }
@@ -114,32 +99,6 @@
   from { transform: scale(.25); opacity: .35; }
   to { transform: scale(1); opacity: 1; }
 }
-
-.atlas2__labels { pointer-events: none; }
-
-.atlas2__label {
-  fill: var(--faint);
-  font-family: var(--sans);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  paint-order: stroke;
-  stroke: var(--atlas-water);
-  stroke-width: 2.4px;
-  stroke-linejoin: round;
-}
-
-.atlas2__label.is-md { fill: var(--ink-2); font-size: 10.5px; letter-spacing: .16em; }
-.atlas2__label.is-ocean {
-  fill: var(--faint);
-  font-style: italic;
-  font-weight: 500;
-  letter-spacing: .04em;
-  text-transform: none;
-  opacity: .75;
-}
-.atlas2__label.tier-3 { opacity: .7; }
 
 /* ------------------------------------------------------------------- pins -- */
 
@@ -322,44 +281,15 @@
 /* Pin nằm ngoài khung nhìn khi zoom: ẩn khỏi mắt và khỏi thứ tự tab. */
 .pin2.is-offscreen { visibility: hidden; pointer-events: none; }
 
-
-
-
-
-.atlas2__hint {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 12px;
-  padding: 8px 12px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--atlas-ink) 94%, transparent);
-  color: var(--atlas-frame);
-  font-size: 11.5px;
-  line-height: 1.5;
-  box-shadow: var(--shadow-lift);
-  pointer-events: none;
-  animation: hint-in .18s ease both;
-}
-
-@keyframes hint-in {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: none; }
-}
-
 /* Gọn cho thẻ hero: ẩn chân, thu nhỏ pin và nhãn. Dùng container query để
    tự co theo bề rộng thật của khung, không phải bề rộng màn hình. */
 .atlas2--compact .atlas2__frame { padding: 9px; gap: 6px; border-radius: 18px; }
-
 
 .atlas2--compact .pin2 { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
 .atlas2--compact .pin2__dot { font-size: 7.5px; }
 .atlas2--compact .pin2__label { display: none; }
 
 @container (max-width: 480px) {
-  .atlas2__label { font-size: 8px; letter-spacing: .1em; }
-  .atlas2__label.is-md { font-size: 9px; }
-  .atlas2__label.tier-3 { display: none; }
 
   .pin2 { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
   .pin2__label { max-width: 42cqw; }
@@ -970,7 +900,6 @@
 
 .region-reward svg { color: var(--gold); flex: 0 0 auto; }
 .region-reward b { color: var(--ink); }
-
 
 /* -------------------------------------------------------- region atlas card --
    Thẻ bổ trợ dưới bản đồ: toạ độ thật + đặc điểm địa lí của vùng đang chọn. */
