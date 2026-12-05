@@ -937,3 +937,19 @@
 }
 
 .empty-inline svg { flex: 0 0 auto; color: var(--faint); margin-top: 2px; }
+
+/* Màn hình desktop lớn: phóng toàn bộ giao diện lên 110% như zoom
+   trình duyệt. Khung nội dung khóa cứng 1240px nên ở màn 2048px còn
+   thừa ~270px trắng mỗi bên và chữ đọc nhỏ; phóng đều thì khung
+   thành ~1364px, lề thừa còn ~195px. Hai neo 100vh phải chia ngược
+   cho 1.1, nếu không rail trái cao 110vh và khối profile ở đáy rail
+   chìm khỏi màn hình. Chỉ áp từ 1500px trở lên; điện thoại và laptop
+   nhỏ giữ nguyên tỉ lệ gốc. */
+@media (min-width: 1500px) {
+  .app {
+    zoom: 1.1;
+    min-height: calc(100vh / 1.1);
+  }
+
+  .sidebar { height: calc(100vh / 1.1); }
+}
