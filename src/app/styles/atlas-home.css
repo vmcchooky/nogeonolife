@@ -709,9 +709,11 @@
 
 .region-row:hover { background: var(--surface-2); }
 
+/* Hàng đang chọn: nền bạc sáng, chữ đen — cùng ngôn ngữ với pill
+   điều hướng đang chọn ở rail. Nền đen cũ chìm hẳn vào nền thẻ tối. */
 .region-row.is-active {
-  background: var(--forest);
-  color: var(--ink-invert);
+  background: var(--lime);
+  color: var(--forest-deep);
 }
 
 .region-row__index {
@@ -734,14 +736,14 @@
 }
 
 .region-row.is-active .region-row__index {
-  border-color: rgba(255, 255, 255, .28);
-  color: rgba(255, 255, 255, .8);
+  border-color: rgba(22, 24, 30, .35);
+  color: var(--forest-deep);
 }
 
 .region-row.is-active .region-row__index.is-done {
-  background: var(--lime);
-  border-color: var(--lime);
-  color: var(--forest);
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--lime);
 }
 
 .region-row__copy {
@@ -762,7 +764,7 @@
   text-overflow: ellipsis;
 }
 
-.region-row.is-active .region-row__copy small { color: rgba(255, 255, 255, .78); }
+.region-row.is-active .region-row__copy small { color: rgba(22, 24, 30, .66); }
 
 .region-row__count {
   margin-left: auto;
@@ -779,7 +781,7 @@
 
 [data-theme="dark"] .route-stop__meta { color: var(--muted); }
 
-.region-row.is-active .region-row__count { color: var(--lime); }
+.region-row.is-active .region-row__count { color: var(--forest-deep); }
 
 .region-row > svg { color: var(--faint); }
 

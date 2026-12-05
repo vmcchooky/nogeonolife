@@ -206,14 +206,11 @@
    MoonStorm's secondary text tone instead. (Marks printed on the silver
    accent keep the deep ink.) */
 [data-theme="dark"] :is(
-  .side-link.is-active em,
   .button--outline:hover,
   .icon-text:hover,
   .text-link,
   .stamp.is-stamped,
   .next-card__foot svg,
-  .region-row__index.is-done,
-  .region-row.is-active .region-row__index.is-done,
   .route-stop__dot.is-done,
   .segmented button.is-active,
   .segmented button.is-active span,
