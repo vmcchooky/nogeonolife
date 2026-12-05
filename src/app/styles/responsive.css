@@ -230,7 +230,6 @@
      ở đây chỉ nới padding khung cho khỏi sát mép. */
   .atlas2__frame { padding: 8px; }
   .atlas2__foot { flex-wrap: wrap; gap: 6px 10px; }
-  .map-stage__hint { display: none; }
 
   .rich-table table { min-width: 0; font-size: 11px; }
   .rich table th,
@@ -248,8 +247,7 @@
   .regions-summary .text-link { justify-self: start; }
 
   .map-stage { padding: 12px 12px 10px; }
-  .map-stage__head { flex-direction: column; gap: 6px; }
-  .map-stage__hint { align-self: flex-start; }
+  .map-stage__head { align-items: flex-start; gap: 6px; }
 
   .region-menu { padding: 8px; }
   .region-menu__list {
