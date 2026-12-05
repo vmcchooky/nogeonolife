@@ -108,6 +108,7 @@
 /* Viên trượt của rail: chạy theo mục đang chọn bằng nhịp glide,
    thay cho việc đổi nền tức thì. */
 .side-nav__slider {
+  will-change: transform;
   position: absolute;
   top: 0;
   left: 0;
