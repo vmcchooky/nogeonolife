@@ -656,8 +656,6 @@
   color: var(--atlas-ink);
 }
 
-.map-stage__head p { color: var(--atlas-muted); }
-
 /* Trong map-stage, khung atlas bỏ vỏ riêng — chỉ một lớp thẻ, một lớp đệm. */
 .map-stage .atlas2__frame {
   padding: 0;
@@ -675,13 +673,6 @@
 }
 
 .map-stage__head h2 { margin-top: 5px; }
-
-.map-stage__hint {
-  align-self: flex-end;
-  font-size: 10.5px;
-  color: var(--atlas-muted);
-  padding-bottom: 3px;
-}
 
 .journey-grid {
   display: grid;
@@ -990,16 +981,6 @@
 }
 
 .map-stage__head h2 { font-size: 1.25rem; }
-
-.map-stage__head p { margin-top: 4px; font-size: 12.5px; color: var(--muted); max-width: 46ch; }
-
-.map-stage__hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  color: var(--faint);
-}
 
 /* Pin "toàn cầu": huy hiệu la bàn, không đánh số thứ tự chặng — nó không đại
    diện cho một điểm trên bản đồ. To hơn pin thường để đọc như dấu triện. */
