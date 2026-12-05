@@ -31,7 +31,7 @@ const navItems: { id: Page; label: string; short: string; icon: IconName }[] = [
 
 const pageCopy: Record<Page, { eyebrow: string; title: string }> = {
   home: { eyebrow: "Không gian học", title: "Tổng quan hành trình" },
-  journey: { eyebrow: "Tập bản đồ của bạn", title: "Hành trình tám vùng" },
+  journey: { eyebrow: "Tập bản đồ của bạn", title: "Hành trình tám chặng" },
   library: { eyebrow: "Tủ sách Địa lí", title: "Bài học & công thức" },
   practice: { eyebrow: "Thực địa & luyện tập", title: "Phòng luyện" },
   profile: { eyebrow: "Hồ sơ cá nhân", title: "Dấu mốc của bạn" },
