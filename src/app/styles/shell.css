@@ -894,29 +894,6 @@
 
 .page-head--tight p { font-size: var(--fs-small); }
 
-.page-head__badge {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 13px 18px;
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  flex: 0 0 auto;
-}
-
-.page-head__badge > svg { color: var(--gold); }
-
-.page-head__badge div { display: flex; flex-direction: column; line-height: 1.25; }
-
-.page-head__badge b { font-family: var(--serif); font-size: var(--fs-title); font-weight: 600; }
-
-.page-head__badge small {
-  font-size: var(--fs-micro);
-  letter-spacing: .04em;
-  color: var(--faint);
-}
-
 .empty-state {
   display: flex;
   flex-direction: column;
