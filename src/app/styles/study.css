@@ -96,17 +96,6 @@
   padding: 20px 14px 12px;
 }
 
-.lesson-index__head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0 6px 14px;
-  border-bottom: 1px solid var(--line);
-}
-
-.lesson-index__head h2 { margin-top: 5px; font-size: 1.15rem; }
-
 .lesson-index__toggle {
   display: none;
   align-items: center;
@@ -223,26 +212,6 @@
   min-width: 0;
   scroll-margin-top: 76px;
 }
-
-.reader__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
-}
-
-.crumb {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--fs-micro);
-  letter-spacing: .04em;
-  color: var(--faint);
-}
-
-.crumb b { color: var(--ink-2); font-weight: 600; }
 
 .reader__title { padding: 18px 0 16px; }
 
@@ -860,31 +829,6 @@
 .formula-link.is-active > svg { color: rgba(255, 255, 255, .6); }
 
 .formula-detail { padding: 26px 30px 28px; }
-
-.formula-detail header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 20px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--line);
-}
-
-.formula-detail h1 { margin-top: 6px; font-size: 1.65rem; font-weight: 500; }
-
-.formula-letter {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  flex: 0 0 46px;
-  border-radius: 50%;
-  background: var(--lime);
-  color: var(--forest);
-  font-family: var(--serif);
-  font-size: var(--fs-title);
-  font-weight: 600;
-}
 
 .formula-section { margin-top: 22px; }
 
