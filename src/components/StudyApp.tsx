@@ -159,6 +159,51 @@ export function StudyApp() {
       window.removeEventListener("resize", onResize);
     };
   }, [syncSliders]);
+
+  // Chrome mobile (header + thanh menu) tự ẩn khi nhàn rỗi: cuộn
+  // xuống hoặc đứng yên 3 giây thì rút đi, chạm/cuộn lên là hiện lại.
+  const [chromeHidden, setChromeHidden] = useState(false);
+  const [chromePage, setChromePage] = useState(page);
+  if (chromePage !== page) {
+    // Đổi trang là hiện chrome lại (điều chỉnh state ngay khi render).
+    setChromePage(page);
+    setChromeHidden(false);
+  }
+  useEffect(() => {
+    let anchorY = window.scrollY;
+    let idleTimer = 0;
+    const armIdle = () => {
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => setChromeHidden(true), 3000);
+    };
+    const onScroll = () => {
+      // So với mốc neo (chỉ dời khi đã quyết định ẩn/hiện) để các
+      // bước cuộn mịn nhỏ lẻ vẫn cộng dồn thành một lần đổi hướng.
+      const y = window.scrollY;
+      if (y < 80 || y < anchorY - 8) {
+        setChromeHidden(false);
+        anchorY = y;
+      } else if (y > anchorY + 8) {
+        setChromeHidden(true);
+        anchorY = y;
+      }
+      armIdle();
+    };
+    const onActivity = () => {
+      setChromeHidden(false);
+      armIdle();
+    };
+    armIdle();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pointerdown", onActivity);
+    window.addEventListener("touchstart", onActivity, { passive: true });
+    return () => {
+      window.clearTimeout(idleTimer);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointerdown", onActivity);
+      window.removeEventListener("touchstart", onActivity);
+    };
+  }, []);
   const toastTimer = useRef<number | undefined>(undefined);
   const [syncError, setSyncError] = useState(false);
   const [practiceRequest, setPracticeRequest] = useState<PracticeRequest | null>(null);
@@ -454,7 +499,7 @@ export function StudyApp() {
   const completedPercent = Math.round((progress.completedLessons.length / lessons.length) * 100);
 
   return (
-    <div className="app">
+    <div className={`app${chromeHidden ? " is-chrome-hidden" : ""}`}>
       <aside className="sidebar">
         <button className="brand" type="button" onClick={() => navigate("home")}>
           <span className="brand__mark" aria-hidden="true"><LogoMark variant="dark" size={38} /></span>

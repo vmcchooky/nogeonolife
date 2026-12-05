@@ -75,6 +75,7 @@
     grid-template-columns: repeat(5, 1fr);
     padding: 5px;
     border-radius: 22px;
+    transition: transform .38s var(--ease-glide), opacity .3s ease;
     background: rgba(237, 241, 251, .8);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
@@ -113,6 +114,22 @@
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, .16),
       0 2px 8px rgba(0, 0, 0, .35);
+  }
+
+/* Tự ẩn chrome khi nhàn rỗi (class do StudyApp gắn): header trượt
+   lên, đảo menu trượt xuống, cùng nhịp glide; chỉ ở dạng mobile. */
+.topbar { transition: transform .38s var(--ease-glide), opacity .3s ease; }
+
+.app.is-chrome-hidden .topbar {
+    transform: translateY(-110%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+.app.is-chrome-hidden .mobile-nav {
+    transform: translateY(calc(100% + 16px));
+    opacity: 0;
+    pointer-events: none;
   }
 
 .mobile-nav button {
