@@ -25,30 +25,7 @@
   box-shadow: var(--shadow-sm);
 }
 
-.atlas2__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 0 2px;
-  font-size: 10.5px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--faint);
-}
 
-.atlas2__title {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 600;
-  color: var(--ink-2);
-}
-
-.atlas2__title svg { color: var(--atlas-accent); }
-
-.atlas2__count { font-variant-numeric: tabular-nums; }
-.atlas2__count b { color: var(--ink); font-weight: 700; }
 
 .atlas2__canvas {
   position: relative;
@@ -59,6 +36,11 @@
   background-image: radial-gradient(var(--atlas-grid) 1px, transparent 1px);
   background-size: 22px 22px;
 }
+
+/* Thu phóng bằng cử chỉ (hai ngón / bánh xe / kéo): trình duyệt không
+   được chiếm cử chỉ cuộn dọc trang khi đã phóng to, và con trỏ báo kéo. */
+.atlas2--interactive .atlas2__canvas { touch-action: none; cursor: grab; }
+.atlas2--interactive .atlas2__canvas:active { cursor: grabbing; }
 
 .atlas2__svg {
   display: block;
@@ -165,6 +147,7 @@
 
 .pin2 {
   position: absolute;
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 26px;
@@ -174,6 +157,12 @@
   pointer-events: auto;
   transition: transform .18s ease;
 }
+
+/* Pin đang chọn / đang rê phải nổi trên các pin kề, để nhãn của nó không
+   bị chấm pin khác đè lên chữ. */
+.pin2.is-active,
+.pin2:hover,
+.pin2:focus-visible { z-index: 6; }
 
 .pin2__dot {
   display: grid;
@@ -228,6 +217,7 @@
   flex-direction: column;
   gap: 1px;
   min-width: max-content;
+  max-width: 142px;
   padding: 4px 9px;
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -242,8 +232,7 @@
   transition: opacity .16s ease, transform .16s ease;
 }
 
-.pin2__label b { font-weight: 600; }
-.pin2__label small { color: var(--faint); font-size: 10px; }
+.pin2__label b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .pin2:hover .pin2__label,
 .pin2:focus-visible .pin2__label,
@@ -256,70 +245,32 @@
    quyết định lật do JS tính theo khung nhìn hiện tại, nên vẫn đúng khi zoom. */
 .pin2.is-flip .pin2__label { left: auto; right: 30px; }
 
+/* Pin ở nửa dưới: nhãn đứng phía trên pin, canh giữa — tránh chạy ngang
+   qua vùng của pin dưới (nhãn Mỹ La-tinh từng bị pin Nam Phi đè chữ). */
+.pin2.is-flip-y .pin2__label {
+  left: 50%;
+  right: auto;
+  top: auto;
+  bottom: 16px;
+  transform: translate(-50%, 4px);
+}
+
+.pin2.is-flip-y:hover .pin2__label,
+.pin2.is-flip-y:focus-visible .pin2__label,
+.pin2.is-flip-y.is-active .pin2__label { transform: translate(-50%, 0); }
+
 /* Pin nằm ngoài khung nhìn khi zoom: ẩn khỏi mắt và khỏi thứ tự tab. */
 .pin2.is-offscreen { visibility: hidden; pointer-events: none; }
 
-/* ------------------------------------------------------------------ tools -- */
 
-.atlas2__tools {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: blur(6px);
-}
 
-.atlas2__tools button {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  color: var(--ink-2);
-  font-size: 16px;
-  line-height: 1;
-}
 
-.atlas2__tools button:hover { background: var(--surface-2); color: var(--ink); }
-.atlas2__reset { border-top: 1px solid var(--line); border-radius: 0 0 9px 9px; }
-
-/* ------------------------------------------------------------------- foot -- */
-
-.atlas2__foot {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 2px 2px 0;
-  font-size: 10.5px;
-  color: var(--faint);
-}
-
-.atlas2__legend { display: inline-flex; align-items: center; gap: 6px; }
-
-.dot2 {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: 1.5px solid var(--atlas-accent);
-}
-
-.dot2.is-locked { background: var(--atlas-land-locked); }
-.dot2.is-open { background: var(--atlas-accent); }
-
-.atlas2__coord { margin-left: auto; letter-spacing: .08em; }
-.atlas2__credit { letter-spacing: .06em; opacity: .8; }
 
 .atlas2__hint {
   position: absolute;
   left: 12px;
   right: 12px;
-  bottom: 34px;
+  bottom: 12px;
   padding: 8px 12px;
   border-radius: 12px;
   background: color-mix(in srgb, var(--ink) 94%, transparent);
@@ -339,8 +290,8 @@
 /* Gọn cho thẻ hero: ẩn chân, thu nhỏ pin và nhãn. Dùng container query để
    tự co theo bề rộng thật của khung, không phải bề rộng màn hình. */
 .atlas2--compact .atlas2__frame { padding: 9px; gap: 6px; border-radius: 18px; }
-.atlas2--compact .atlas2__head { font-size: 9.5px; }
-.atlas2--compact .atlas2__foot { display: none; }
+
+
 .atlas2--compact .pin2 { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
 .atlas2--compact .pin2__dot { font-size: 7.5px; }
 .atlas2--compact .pin2__label { display: none; }
@@ -349,8 +300,7 @@
   .atlas2__label { font-size: 8px; letter-spacing: .1em; }
   .atlas2__label.is-md { font-size: 9px; }
   .atlas2__label.tier-3 { display: none; }
-  .atlas2__foot { font-size: 9.5px; }
-  .atlas2__coord { display: none; }
+
   .pin2 { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
   .pin2__label { max-width: 42cqw; }
 }
