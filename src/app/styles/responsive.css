@@ -238,13 +238,9 @@ body { font-size: var(--fs-body); }
 
 .hero__atlas { padding: 9px 9px 5px; border-radius: var(--radius); }
 
-.atlas__pin-label { display: none; }
-
-.atlas--compact .atlas__pin-dot { width: 17px; height: 17px; flex-basis: 17px; font-size: var(--fs-graphic-s); }
-
-.atlas__legend { left: 16px; bottom: 16px; font-size: var(--fs-graphic-s); padding: 4px 9px; }
-
-.atlas__labels text { font-size: var(--fs-graphic-s); }
+/* Chữ trong bản đồ phóng theo khung (container query ở atlas-home.css);
+   ở đây chỉ nới padding khung cho khỏi sát mép. */
+.atlas2__frame { padding: 8px; }
 
 .rich-table table { min-width: 0; font-size: var(--fs-micro); }
 
@@ -263,7 +259,7 @@ body { font-size: var(--fs-body); }
 
 .regions-summary .text-link { justify-self: start; }
 
-.map-stage { padding: 18px 16px 14px; }
+.map-stage { padding: 12px 12px 10px; }
 
 .region-menu { padding: 8px; }
 

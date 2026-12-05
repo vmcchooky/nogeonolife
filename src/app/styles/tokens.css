@@ -104,6 +104,31 @@
   /* Display headings are Fraunces; the --serif name stays so component
      sheets need no churn. Body/UI text stays SN Pro via --sans. */
   --serif: var(--font-display), "Fraunces", Georgia, "Times New Roman", serif;
+
+  /* Tập bản đồ: hệ màu riêng để "vùng đã mở" đọc được ở cả hai theme.
+     Trước đây bản đồ dùng chung --lime (bạc #C9CED6 = 1,3:1 trên nền sáng),
+     nên vùng hoàn thành gần như không thấy. --atlas-accent là màu mực đậm
+     dùng trên nền giấy; --atlas-glow là quầng sáng mềm phía sau vùng đã mở. */
+  /* Thang trắng–đen–xám (bộ MoonStorm): khung, nhãn và pin của atlas dùng
+     token riêng để không lệ thuộc palette của theme nền. */
+  --atlas-water: #E4E9F2;
+  --atlas-land: #FFFFFF;
+  /* Đất chưa mở phải tối hơn mặt nước rõ rệt, nếu không cả bản đồ thành một
+     mảng nhạt và "vùng sáng lên" không còn tương phản để đọc. */
+  --atlas-land-locked: #C6CEDA;
+  --atlas-coast: #8A94A3;
+  --atlas-grid: #CCD4DE;
+  --atlas-equator: #7C8593;
+  --atlas-accent: #1C1F26;
+  --atlas-on-accent: #FFFFFF;
+  --atlas-frame: #FFFFFF;
+  --atlas-frame-line: #D8DEE9;
+  --atlas-ink: #1C1F26;
+  --atlas-muted: #5C6879;
+  --atlas-glow: #B9C4D4;
+  --atlas-glow-strength: .55;
+  --atlas-route: #1C1F26;
+  --atlas-route-pending: #C3CBDA;
 }
 
 /* ==========================================================================
@@ -152,6 +177,28 @@
   --shadow-sm: 0 2px 10px rgba(0, 0, 0, .35);
   --shadow: 0 26px 60px -40px rgba(0, 0, 0, .8);
   --shadow-lift: 0 20px 40px -28px rgba(0, 0, 0, .65);
+  /* Bản đồ ban đêm: nền biển tối hơn mặt giấy, đất sáng hơn nền để vẫn đọc
+     được hình khối lục địa; quầng sáng chuyển sang mực sáng. */
+  --atlas-water: #06070B;
+  /* Ban đêm, đất chưa mở gần như chìm vào nền; đất đã mở phải sáng hơn hẳn
+     (tỉ lệ ~2,6:1) nếu không "vùng sáng lên" chỉ còn là chuyện kể. */
+  --atlas-land: #454F61;
+  /* Đất chưa mở phải còn đọc được hình lục địa trên nền biển #06070B:
+     #101319 cũ gần như trùng màu biển, châu Phi biến mất ở 320px. */
+  --atlas-land-locked: #1E242E;
+  --atlas-coast: #525B6B;
+  --atlas-grid: #1B2028;
+  --atlas-equator: #39424F;
+  --atlas-accent: #E8EBF4;
+  --atlas-on-accent: #12151F;
+  --atlas-frame: #12151F;
+  --atlas-frame-line: rgba(148, 163, 184, .22);
+  --atlas-ink: #E8EBF4;
+  --atlas-muted: #97A1B4;
+  --atlas-glow: #E8EBF4;
+  --atlas-glow-strength: .5;
+  --atlas-route: #E8EBF4;
+  --atlas-route-pending: #333B4A;
 }
 
 /* --forest is a near-black; where components use it as small text or an
@@ -164,9 +211,6 @@
   .icon-text:hover,
   .text-link,
   .stamp.is-stamped,
-  .atlas__pin,
-  .atlas__pin-dot,
-  .atlas__pin.is-active .atlas__pin-label b,
   .next-card__foot svg,
   .region-row__index.is-done,
   .region-row.is-active .region-row__index.is-done,
@@ -191,23 +235,6 @@
 ) { color: #B9C2D2; }
 
 [data-theme="dark"] .profile-mini .avatar { background: var(--surface-2); color: #B9C2D2; }
-
-/* The atlas stays a dimmed inset at night; its HTML legend and labels
-   sit on the frame, so the frame itself goes dark. */
-[data-theme="dark"] .atlas__frame {
-  background: linear-gradient(180deg, #14161D, #0B0D14);
-  border-color: var(--line);
-  box-shadow: none;
-}
-
-[data-theme="dark"] .atlas__land { opacity: .45; }
-
-[data-theme="dark"] .atlas__pin-dot { border-color: #B9C2D2; }
-
-[data-theme="dark"] .atlas__pin-label {
-  background: rgba(18, 21, 31, .92);
-  border-color: var(--line);
-}
 
 /* The result stamp prints in paper white at night. */
 [data-theme="dark"] .result-stamp {

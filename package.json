@@ -9,7 +9,9 @@
     "lint": "eslint",
     "check:content": "node scripts/validate-content.mjs",
     "test:engine": "node --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-question-engine.mjs",
-    "check": "npm run check:content && npm run test:engine && npm run build"
+    "check": "npm run check:content && npm run test:engine && npm run build",
+    "atlas": "node scripts/build-atlas.mjs",
+    "atlas:preview": "python3 scripts/preview-atlas.py"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -23,10 +25,14 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "d3-geo": "^3.1.1",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "topojson-client": "^3.1.0",
+    "topojson-simplify": "^3.0.1",
+    "typescript": "^5",
+    "world-atlas": "^2.0.2"
   },
   "engines": {
     "node": ">=22.6.0"
