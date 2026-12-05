@@ -18,7 +18,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 9px;
+  padding: 6px;
   border: 1px solid var(--atlas-frame-line);
   border-radius: var(--radius);
   background: var(--atlas-frame);
@@ -646,7 +646,25 @@
 
 /* ---------------------------------------------------------------- journey -- */
 
-.map-stage { padding: 24px 26px 20px; }
+/* Thẻ chứa bản đồ cũng phải theo thang xám của atlas: trước đây nó lấy
+   --surface của theme cũ (xanh lá đậm ở dark) rồi cộng thêm đệm của
+   khung atlas, thành một dải viền dày hai lớp quanh bản đồ. */
+.map-stage {
+  padding: 18px 18px 14px;
+  background: var(--atlas-frame);
+  border-color: var(--atlas-frame-line);
+  color: var(--atlas-ink);
+}
+
+.map-stage__head p { color: var(--atlas-muted); }
+
+/* Trong map-stage, khung atlas bỏ vỏ riêng — chỉ một lớp thẻ, một lớp đệm. */
+.map-stage .atlas2__frame {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
 
 .map-stage__head {
   display: flex;
@@ -661,7 +679,7 @@
 .map-stage__hint {
   align-self: flex-end;
   font-size: 10.5px;
-  color: var(--faint);
+  color: var(--atlas-muted);
   padding-bottom: 3px;
 }
 
