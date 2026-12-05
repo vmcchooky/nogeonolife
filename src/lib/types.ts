@@ -75,6 +75,8 @@ export type Attempt = {
 export type StudentProgress = {
   version: 1;
   completedLessons: number[];
+  readLessons: number[];
+  missionsDone: number[];
   attempts: Attempt[];
   notes: Record<string, string>;
   highlights: Record<string, string[]>;
