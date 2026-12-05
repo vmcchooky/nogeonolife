@@ -168,7 +168,7 @@
   font-size: var(--fs-small);
   color: var(--ink-2);
   line-height: 1.35;
-  transition: background .15s ease, color .15s ease, transform .16s ease, box-shadow .18s ease;
+  transition: background .15s var(--ease-glide), color .15s var(--ease-glide), transform .16s var(--ease-glide), box-shadow .18s var(--ease-glide);
 }
 
 .lesson-link:hover { background: var(--surface-2); }
@@ -237,7 +237,7 @@
   padding: 26px 34px 32px;
   min-width: 0;
   scroll-margin-top: 76px;
-  animation: reader-in .3s ease;
+  animation: reader-in .3s var(--ease-glide);
 }
 
 @keyframes reader-in {
