@@ -132,15 +132,32 @@ export function StudyApp() {
   const syncSliders = useCallback(() => {
     const mn = mobileNavRef.current;
     const mb = mn?.querySelector<HTMLElement>("button.is-active");
-    setMobileSlider(mn && mb && mn.clientWidth > 0 ? { x: mb.offsetLeft, w: mb.offsetWidth } : null);
+    const nextMobile = mn && mb && mn.clientWidth > 0 ? { x: mb.offsetLeft, w: mb.offsetWidth } : null;
+    setMobileSlider((prev) => (prev && nextMobile && prev.x === nextMobile.x && prev.w === nextMobile.w ? prev : nextMobile));
     const sn = sideNavRef.current;
     const sb = sn?.querySelector<HTMLElement>("button.is-active");
-    setSideSlider(sn && sb && sn.clientWidth > 0 ? { y: sb.offsetTop, h: sb.offsetHeight } : null);
+    const nextSide = sn && sb && sn.clientWidth > 0 ? { y: sb.offsetTop, h: sb.offsetHeight } : null;
+    setSideSlider((prev) => (prev && nextSide && prev.y === nextSide.y && prev.h === nextSide.h ? prev : nextSide));
   }, []);
-  useLayoutEffect(() => { syncSliders(); }, [page, syncSliders]);
+  // Chạy lại khi app thật sự hiện (ready): lúc boot, hai thanh menu
+  // chưa mount nên đo lần đầu sẽ hụt — đó là lỗi viên trượt biến mất
+  // sau khi tải lại trang. Thêm một nhịp rAF cho layout kịp ổn định.
+  useLayoutEffect(() => {
+    syncSliders();
+    const raf = requestAnimationFrame(syncSliders);
+    return () => cancelAnimationFrame(raf);
+  }, [page, ready, syncSliders]);
   useEffect(() => {
-    window.addEventListener("resize", syncSliders);
-    return () => window.removeEventListener("resize", syncSliders);
+    let raf = 0;
+    const onResize = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(syncSliders);
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+    };
   }, [syncSliders]);
   const toastTimer = useRef<number | undefined>(undefined);
   const [syncError, setSyncError] = useState(false);
