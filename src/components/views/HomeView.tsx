@@ -1,7 +1,7 @@
 "use client";
 
 import { Icon } from "@/components/Icon";
-import { Kicker, ProgressRing, Stamp } from "@/components/ui";
+import { ProgressRing, Stamp } from "@/components/ui";
 import { getStudyStats, lastSevenDays } from "@/lib/progress";
 import { regionMeta } from "@/lib/regions";
 import type { Lesson, Region, StudentProgress } from "@/lib/types";
@@ -31,9 +31,6 @@ export function HomeView({ progress, stats, nextLesson, onContinue, onOpenJourne
       <section className="hero">
         <div className="hero__glow" aria-hidden="true" />
         <div className="hero__copy">
-          <Kicker tone="lime">
-            <span className="pulse" /> Địa lí 11 · Kết nối tri thức
-          </Kicker>
           <h1>
             Đi qua thế giới,
             <br />
@@ -67,7 +64,7 @@ export function HomeView({ progress, stats, nextLesson, onContinue, onOpenJourne
             <span className="next-card__label">Chặng tiếp theo</span>
             <b className="next-card__title">{nextLesson.name.replace(/^Bài \d+ · /, "")}</b>
           </span>
-          <Stamp id={nextLesson.id} done={progress.completedLessons.includes(nextLesson.id)} size="sm" />
+          <Stamp id={nextLesson.id} done={progress.completedLessons.includes(nextLesson.id)} size="md" />
           <span className="next-card__foot">
             <span className="meter"><i style={{ width: `${percent(progress.completedLessons.length, stats.lessonCount)}%` }} /></span>
             <em>{progress.completedLessons.length}/{stats.lessonCount} bài</em>
