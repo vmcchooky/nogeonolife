@@ -140,6 +140,26 @@ export function AtlasMap({ regions, completedRegions, selectedId, onSelect, comp
     setFocus(null);
   }
 
+  /* Chọn vùng từ danh sách bên dưới bản đồ (hay bất kỳ nơi nào ngoài bản
+     đồ): bản đồ cũng phóng về vùng đó, như khi chạm thẳng vào pin. Đây là
+     điều chỉnh state theo prop trong lúc render (mẫu React khuyến nghị
+     thay cho effect): chỉ chạy khi vùng chọn thật sự đổi, nên lần vào
+     trang đầu tiên vẫn là toàn cảnh. Lượt chọn bằng pin trên bản đồ đã tự
+     focus trong onClick — state ghi lại để lượt render này bỏ qua. */
+  const [lastPinSelect, setLastPinSelect] = useState<string | null>(null);
+  const [prevSelectedId, setPrevSelectedId] = useState(selectedId);
+  if (interactive && selectedId !== prevSelectedId) {
+    setPrevSelectedId(selectedId);
+    if (selectedId && selectedId !== lastPinSelect) {
+      setLastPinSelect(null);
+      const pin = regionPin(selectedId);
+      if (pin) {
+        if (pin.isGlobal) resetView();
+        else focusRegion(pin.region);
+      }
+    }
+  }
+
   /* Thu phóng bằng cử chỉ, không dùng nút: hai ngón tay (pinch) và kéo để
      dạo khi đã phóng to trên cảm ứng; bánh xe chuột + kéo trên máy tính;
      chạm đúp để về toàn cảnh. Nút +/−/reset đã bỏ theo yêu cầu: chiếm đất
@@ -318,6 +338,7 @@ export function AtlasMap({ regions, completedRegions, selectedId, onSelect, comp
                 style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
                 tabIndex={spot.offscreen ? -1 : undefined}
                 onClick={() => {
+                  setLastPinSelect(pin.region.id);
                   onSelect?.(pin.region);
                   if (interactive) focusRegion(pin.region);
                 }}
