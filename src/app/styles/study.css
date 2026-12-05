@@ -51,6 +51,48 @@
 
 .segmented button.is-active span { background: var(--lime); color: var(--forest); }
 
+/* Dark: thẻ chuyển mục phải nổi rõ khỏi nền — viên đang chọn trắng sứ
+   chữ mực đậm (như viên trượt của menu mobile), thẻ còn lại sáng hơn nền,
+   viền track và ô tìm kiếm rõ nét hơn. */
+[data-theme="dark"] .segmented {
+  background: var(--surface-2);
+  border-color: rgba(232, 235, 244, .3);
+}
+
+[data-theme="dark"] .segmented button { color: var(--ink-2); }
+
+[data-theme="dark"] .segmented button span {
+  background: rgba(232, 235, 244, .14);
+  color: var(--ink-2);
+}
+
+[data-theme="dark"] .segmented button.is-active {
+  background: #E8EBF4;
+  color: #12151F;
+  box-shadow: 0 4px 14px -6px rgba(232, 235, 244, .5);
+}
+
+[data-theme="dark"] .segmented button.is-active span {
+  background: rgba(18, 21, 31, .16);
+  color: #12151F;
+}
+
+[data-theme="dark"] .tabs { border-color: rgba(232, 235, 244, .3); }
+
+[data-theme="dark"] .tabs button { color: var(--ink-2); }
+
+[data-theme="dark"] .tabs button.is-active {
+  background: #E8EBF4;
+  color: #12151F;
+}
+
+[data-theme="dark"] .search-field {
+  border-color: rgba(232, 235, 244, .3);
+  color: var(--ink-2);
+}
+
+[data-theme="dark"] .search-field input::placeholder { color: var(--muted); }
+
 .search-field {
   display: flex;
   align-items: center;
