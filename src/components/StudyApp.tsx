@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Icon, type IconName } from "@/components/Icon";
 import LogoMark from "@/components/LogoMark";
 import { StatusGlyph } from "@/components/StatusGlyph";
@@ -43,6 +43,68 @@ function makeAttempt(values: Omit<Attempt, "id" | "date">): Attempt {
   return { ...values, id: crypto.randomUUID(), date: new Date().toISOString() };
 }
 
+
+type NavGlyphName = "home" | "journey" | "library" | "practice" | "profile";
+
+// Bộ glyph duotone do Chooky soạn cho thanh điều hướng: nét mảnh 1.8,
+// phần .fill-part lên màu xanh biển nhạt khi mục đang chọn.
+function NavGlyph({ name }: { name: NavGlyphName }) {
+  const common = {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.8,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+  };
+  switch (name) {
+    case "home":
+      return (
+        <svg {...common}>
+          <path className="fill-part" d="M4 10.5L12 4l8 6.5V19a2 2 0 0 1-2 2h-4v-5.5a2 2 0 0 0-4 0V21H6a2 2 0 0 1-2-2v-8.5z" />
+        </svg>
+      );
+    case "journey":
+      return (
+        <svg {...common}>
+          <circle className="fill-part" cx="12" cy="12" r="9" />
+          <polygon points="15.8,8.2 13.4,13.4 10.6,10.6" fill="currentColor" stroke="none" />
+          <polygon points="8.2,15.8 10.6,10.6 13.4,13.4" strokeWidth="1.4" />
+        </svg>
+      );
+    case "library":
+      return (
+        <svg {...common}>
+          <path className="fill-part" d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v16.5H5.5A2.5 2.5 0 0 0 3 22V5.5z" />
+          <path className="fill-part" d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v16.5h6.5A2.5 2.5 0 0 1 21 22V5.5z" />
+        </svg>
+      );
+    case "practice":
+      return (
+        <svg {...common}>
+          <circle className="fill-part" cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="4.5" />
+          <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case "profile":
+      return (
+        <svg {...common}>
+          <circle className="fill-part" cx="12" cy="8.5" r="3.8" />
+          <path className="fill-part" d="M5 20c.8-3.6 3.5-5.5 7-5.5s6.2 1.9 7 5.5" />
+        </svg>
+      );
+  }
+}
+
+const MOBILE_GLYPH: Record<string, NavGlyphName> = {
+  home: "home",
+  journey: "journey",
+  library: "library",
+  practice: "practice",
+};
+
 export function StudyApp() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [page, setPage] = useState<Page>("home");
@@ -60,6 +122,26 @@ export function StudyApp() {
   const [missionChoice, setMissionChoice] = useState<number | null>(null);
   const [missionSubmitted, setMissionSubmitted] = useState(false);
   const [toast, setToast] = useState<{ text: string; tone: "default" | "award" } | null>(null);
+
+  // Hai con trượt vật lý (menu mobile + rail desktop): đo vị trí nút
+  // đang chọn rồi cho viên trượt glide tới, đúng nhịp mẫu Ceramic.
+  const mobileNavRef = useRef<HTMLElement>(null);
+  const sideNavRef = useRef<HTMLElement>(null);
+  const [mobileSlider, setMobileSlider] = useState<{ x: number; w: number } | null>(null);
+  const [sideSlider, setSideSlider] = useState<{ y: number; h: number } | null>(null);
+  const syncSliders = useCallback(() => {
+    const mn = mobileNavRef.current;
+    const mb = mn?.querySelector<HTMLElement>("button.is-active");
+    setMobileSlider(mn && mb && mn.clientWidth > 0 ? { x: mb.offsetLeft, w: mb.offsetWidth } : null);
+    const sn = sideNavRef.current;
+    const sb = sn?.querySelector<HTMLElement>("button.is-active");
+    setSideSlider(sn && sb && sn.clientWidth > 0 ? { y: sb.offsetTop, h: sb.offsetHeight } : null);
+  }, []);
+  useLayoutEffect(() => { syncSliders(); }, [page, syncSliders]);
+  useEffect(() => {
+    window.addEventListener("resize", syncSliders);
+    return () => window.removeEventListener("resize", syncSliders);
+  }, [syncSliders]);
   const toastTimer = useRef<number | undefined>(undefined);
   const [syncError, setSyncError] = useState(false);
   const [practiceRequest, setPracticeRequest] = useState<PracticeRequest | null>(null);
@@ -365,7 +447,8 @@ export function StudyApp() {
           </span>
         </button>
 
-        <nav className="side-nav" aria-label="Điều hướng chính">
+        <nav className="side-nav" aria-label="Điều hướng chính" ref={sideNavRef}>
+          <span className="side-nav__slider" aria-hidden="true" style={sideSlider ? { transform: `translateY(${sideSlider.y}px)`, height: sideSlider.h, opacity: 1 } : { opacity: 0 }} />
           {navItems.map(({ id, label, icon: iconName }) => (
             <button key={id} className={`side-link ${page === id ? "is-active" : ""}`} type="button" onClick={() => { if (id === "practice") setPracticeRequest(null); navigate(id); }}>
               <Icon name={iconName} size={17} />
@@ -515,15 +598,16 @@ export function StudyApp() {
         </footer>
       </main>
 
-      <nav className="mobile-nav" aria-label="Điều hướng trên điện thoại">
-        {navItems.map(({ id, short, icon: iconName }) => (
+      <nav className="mobile-nav" aria-label="Điều hướng trên điện thoại" ref={mobileNavRef}>
+        <span className="mobile-nav__slider" aria-hidden="true" style={mobileSlider ? { transform: `translateX(${mobileSlider.x}px)`, width: mobileSlider.w, opacity: 1 } : { opacity: 0 }} />
+        {navItems.map(({ id, short }) => (
           <button key={id} className={page === id ? "is-active" : ""} type="button" onClick={() => { if (id === "practice") setPracticeRequest(null); navigate(id); }} aria-current={page === id ? "page" : undefined}>
-            <Icon name={iconName} size={18} />
+            <NavGlyph name={MOBILE_GLYPH[id]} />
             <span>{short}</span>
           </button>
         ))}
         <button className={page === "profile" ? "is-active" : ""} type="button" onClick={() => navigate("profile")} aria-current={page === "profile" ? "page" : undefined}>
-          <Icon name="user" size={18} />
+          <NavGlyph name="profile" />
           <span>Hồ sơ</span>
         </button>
       </nav>
