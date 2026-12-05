@@ -18,12 +18,17 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 12px;
-  border: 1px solid var(--line);
+  padding: 9px;
+  border: 1px solid var(--atlas-frame-line);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--atlas-frame);
   box-shadow: var(--shadow-sm);
 }
+
+/* Sân khấu: canvas (cắt tràn cho đất khi zoom) + lớp pin phủ đúng khung
+   canvas nhưng không cắt, để hộp nhãn của pin được tràn ra khỏi mép
+   bản đồ khi cần. */
+.atlas2__stage { position: relative; }
 
 
 
@@ -39,8 +44,8 @@
 
 /* Thu phóng bằng cử chỉ (hai ngón / bánh xe / kéo): trình duyệt không
    được chiếm cử chỉ cuộn dọc trang khi đã phóng to, và con trỏ báo kéo. */
-.atlas2--interactive .atlas2__canvas { touch-action: none; cursor: grab; }
-.atlas2--interactive .atlas2__canvas:active { cursor: grabbing; }
+.atlas2--interactive .atlas2__stage { touch-action: none; cursor: grab; }
+.atlas2--interactive .atlas2__stage:active { cursor: grabbing; }
 
 .atlas2__svg {
   display: block;
@@ -50,14 +55,14 @@
   aspect-ratio: 2 / 1;
 }
 
-.atlas2__land path { stroke: var(--atlas-coast); stroke-width: .7; stroke-linejoin: round; }
+.atlas2__land path { stroke: var(--atlas-coast); stroke-width: .5; stroke-linejoin: round; }
 .atlas2__land--locked path { fill: var(--atlas-land-locked); }
 /* Vùng đã mở: đất sáng hơn hẳn + viền đậm hơn một bậc, để ranh giới "đã khám
    phá" vẫn đọc được kể cả khi khung bản đồ co xuống 320px. */
 .atlas2__land--open path {
   fill: var(--atlas-land);
   stroke: var(--atlas-accent);
-  stroke-width: .9;
+  stroke-width: .65;
 }
 
 .atlas2__grid path { fill: none; stroke: var(--atlas-grid); stroke-width: .6; }
@@ -171,7 +176,7 @@
   height: 100%;
   border-radius: 50%;
   border: 1.5px solid var(--atlas-accent);
-  background: var(--surface);
+  background: var(--atlas-frame);
   color: var(--atlas-accent);
   font-size: 9px;
   font-weight: 700;
@@ -193,7 +198,7 @@
 .pin2.is-open .pin2__dot {
   background: var(--atlas-accent);
   border-color: var(--atlas-accent);
-  color: var(--atlas-water);
+  color: var(--atlas-on-accent);
   box-shadow: 0 6px 14px -8px rgba(11, 13, 20, .8);
 }
 
@@ -209,27 +214,44 @@
 
 .pin2:focus-visible { outline-offset: 4px; }
 
+/* Hộp thoại của pin: hộp chữ nhật bo vừa, có mũi nhọn chĩa về chấm pin.
+   Hướng hộp do JS quyết: phải (mặc định), trái (pin nửa phải), trên (pin
+   nửa dưới), dưới (pin sát mép trên). Lớp pin không cắt tràn nên hộp
+   được phép tràn ra khỏi mép bản đồ khi cần. */
 .pin2__label {
   position: absolute;
-  left: 30px;
+  left: 32px;
   top: 50%;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
   min-width: max-content;
-  max-width: 142px;
-  padding: 4px 9px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
-  color: var(--ink);
-  font-size: 11px;
+  max-width: 150px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--atlas-frame-line);
+  background: var(--atlas-frame);
+  color: var(--atlas-ink);
+  box-shadow: 0 10px 22px -12px rgba(11, 13, 20, .5);
+  font-size: 11.5px;
   line-height: 1.3;
   text-align: left;
   opacity: 0;
   transform: translate(-4px, -50%);
   pointer-events: none;
   transition: opacity .16s ease, transform .16s ease;
+}
+
+/* Mũi nhọn: hình vuông xoay 45°, hai cạnh hướng về phía pin. */
+.pin2__label::after {
+  content: "";
+  position: absolute;
+  left: -4.5px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4.5px;
+  background: inherit;
+  border-left: 1px solid var(--atlas-frame-line);
+  border-bottom: 1px solid var(--atlas-frame-line);
+  transform: rotate(45deg);
 }
 
 .pin2__label b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -243,21 +265,59 @@
 
 /* Nhãn xổ sang phải; pin ở nửa phải lật sang trái để không tràn khung. Việc
    quyết định lật do JS tính theo khung nhìn hiện tại, nên vẫn đúng khi zoom. */
-.pin2.is-flip .pin2__label { left: auto; right: 30px; }
+.pin2.is-flip .pin2__label { left: auto; right: 32px; }
+.pin2.is-flip .pin2__label::after {
+  left: auto;
+  right: -4.5px;
+  border-left: 0;
+  border-bottom: 0;
+  border-right: 1px solid var(--atlas-frame-line);
+  border-top: 1px solid var(--atlas-frame-line);
+}
 
-/* Pin ở nửa dưới: nhãn đứng phía trên pin, canh giữa — tránh chạy ngang
+/* Pin ở nửa dưới: hộp đứng phía trên pin, canh giữa — tránh chạy ngang
    qua vùng của pin dưới (nhãn Mỹ La-tinh từng bị pin Nam Phi đè chữ). */
 .pin2.is-flip-y .pin2__label {
   left: 50%;
   right: auto;
   top: auto;
-  bottom: 16px;
+  bottom: 28px;
   transform: translate(-50%, 4px);
+}
+.pin2.is-flip-y .pin2__label::after {
+  left: 50%;
+  top: auto;
+  bottom: -4.5px;
+  margin: 0 0 0 -4.5px;
+  border-left: 0;
+  border-bottom: 0;
+  border-right: 1px solid var(--atlas-frame-line);
+  border-bottom: 1px solid var(--atlas-frame-line);
+}
+
+/* Pin sát mép trên: hộp đứng phía dưới pin, mũi nhọn chĩa lên. */
+.pin2.is-flip-down .pin2__label {
+  left: 50%;
+  right: auto;
+  top: 28px;
+  bottom: auto;
+  transform: translate(-50%, -4px);
+}
+.pin2.is-flip-down .pin2__label::after {
+  left: 50%;
+  bottom: auto;
+  top: -4.5px;
+  margin: 0 0 0 -4.5px;
+  border-bottom: 0;
+  border-top: 1px solid var(--atlas-frame-line);
 }
 
 .pin2.is-flip-y:hover .pin2__label,
 .pin2.is-flip-y:focus-visible .pin2__label,
-.pin2.is-flip-y.is-active .pin2__label { transform: translate(-50%, 0); }
+.pin2.is-flip-y.is-active .pin2__label,
+.pin2.is-flip-down:hover .pin2__label,
+.pin2.is-flip-down:focus-visible .pin2__label,
+.pin2.is-flip-down.is-active .pin2__label { transform: translate(-50%, 0); }
 
 /* Pin nằm ngoài khung nhìn khi zoom: ẩn khỏi mắt và khỏi thứ tự tab. */
 .pin2.is-offscreen { visibility: hidden; pointer-events: none; }
@@ -273,8 +333,8 @@
   bottom: 12px;
   padding: 8px 12px;
   border-radius: 12px;
-  background: color-mix(in srgb, var(--ink) 94%, transparent);
-  color: var(--surface);
+  background: color-mix(in srgb, var(--atlas-ink) 94%, transparent);
+  color: var(--atlas-frame);
   font-size: 11.5px;
   line-height: 1.5;
   box-shadow: var(--shadow-lift);
