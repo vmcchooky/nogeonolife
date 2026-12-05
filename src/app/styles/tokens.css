@@ -109,7 +109,9 @@
   /* Ban đêm, đất chưa mở gần như chìm vào nền; đất đã mở phải sáng hơn hẳn
      (tỉ lệ ~2,6:1) nếu không "vùng sáng lên" chỉ còn là chuyện kể. */
   --atlas-land: #39445A;
-  --atlas-land-locked: #101319;
+  /* Đất chưa mở phải còn đọc được hình lục địa trên nền biển #06070B:
+     #101319 cũ gần như trùng màu biển, châu Phi biến mất ở 320px. */
+  --atlas-land-locked: #1E242E;
   --atlas-coast: #4C5870;
   --atlas-grid: #1B2028;
   --atlas-equator: #313A49;
