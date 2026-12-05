@@ -26,19 +26,6 @@ export function JourneyView({ progress, selectedRegionId, onSelectRegion, onOpen
 
   return (
     <div className="page page--journey">
-      <header className="page-head">
-        <div>
-          <h1>Tám chặng.</h1>
-        </div>
-        <div className="page-head__badge">
-          <Icon name="compass" size={17} />
-          <div>
-            <b>{progress.completedLessons.length}/21</b>
-            <small>bài đã ghi dấu</small>
-          </div>
-        </div>
-      </header>
-
       <section className="card map-stage">
         <AtlasMap
           regions={regionMeta}
