@@ -52,10 +52,6 @@ export function HomeView({ progress, stats, nextLesson, onContinue, onOpenJourne
           </div>
         </div>
         <div className="hero__atlas">
-          <div className="hero__atlas-head">
-            <span><Icon name="compass" size={13} /> TẬP BẢN ĐỒ</span>
-            <span>{stats.completedRegions}/{stats.totalRegions} vùng</span>
-          </div>
           <AtlasMap
             compact
             regions={regionMeta}
