@@ -93,6 +93,7 @@
   }
 
 .mobile-nav__slider {
+    will-change: transform;
     position: absolute;
     top: 5px;
     bottom: 5px;
