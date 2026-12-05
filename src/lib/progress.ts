@@ -35,6 +35,8 @@ export function emptyProgress(): StudentProgress {
   return {
     version: 1,
     completedLessons: [],
+    readLessons: [],
+    missionsDone: [],
     attempts: [],
     notes: {},
     highlights: {},
@@ -55,6 +57,8 @@ export function normalizeProgress(value: unknown): StudentProgress {
     ...base,
     ...input,
     completedLessons: Array.isArray(input.completedLessons) ? input.completedLessons.filter(Number.isFinite) : [],
+    readLessons: Array.isArray(input.readLessons) ? input.readLessons.filter(Number.isFinite) : [],
+    missionsDone: Array.isArray(input.missionsDone) ? input.missionsDone.filter(Number.isFinite) : [],
     attempts: Array.isArray(input.attempts) ? input.attempts.slice(0, 500) : [],
     notes: input.notes && typeof input.notes === "object" ? input.notes : {},
     highlights: input.highlights && typeof input.highlights === "object" ? input.highlights : {},
@@ -107,6 +111,16 @@ export function recordAttempts(progress: StudentProgress, attempts: Attempt[]): 
     attempts: [...attempts, ...progress.attempts].slice(0, 500),
   };
   return unlockAchievements(next);
+}
+
+export function markLessonRead(progress: StudentProgress, lessonId: number): StudentProgress {
+  if (progress.readLessons.includes(lessonId)) return progress;
+  return { ...progress, readLessons: [...progress.readLessons, lessonId] };
+}
+
+export function markMissionDone(progress: StudentProgress, lessonId: number): StudentProgress {
+  if (progress.missionsDone.includes(lessonId)) return progress;
+  return { ...progress, missionsDone: [...progress.missionsDone, lessonId] };
 }
 
 export function completeLesson(progress: StudentProgress, lessonId: number): StudentProgress {
