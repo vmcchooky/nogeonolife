@@ -19,7 +19,7 @@ import { Icon } from "@/components/Icon";
  *  2. CUNG CHẶNG TIẾP. Từ vùng đang chọn tới vùng kế tiếp chưa mở — một cung
  *     duy nhất, có nhãn. (Trước đây nối cả tám vùng thành một đường, nhìn như
  *     mạng nhện và không mang thông tin gì.)
- *  3. PIN. Con dấu đánh số; mở khoá thì pin đặc lại, nhãn địa danh hiện ra.
+ *  3. PIN. Con dấu đánh số; mở khoá thì pin đặc lại.
  */
 type Props = {
   regions: RegionMeta[];
@@ -56,24 +56,10 @@ function arcPath(from: [number, number], to: [number, number], bend = 0.22): str
   return `M${round(x1)} ${round(y1)}Q${round(cx)} ${round(cy)} ${round(x2)} ${round(y2)}`;
 }
 
-/** Điểm giữa cung, dùng để đặt nhãn "chặng tiếp". */
-function arcMidpoint(from: [number, number], to: [number, number], bend = 0.22): [number, number] {
-  const [x1, y1] = from;
-  const [x2, y2] = to;
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const length = Math.hypot(dx, dy) || 1;
-  const offset = length * bend * (dx * dy < 0 ? 1 : -1);
-  const cx = (x1 + x2) / 2 - (dy / length) * offset;
-  const cy = (y1 + y2) / 2 + (dx / length) * offset;
-  return [(x1 + 2 * cx + x2) / 4, (y1 + 2 * cy + y2) / 4];
-}
-
 export function AtlasMap({ regions, completedRegions, selectedId, onSelect, compact = false, interactive = false, showRoute = false }: Props) {
   const uid = useId().replace(/:/g, "");
   const [zoom, setZoom] = useState(1);
   const [focus, setFocus] = useState<{ x: number; y: number } | null>(null);
-  const [hovered, setHovered] = useState<string | null>(null);
   const canvasRef = useRef<HTMLDivElement | null>(null);
 
   /* Điểm neo của từng vùng, đã chiếu. Tính một lần. */
@@ -98,7 +84,7 @@ export function AtlasMap({ regions, completedRegions, selectedId, onSelect, comp
     for (let step = 1; step <= regions.length; step += 1) {
       const candidate = pins[(fromIndex + step) % regions.length];
       if (candidate.isOpen) continue;
-      return { from: from.point, to: candidate.point, label: candidate.region.title };
+      return { from: from.point, to: candidate.point };
     }
     return null;
   })();
@@ -306,46 +292,13 @@ export function AtlasMap({ regions, completedRegions, selectedId, onSelect, comp
               ))}
             </g>
 
-            {/* 3. Cung chặng tiếp theo (một cung, có nhãn — không phải mạng nhện) */}
+            {/* 3. Cung chặng tiếp theo: chỉ còn đường cung, không chữ —
+                các chú thích trên mặt bản đồ đã bỏ hết theo yêu cầu. */}
             {nextHop && (
               <g className="atlas2__hop">
                 <path className="atlas2__route" d={arcPath(nextHop.from, nextHop.to)} />
-                <text
-                  className="atlas2__route-note"
-                  x={arcMidpoint(nextHop.from, nextHop.to)[0]}
-                  y={arcMidpoint(nextHop.from, nextHop.to)[1] - 4}
-                  textAnchor="middle"
-                >
-                  chặng tiếp · {nextHop.label}
-                </text>
               </g>
             )}
-
-            {/* 4. Vùng: quầng sáng đã nằm trong mask; ở đây vẽ nhãn địa danh */}
-            <g className="atlas2__labels">
-              {pins
-                .filter((pin) => (pin.isOpen || pin.isActive) && !pin.isGlobal)
-                .flatMap((pin) =>
-                  pin.region.labels
-                    .filter((label) => pin.isOpen || label.tier === 1)
-                    .map((label) => {
-                      const [x, y] = project(label.lon, label.lat);
-                      return (
-                        <text
-                          key={`${pin.region.id}-${label.text}`}
-                          x={x}
-                          y={y}
-                          className={`atlas2__label tier-${label.tier ?? 2} ${label.size === "md" ? "is-md" : ""} ${
-                            label.ocean ? "is-ocean" : ""
-                          }`}
-                          textAnchor="middle"
-                        >
-                          {label.text}
-                        </text>
-                      );
-                    }),
-                )}
-            </g>
           </svg>
         </div>
 
@@ -368,10 +321,6 @@ export function AtlasMap({ regions, completedRegions, selectedId, onSelect, comp
                   onSelect?.(pin.region);
                   if (interactive) focusRegion(pin.region);
                 }}
-                onMouseEnter={() => setHovered(pin.region.id)}
-                onMouseLeave={() => setHovered((current) => (current === pin.region.id ? null : current))}
-                onFocus={() => setHovered(pin.region.id)}
-                onBlur={() => setHovered(null)}
                 aria-pressed={pin.isActive}
                 aria-label={`${pin.region.title} — ${pin.isOpen ? "đã mở" : "chưa mở"}`}
                 >
@@ -397,18 +346,6 @@ export function AtlasMap({ regions, completedRegions, selectedId, onSelect, comp
           </div>
 
         </div>
-
-        {/* Thẻ gợi ý chỉ để nhìn: nút pin đã có aria-label đọc đủ tên + trạng
-            thái, nên vùng này không đặt role="status" (mount/unmount liên tục
-            làm trình đọc màn hình đọc nhiễu mỗi lần rê chuột). */}
-        {hovered && !compact && (
-          <div className="atlas2__hint" aria-hidden="true">
-            {(() => {
-              const pin = pins.find((entry) => entry.region.id === hovered);
-              return pin ? `${pin.region.title} · ${pin.isOpen ? pin.region.note : "Chưa khám phá — mở bài để sáng vùng này."}` : "";
-            })()}
-          </div>
-        )}
       </div>
     </div>
   );
