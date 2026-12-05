@@ -72,6 +72,7 @@
   --atlas-frame: #FFFFFF;
   --atlas-frame-line: #D8DEE9;
   --atlas-ink: #1C1F26;
+  --atlas-muted: #5C6879;
   --atlas-glow: #B9C4D4;
   --atlas-glow-strength: .55;
   --atlas-route: #1C1F26;
@@ -126,6 +127,7 @@
   --atlas-frame: #12151F;
   --atlas-frame-line: rgba(148, 163, 184, .22);
   --atlas-ink: #E8EBF4;
+  --atlas-muted: #97A1B4;
   --atlas-glow: #E8EBF4;
   --atlas-glow-strength: .5;
   --atlas-route: #E8EBF4;
