@@ -300,8 +300,8 @@
 .hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
-  gap: 40px;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  gap: 36px;
   align-items: center;
   padding: 44px 44px 40px;
   border-radius: var(--radius-lg);
@@ -332,7 +332,15 @@
   display: none;
 }
 
-.hero__copy { position: relative; z-index: 2; }
+/* Cột chữ giãn hết chiều cao hero: nút hành động neo xuống đáy, ngang
+   mép dưới khung bản đồ — hết khoảng trống chết ở góc dưới trái. */
+.hero__copy {
+  position: relative;
+  z-index: 2;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
 
 /* hero entrance: one coordinated arrival, then stillness */
 @keyframes rise-in {
@@ -388,7 +396,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 11px;
-  margin: 26px 0 0;
+  margin: auto 0 0;
+  padding-top: 26px;
 }
 
 .pulse {
@@ -437,7 +446,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
-  gap: 10px 14px;
+  gap: 10px 24px;
   padding: 20px 22px 18px;
   background:
     linear-gradient(150deg, rgba(17, 20, 28, .05), transparent 46%),
