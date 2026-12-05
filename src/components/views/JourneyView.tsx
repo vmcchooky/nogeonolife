@@ -41,15 +41,7 @@ export function JourneyView({ progress, selectedRegionId, onSelectRegion, onOpen
 
       <section className="card map-stage">
         <div className="map-stage__head">
-          <div>
-            <h2>Bản đồ hành trình</h2>
-            <p>
-              Mở hết bài của một vùng, vùng đó sáng lên và lộ trình nối dài thêm một chặng.
-            </p>
-          </div>
-          <span className="map-stage__hint">
-            <Icon name="compass" size={13} /> Chọn vùng trên bản đồ hoặc trong danh sách
-          </span>
+          <h2>Bản đồ hành trình</h2>
         </div>
         <AtlasMap
           regions={regionMeta}
