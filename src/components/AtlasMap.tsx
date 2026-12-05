@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import geometry from "@/lib/atlas-geometry.json";
 import { ATLAS_HEIGHT, ATLAS_WIDTH, kmToUnits, project, projectPercent } from "@/lib/atlas-projection";
 import type { RegionMeta } from "@/lib/regions";
@@ -74,8 +74,7 @@ export function AtlasMap({ regions, completedRegions, selectedId, onSelect, comp
   const [zoom, setZoom] = useState(1);
   const [focus, setFocus] = useState<{ x: number; y: number } | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
-
-  const openCount = completedRegions.length;
+  const canvasRef = useRef<HTMLDivElement | null>(null);
 
   /* Điểm neo của từng vùng, đã chiếu. Tính một lần. */
   const pins = regions.map((region, index) => ({
@@ -123,16 +122,19 @@ export function AtlasMap({ regions, completedRegions, selectedId, onSelect, comp
 
   const viewBox = `${view.x.toFixed(1)} ${view.y.toFixed(1)} ${view.w.toFixed(1)} ${view.h.toFixed(1)}`;
 
-  /** Vị trí pin theo phần trăm của khung nhìn + có lật nhãn sang trái không. */
+  /** Vị trí pin theo phần trăm của khung nhìn + cách lật nhãn: pin ở nửa
+   *  phải lật nhãn sang trái, pin ở nửa dưới đưa nhãn lên trên — nếu không
+   *  nhãn của pin đang chọn sẽ chạy ngang qua và bị pin phía dưới đè chữ
+   *  (đã gặp ở 320px: nhãn Mỹ La-tinh bị pin Nam Phi che mất dòng hai). */
   const layout = (point: [number, number]) => {
     const x = ((point[0] - view.x) / view.w) * 100;
     const y = ((point[1] - view.y) / view.h) * 100;
-    return { x, y, flip: x > 58, offscreen: x < -4 || x > 104 || y < -6 || y > 106 };
+    return { x, y, flip: x > 58, flipY: y > 55, offscreen: x < -4 || x > 104 || y < -6 || y > 106 };
   };
 
   const regionPin = (id?: string) => pins.find((pin) => pin.region.id === id);
 
-  /** Nút "soi vùng": đưa khung nhìn vào vùng đang chọn. */
+  /** Chạm vào pin: đưa khung nhìn vào vùng đó. */
   function focusRegion(region: RegionMeta) {
     const pin = regionPin(region.id);
     if (!pin) return;
@@ -140,29 +142,105 @@ export function AtlasMap({ regions, completedRegions, selectedId, onSelect, comp
     setZoom((current) => (current > 1 ? current : 2.1));
   }
 
-  function reset() {
+  function resetView() {
     setZoom(1);
     setFocus(null);
   }
 
+  /* Thu phóng bằng cử chỉ, không dùng nút: hai ngón tay (pinch) và kéo để
+     dạo khi đã phóng to trên cảm ứng; bánh xe chuột + kéo trên máy tính;
+     chạm đúp để về toàn cảnh. Nút +/−/reset đã bỏ theo yêu cầu: chiếm đất
+     bản đồ trên mobile mà giá trị thấp. */
+  const viewRef = useRef(view);
+  useEffect(() => {
+    viewRef.current = view;
+  });
+  const pointersRef = useRef(new Map<number, { x: number; y: number }>());
+  const pinchRef = useRef<{ d0: number; zoom0: number; cx: number; cy: number } | null>(null);
+  const dragRef = useRef<{ fx: number; fy: number } | null>(null);
+
+  const toAtlas = (clientX: number, clientY: number) => {
+    const rect = canvasRef.current?.getBoundingClientRect();
+    if (!rect) return { x: 0, y: 0 };
+    const v = viewRef.current;
+    return {
+      x: v.x + ((clientX - rect.left) / rect.width) * v.w,
+      y: v.y + ((clientY - rect.top) / rect.height) * v.h,
+    };
+  };
+
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!interactive) return;
+    (event.target as HTMLElement).setPointerCapture?.(event.pointerId);
+    pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointersRef.current.size === 2) {
+      const [a, b] = [...pointersRef.current.values()];
+      const center = toAtlas((a.x + b.x) / 2, (a.y + b.y) / 2);
+      pinchRef.current = { d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, zoom0: zoom, cx: center.x, cy: center.y };
+      dragRef.current = null;
+    } else if (pointersRef.current.size === 1 && zoom > 1 && focus) {
+      dragRef.current = { fx: focus.x, fy: focus.y };
+    }
+  };
+
+  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!interactive || !pointersRef.current.has(event.pointerId)) return;
+    const previous = pointersRef.current.get(event.pointerId)!;
+    pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    const rect = canvasRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    if (pinchRef.current && pointersRef.current.size === 2) {
+      const [a, b] = [...pointersRef.current.values()];
+      const ratio = Math.hypot(a.x - b.x, a.y - b.y) / pinchRef.current.d0;
+      setZoom(Math.min(3, Math.max(1, pinchRef.current.zoom0 * ratio)));
+      setFocus({ x: pinchRef.current.cx, y: pinchRef.current.cy });
+    } else if (dragRef.current && pointersRef.current.size === 1) {
+      const v = viewRef.current;
+      const dx = ((event.clientX - previous.x) / rect.width) * v.w;
+      const dy = ((event.clientY - previous.y) / rect.height) * v.h;
+      dragRef.current.fx -= dx;
+      dragRef.current.fy -= dy;
+      setFocus({ x: dragRef.current.fx, y: dragRef.current.fy });
+    }
+  };
+
+  const onPointerEnd = (event: React.PointerEvent<HTMLDivElement>) => {
+    pointersRef.current.delete(event.pointerId);
+    if (pointersRef.current.size < 2) pinchRef.current = null;
+    if (pointersRef.current.size === 0) dragRef.current = null;
+  };
+
+  /* Bánh xe chuột cần listener gốc với passive:false mới chặn được cuộn trang. */
+  useEffect(() => {
+    const node = canvasRef.current;
+    if (!node || !interactive) return;
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      const center = toAtlas(event.clientX, event.clientY);
+      setZoom((current) => Math.min(3, Math.max(1, current * (event.deltaY < 0 ? 1.18 : 1 / 1.18))));
+      setFocus(center);
+    };
+    node.addEventListener("wheel", onWheel, { passive: false });
+    return () => node.removeEventListener("wheel", onWheel);
+  }, [interactive]);
+
   return (
     <div className={`atlas2 ${compact ? "atlas2--compact" : ""} ${interactive ? "atlas2--interactive" : ""}`}>
       <div className="atlas2__frame">
-        <div className="atlas2__head">
-          <span className="atlas2__title">
-            <Icon name="compass" size={13} strokeWidth={2} /> Tập bản đồ
-          </span>
-          <span className="atlas2__count">
-            <b>{openCount}</b>/{regions.length} vùng đã mở
-          </span>
-        </div>
-
-        <div className="atlas2__canvas">
+        <div
+          className="atlas2__canvas"
+          ref={canvasRef}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerEnd}
+          onPointerCancel={onPointerEnd}
+          onDoubleClick={interactive ? resetView : undefined}
+        >
           <svg
             className="atlas2__svg"
             viewBox={viewBox}
             role="img"
-            aria-label={`Bản đồ thế giới, ${openCount} trên ${regions.length} vùng đã khám phá`}
+            aria-label="Bản đồ thế giới"
           >
             <defs>
               {/* Quầng sáng theo bán kính thật (km) của từng vùng, quy đổi ra
@@ -272,7 +350,7 @@ export function AtlasMap({ regions, completedRegions, selectedId, onSelect, comp
                 type="button"
                 className={`pin2 ${pin.isOpen ? "is-open" : "is-locked"} ${pin.isActive ? "is-active" : ""} ${
                   pin.isGlobal ? "is-global" : ""
-                } ${spot.flip ? "is-flip" : ""} ${spot.offscreen ? "is-offscreen" : ""}`}
+                } ${spot.flip ? "is-flip" : ""} ${spot.flipY ? "is-flip-y" : ""} ${spot.offscreen ? "is-offscreen" : ""}`}
                 style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
                 tabIndex={spot.offscreen ? -1 : undefined}
                 onClick={() => {
@@ -296,37 +374,17 @@ export function AtlasMap({ regions, completedRegions, selectedId, onSelect, comp
                     String(pin.index + 1).padStart(2, "0")
                   )}
                 </span>
+                {/* Nhãn pin chỉ còn tên vùng, một dòng: dòng trạng thái thứ
+                    hai làm thẻ phình to, đè lên pin kề ở khung hẹp (trạng
+                    thái đã có ở kiểu pin + thẻ gợi ý + chi tiết vùng). */}
                 <span className="pin2__label">
                   <b>{pin.region.title}</b>
-                  <small>{pin.isOpen ? pin.region.sub : "Chưa khám phá"}</small>
                 </span>
                 </button>
                 );
             })}
           </div>
 
-          {interactive && (
-            <div className="atlas2__tools">
-              <button type="button" onClick={() => setZoom((value) => Math.min(3, value + 0.6))} aria-label="Phóng to bản đồ">
-                +
-              </button>
-              <button type="button" onClick={() => setZoom((value) => Math.max(1, value - 0.6))} aria-label="Thu nhỏ bản đồ">
-                −
-              </button>
-              <button type="button" onClick={reset} aria-label="Xem toàn bộ bản đồ" className="atlas2__reset">
-                <Icon name="rotate" size={14} />
-              </button>
-            </div>
-          )}
-        </div>
-
-        <div className="atlas2__foot">
-          <span className="atlas2__legend">
-            <i className="dot2 is-locked" /> Chưa mở
-            <i className="dot2 is-open" /> Đã khám phá
-          </span>
-          <span className="atlas2__coord">21°01′B · 105°51′Đ</span>
-          <span className="atlas2__credit">Natural Earth · 1:50m</span>
         </div>
 
         {/* Thẻ gợi ý chỉ để nhìn: nút pin đã có aria-label đọc đủ tên + trạng
