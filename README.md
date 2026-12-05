@@ -39,3 +39,5 @@ Tài khoản không dùng email thật. Máy chủ ánh xạ tên tài khoản s
 
 Kết nối repository với Vercel, khai báo các biến môi trường ở cả Preview và Production, sau đó kiểm tra đăng ký, đăng nhập, đồng bộ và RLS trên dự án Supabase trước khi chia sẻ cho học sinh.
 
+
+<!-- Bản dựng lại để kích hoạt deploy production sau PR #33. -->
