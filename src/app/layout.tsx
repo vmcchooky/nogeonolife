@@ -31,7 +31,7 @@ const displayFont = Fraunces({
 export const metadata: Metadata = {
   title: "NOGEONOLIFE — Hành trình Địa lí 11",
   description:
-    "Học Địa lí 11 như một nhà thám hiểm: 21 bài học, 8 vùng đất, 6 thành tựu và một bản đồ do chính bạn mở ra.",
+    "Học Địa lí 11 như một nhà thám hiểm: 21 bài học, 8 chặng, 6 thành tựu và một bản đồ do chính bạn mở ra.",
   applicationName: "NOGEONOLIFE",
 };
 
