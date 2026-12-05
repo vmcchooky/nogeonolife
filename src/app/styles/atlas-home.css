@@ -762,7 +762,7 @@
   text-overflow: ellipsis;
 }
 
-.region-row.is-active .region-row__copy small { color: rgba(255, 255, 255, .55); }
+.region-row.is-active .region-row__copy small { color: rgba(255, 255, 255, .78); }
 
 .region-row__count {
   margin-left: auto;
@@ -770,6 +770,14 @@
   font-weight: 600;
   color: var(--faint);
 }
+
+/* Chế độ tối: phụ đề, số đếm và số thứ tự của hàng vùng bằng --faint
+   (đo thật ~5:1 ở cỡ 11px) đọc mờ trên nền thẻ — nâng lên --muted. */
+[data-theme="dark"] .region-row__copy small,
+[data-theme="dark"] .region-row__count,
+[data-theme="dark"] .region-row__index { color: var(--muted); }
+
+[data-theme="dark"] .route-stop__meta { color: var(--muted); }
 
 .region-row.is-active .region-row__count { color: var(--lime); }
 
