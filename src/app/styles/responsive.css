@@ -247,7 +247,7 @@
   .regions-summary { grid-template-columns: 1fr; gap: 12px; padding: 16px 18px; }
   .regions-summary .text-link { justify-self: start; }
 
-  .map-stage { padding: 18px 16px 14px; }
+  .map-stage { padding: 12px 12px 10px; }
   .map-stage__head { flex-direction: column; gap: 6px; }
   .map-stage__hint { align-self: flex-start; }
 
