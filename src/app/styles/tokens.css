@@ -57,18 +57,24 @@
      Trước đây bản đồ dùng chung --lime (bạc #C9CED6 = 1,3:1 trên nền sáng),
      nên vùng hoàn thành gần như không thấy. --atlas-accent là màu mực đậm
      dùng trên nền giấy; --atlas-glow là quầng sáng mềm phía sau vùng đã mở. */
-  --atlas-water: #DCE4F3;
+  /* Thang trắng–đen–xám (bộ MoonStorm): khung, nhãn và pin của atlas dùng
+     token riêng để không lệ thuộc palette của theme nền. */
+  --atlas-water: #E4E9F2;
   --atlas-land: #FFFFFF;
   /* Đất chưa mở phải tối hơn mặt nước rõ rệt, nếu không cả bản đồ thành một
      mảng nhạt và "vùng sáng lên" không còn tương phản để đọc. */
-  --atlas-land-locked: #B9C2D3;
-  --atlas-coast: #97A3B7;
-  --atlas-grid: #C6D0E2;
-  --atlas-equator: #8593A9;
-  --atlas-accent: #3A4353;
+  --atlas-land-locked: #C6CEDA;
+  --atlas-coast: #8A94A3;
+  --atlas-grid: #CCD4DE;
+  --atlas-equator: #7C8593;
+  --atlas-accent: #1C1F26;
+  --atlas-on-accent: #FFFFFF;
+  --atlas-frame: #FFFFFF;
+  --atlas-frame-line: #D8DEE9;
+  --atlas-ink: #1C1F26;
   --atlas-glow: #B9C4D4;
   --atlas-glow-strength: .55;
-  --atlas-route: #3A4353;
+  --atlas-route: #1C1F26;
   --atlas-route-pending: #C3CBDA;
 }
 
@@ -108,14 +114,18 @@
   --atlas-water: #06070B;
   /* Ban đêm, đất chưa mở gần như chìm vào nền; đất đã mở phải sáng hơn hẳn
      (tỉ lệ ~2,6:1) nếu không "vùng sáng lên" chỉ còn là chuyện kể. */
-  --atlas-land: #39445A;
+  --atlas-land: #454F61;
   /* Đất chưa mở phải còn đọc được hình lục địa trên nền biển #06070B:
      #101319 cũ gần như trùng màu biển, châu Phi biến mất ở 320px. */
   --atlas-land-locked: #1E242E;
-  --atlas-coast: #4C5870;
+  --atlas-coast: #525B6B;
   --atlas-grid: #1B2028;
-  --atlas-equator: #313A49;
+  --atlas-equator: #39424F;
   --atlas-accent: #E8EBF4;
+  --atlas-on-accent: #12151F;
+  --atlas-frame: #12151F;
+  --atlas-frame-line: rgba(148, 163, 184, .22);
+  --atlas-ink: #E8EBF4;
   --atlas-glow: #E8EBF4;
   --atlas-glow-strength: .5;
   --atlas-route: #E8EBF4;
