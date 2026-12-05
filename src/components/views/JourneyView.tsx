@@ -40,9 +40,6 @@ export function JourneyView({ progress, selectedRegionId, onSelectRegion, onOpen
       </header>
 
       <section className="card map-stage">
-        <div className="map-stage__head">
-          <h2>Bản đồ hành trình</h2>
-        </div>
         <AtlasMap
           regions={regionMeta}
           completedRegions={openRegions}
