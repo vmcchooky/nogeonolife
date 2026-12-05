@@ -270,6 +270,8 @@ export function StudyApp() {
       explanation: currentMission.explanation,
     })), 1));
     setMissionSubmitted(true);
+    // Hoàn thành nhiệm vụ ( trả lời đúng ) cũng tự ghi nhận xong bài.
+    if (correct) applyProgress((current) => completeLesson(current, selectedLessonId));
   }
 
   function finishPractice(records: PracticeRecord[], focus: PracticeRequest["focus"]) {
