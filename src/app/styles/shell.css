@@ -328,8 +328,11 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--forest);
-  color: var(--paper);
+  /* Đồng xu bạc chữ đen như avatar ở trang hồ sơ: --paper lật thành
+     gần-đen ở chế độ tối nên cặp forest/paper cũ thành chữ đen trên
+     nền đen, avatar chìm hẳn. */
+  background: var(--lime);
+  color: var(--forest-deep);
   font-size: var(--fs-small);
   font-weight: 700;
   box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--line);
