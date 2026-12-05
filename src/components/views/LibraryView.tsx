@@ -1,10 +1,182 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Icon } from "@/components/Icon";
 import { appendix, formulas, lessonById, lessons, regions } from "@/lib/content";
 import type { Formula, Mission, Region, StudentProgress } from "@/lib/types";
 import { LessonBody } from "@/components/LessonBody";
+import { FormulaDiagram, type DiagramId } from "@/components/FormulaDiagram";
+
+/** Mục công thức nào có sơ đồ trực quan đi kèm (theo mã đầu tên mục). */
+const SECTION_DIAGRAMS: Record<string, DiagramId> = {
+  A3: "keyword-ops",
+  B3: "pie-chart",
+  C1: "timezone",
+  C2: "map-scale",
+  D3: "mountain-temp",
+  E1: "pop-density",
+  F2: "trade-balance",
+};
+
+type ParsedFormula =
+  | { kind: "expr"; text: string; movedNote: string }
+  | { kind: "frac"; left: string; num: string; den: string; suffix: string; movedNote: string };
+
+function capitalize(text: string) {
+  return text ? text.charAt(0).toUpperCase() + text.slice(1) : text;
+}
+
+/**
+ * Tử số "sạch": ngoặc phải cân bằng, và ngoài ngoặc không có +, −, ;
+ * (phép tính nằm TRONG ngoặc đơn — vd "(A − B)" — vẫn là một tử số đúng).
+ */
+function numeratorIsClean(num: string): boolean {
+  let depth = 0;
+  for (const ch of num) {
+    if (ch === "(") depth += 1;
+    else if (ch === ")") {
+      depth -= 1;
+      if (depth < 0) return false;
+    } else if (depth === 0 && (ch === "+" || ch === "−" || ch === ";")) return false;
+  }
+  return depth === 0;
+}
+
+/** Tách biểu thức ghép thành từng dòng theo ; và ⇒ (⇒ giữ ở đầu dòng). */
+function splitLines(text: string): string[] {
+  const out: string[] = [];
+  for (const segment of text.split(/\s*;\s*/)) {
+    segment.split(/\s*⇒\s*/).forEach((part, i) => {
+      const trimmed = part.trim();
+      if (trimmed) out.push(i > 0 ? `⇒ ${trimmed}` : trimmed);
+    });
+  }
+  return out.length > 0 ? out : [text];
+}
+
+/** Bóc một chú thích ngoặc đơn ở cuối biểu thức (chứa :, ; hoặc "hoặc") xuống note. */
+function stripTrailingNote(expr: string): { text: string; movedNote: string } {
+  const match = expr.match(/\s*\(([^()]*(?::|;|hoặc)[^()]*)\)\s*$/i);
+  if (!match) return { text: expr, movedNote: "" };
+  return { text: expr.slice(0, match.index).trim(), movedNote: capitalize(match[1].trim()) };
+}
+
+/**
+ * Chỉ những công thức THẬT SẠCH mới tách thành phân số: tử số không chứa
+ * +, −, dấu ngoặc hay dấu chấm phẩy; mẫu số là một cụm ngắn. Mọi công
+ * thức phức tạp hoặc kèm văn bản giữ nguyên dạng biểu thức một dòng —
+ * thà một dòng đúng còn hơn phân số sai bản chất toán học. Phần đuôi
+ * không phải phép nhân thuần (× 100) bị đẩy xuống note.
+ */
+function parseFormula(expr: string): ParsedFormula {
+  if (expr.includes("√") || expr.includes("≥") || expr.includes("≤")) {
+    const { text, movedNote } = stripTrailingNote(expr);
+    return { kind: "expr", text, movedNote };
+  }
+  const div = expr.indexOf("÷");
+  if (div < 0) {
+    const { text, movedNote } = stripTrailingNote(expr);
+    return { kind: "expr", text, movedNote };
+  }
+  const before = expr.slice(0, div).trim();
+  // Công thức ghép (nhiều mệnh đề nối bằng ; hoặc ⇒) không tách phân số.
+  if (before.includes(";") || before.includes("⇒")) {
+    const { text, movedNote } = stripTrailingNote(expr);
+    return { kind: "expr", text, movedNote };
+  }
+  let left = "";
+  let num = before;
+  const eq = before.lastIndexOf("=");
+  if (eq >= 0) {
+    left = before.slice(0, eq + 1).trim();
+    num = before.slice(eq + 1).trim();
+  }
+  if (!num || !numeratorIsClean(num)) {
+    const { text, movedNote } = stripTrailingNote(expr);
+    return { kind: "expr", text, movedNote };
+  }
+  const after = expr.slice(div + 1).trim();
+  const stop = after.search(/\s×\s|\s\+\s|\s−\s|\s-\s|;|\(/);
+  const den = (stop < 0 ? after : after.slice(0, stop)).trim();
+  let rest = stop < 0 ? "" : after.slice(stop).trim();
+  // Phía sau mẫu số còn một phép ÷ nữa -> cấu trúc lồng, giữ nguyên dòng.
+  if (!den || /[+−×]/.test(den) || rest.includes("÷")) {
+    const { text, movedNote } = stripTrailingNote(expr);
+    return { kind: "expr", text, movedNote };
+  }
+  // Hậu tố: giữ "× 100" / "× 1000" thuần trong khung, phần còn lại xuống note.
+  let suffix = "";
+  const mult = rest.match(/^×\s*[\d.,]+%?\s*/);
+  if (mult) {
+    suffix = mult[0].trim();
+    rest = rest.slice(mult[0].length).trim();
+  }
+  let movedNote = "";
+  if (rest) {
+    movedNote = rest.startsWith("(") && rest.endsWith(")") ? rest.slice(1, -1).trim() : rest;
+    movedNote = capitalize(movedNote);
+  }
+  return { kind: "frac", left, num, den, suffix, movedNote };
+}
+
+/** Một dòng bảng công thức cũ → một thẻ công thức trực quan. */
+function FormulaRowCard({ row }: { row: string[] }) {
+  const [title, formula, extraRaw] = row;
+  if (formula === undefined) return null;
+
+  // Bảng 2 cột (bước làm bài, từ khóa): tiêu đề + đoạn nội dung.
+  if (extraRaw === undefined) {
+    return (
+      <div className="fcard">
+        <b className="fcard__title">{title}</b>
+        <p className="fcard__body">{formula}</p>
+      </div>
+    );
+  }
+
+  const extra = extraRaw.trim();
+  const isRef = /^[A-G]\d(,\s*[A-G]\d)?$/.test(extra);
+  const pill = !extra ? null : isRef ? `Mục ${extra}` : extra.length <= 16 ? extra : null;
+  const parsed = parseFormula(formula);
+  const note = [pill ? null : extra || null, parsed.movedNote || null].filter(Boolean).join(" · ") || null;
+
+  return (
+    <div className="fcard">
+      <div className="fcard__head">
+        <b className="fcard__title">{title}</b>
+        {pill && <span className="fcard__unit">{pill}</span>}
+      </div>
+      {parsed.kind === "frac" ? (
+        <div className="fcard__formula">
+          <span className="frac">
+            {parsed.left && <span className="frac__left">{parsed.left}</span>}
+            <span className="frac__stack">
+              <span className="frac__num">{parsed.num}</span>
+              <span className="frac__den">{parsed.den}</span>
+            </span>
+            {parsed.suffix && <span className="frac__suffix">{parsed.suffix}</span>}
+          </span>
+        </div>
+      ) : (
+        (() => {
+          const lines = splitLines(parsed.text);
+          const isLong = lines.length > 1 || parsed.text.length > 70;
+          return (
+            <div className={`fcard__formula ${isLong ? "is-long" : ""}`}>
+              {lines.length > 1
+                ? lines.map((line, i) => (
+                    <span className="fcard__line" key={i}>{line}</span>
+                  ))
+                : <span>{parsed.text}</span>}
+            </div>
+          );
+        })()
+      )}
+      {note && <p className="fcard__note">{note}</p>}
+    </div>
+  );
+}
 
 type LibraryTab = "lessons" | "formulas";
 type LessonMode = "read" | "mission";
@@ -37,6 +209,39 @@ function lessonShortName(name: string) {
   return name.replace(/^Bài \d+ · /, "");
 }
 
+function formulaGroupName(name: string) {
+  return name.replace(/^[A-G] · /, "");
+}
+
+function formulaSecTitle(title?: string) {
+  return (title ?? "").replace(/^[A-G]\d+\.\s*/, "");
+}
+
+/** Icon nét mảnh cho 7 nhóm công thức A–G, vẽ theo đúng thứ tự nhóm. */
+function FormulaGroupIcon({ index }: { index: number }) {
+  const paths = [
+    // A · Quy đổi đơn vị — hai mũi tên đổi chiều
+    <Fragment key="a"><path d="M4 7h13" /><path d="m13 3 4 4-4 4" /><path d="M20 17H7" /><path d="m11 21-4-4 4-4" /></Fragment>,
+    // B · Công thức chung — phần trăm
+    <Fragment key="b"><path d="M19 5 5 19" /><circle cx="7.5" cy="7.5" r="2.5" /><circle cx="16.5" cy="16.5" r="2.5" /></Fragment>,
+    // C · Trái đất và bản đồ — địa cầu
+    <Fragment key="c"><circle cx="12" cy="12" r="9" /><path d="M3 12h18" /><path d="M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3Z" /></Fragment>,
+    // D · Tự nhiên — núi và mặt trời
+    <Fragment key="d"><circle cx="17.5" cy="5.5" r="2" /><path d="M2.5 20 9 9.5l4 5.5 3-3.5L21.5 20Z" /></Fragment>,
+    // E · Dân cư – xã hội — nhóm người
+    <Fragment key="e"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></Fragment>,
+    // F · Kinh tế — cột biểu đồ
+    <Fragment key="f"><path d="M3 3v18h18" /><path d="M8 17v-5" /><path d="M13 17V8" /><path d="M18 17v-8" /></Fragment>,
+    // G · Tra nhanh — tia chớp
+    <Fragment key="g"><path d="M13 2 4.5 13.5H11L9.8 22l8.7-11.5H12Z" /></Fragment>,
+  ];
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {paths[index] ?? paths[1]}
+    </svg>
+  );
+}
+
 export function LibraryView(props: Props) {
   const {
     progress, selectedLessonId, search, tab, formulaIndex, lessonMode,
@@ -44,6 +249,7 @@ export function LibraryView(props: Props) {
   } = props;
 
   const [indexOpen, setIndexOpen] = useState(false);
+  const [sheetIndex, setSheetIndex] = useState<number | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const firedRef = useRef<number | null>(null);
@@ -81,10 +287,53 @@ export function LibraryView(props: Props) {
     const delta = active.getBoundingClientRect().top - container.getBoundingClientRect().top;
     container.scrollBy({ top: delta - (container.clientHeight - active.clientHeight) / 2, behavior: "smooth" });
   }, [lesson.id]);
+  // Ngăn kéo công thức: khóa cuộn nền, Esc đóng.
+  useEffect(() => {
+    if (sheetIndex === null) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSheetIndex(null);
+    };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [sheetIndex]);
+
   const notes = progress.notes[lesson.id] ?? "";
   const highlights = progress.highlights[lesson.id] ?? [];
-  const currentFormula = formulas[formulaIndex] ?? formulas[0];
+  const sheetFormula = sheetIndex !== null ? formulas[sheetIndex] : null;
   const query = search.trim().toLocaleLowerCase("vi");
+
+  // Tìm trong công thức: khớp tên nhóm, tên mục và cả nội dung bảng.
+  const formulaResults = (() => {
+    if (tab !== "formulas" || !query) return [];
+    const out: { groupIndex: number; groupName: string; title: string }[] = [];
+    formulas.forEach((group, groupIndex) => {
+      group.secs.forEach((section) => {
+        const haystack = `${group.name} ${section.t ?? ""} ${section.note ?? ""} ${section.rows.flat().join(" ")}`.toLocaleLowerCase("vi");
+        if (haystack.includes(query)) {
+          out.push({ groupIndex, groupName: formulaGroupName(group.name), title: formulaSecTitle(section.t) || formulaGroupName(group.name) });
+        }
+      });
+    });
+    return out;
+  })();
+
+  function openFormulaSheet(index: number) {
+    setSheetIndex(index);
+    props.onFormula(index);
+  }
+
+  const sheetBodyRef = useRef<HTMLDivElement>(null);
+
+  function jumpToSection(index: number) {
+    sheetBodyRef.current
+      ?.querySelectorAll(".formula-section")[index]
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   const visibleRegions = regions
     .map((item) => ({
@@ -137,8 +386,8 @@ export function LibraryView(props: Props) {
         <label className="search-field">
           <Icon name="search" size={16} />
           <input
-            aria-label="Tìm bài học"
-            placeholder="Tìm bài học…"
+            aria-label={tab === "formulas" ? "Tìm công thức" : "Tìm bài học"}
+            placeholder={tab === "formulas" ? "Tìm công thức…" : "Tìm bài học…"}
             value={search}
             onChange={(event) => props.onSearch(event.target.value)}
           />
@@ -270,45 +519,123 @@ export function LibraryView(props: Props) {
           </article>
         </div>
       ) : (
-        <div className="formula-grid">
-          <aside className="card formula-index">
-            <div className="formula-index__list">
+        <div className="fhub">
+          {query ? (
+            <div className="fhub-results">
+              {formulaResults.length > 0 ? (
+                formulaResults.map((result) => (
+                  <button
+                    key={`${result.groupIndex}-${result.title}`}
+                    className="fhub-result"
+                    type="button"
+                    onClick={() => openFormulaSheet(result.groupIndex)}
+                  >
+                    <b>{result.title}</b>
+                    <span>{result.groupName}</span>
+                    <Icon name="chevron-right" size={14} />
+                  </button>
+                ))
+              ) : (
+                <p className="fhub-empty">Không tìm thấy công thức phù hợp.</p>
+              )}
+            </div>
+          ) : (
+            <div className="fhub-grid">
               {formulas.map((item: Formula, index: number) => (
                 <button
                   key={item.name}
-                  className={`formula-link ${index === formulaIndex ? "is-active" : ""}`}
+                  className={`fhub-card ${index === formulaIndex ? "is-marked" : ""}`}
                   type="button"
-                  onClick={() => props.onFormula(index)}
+                  onClick={() => openFormulaSheet(index)}
                 >
-                  <span>{String.fromCharCode(65 + index)}</span>
-                  <b>{item.name.replace(/^[A-G] · /, "")}</b>
-                  <Icon name="chevron-right" size={14} />
+                  <span className="fhub-card__icon">
+                    <FormulaGroupIcon index={index} />
+                  </span>
+                  <b>{formulaGroupName(item.name)}</b>
+                  <span className="fhub-card__sub">
+                    {item.secs.slice(0, 2).map((section) => formulaSecTitle(section.t)).filter(Boolean).join(" · ")}
+                  </span>
+                  <span className="fhub-card__count">{item.secs.length} phần</span>
                 </button>
               ))}
             </div>
-          </aside>
+          )}
 
-          <section className="card formula-detail">
-            {currentFormula.secs.map((section, index) => (
-              <article className="formula-section" key={`${section.t ?? "section"}-${index}`}>
-                {section.t && <h3>{section.t}</h3>}
-                {section.note && <p className="formula-note">{section.note}</p>}
-                <div className="table-wrap">
-                  <table>
-                    <tbody>
-                      {section.rows.map((row, rowIndex) => (
-                        <tr key={rowIndex}>
-                          {row.map((cell, cellIndex) =>
-                            rowIndex === 0 || cellIndex === 0 ? <th key={cellIndex}>{cell}</th> : <td key={cellIndex}>{cell}</td>,
-                          )}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+          {sheetFormula && sheetIndex !== null && createPortal(
+            <div className="fsheet" role="dialog" aria-modal="true" aria-label={formulaGroupName(sheetFormula.name)}>
+              <div className="fsheet__backdrop" onClick={() => setSheetIndex(null)} />
+              <div className="fsheet__panel">
+                <div className="fsheet__handle" aria-hidden="true" />
+                <header className="fsheet__head">
+                  <span className="fhub-card__icon">
+                    <FormulaGroupIcon index={sheetIndex} />
+                  </span>
+                  <b>{formulaGroupName(sheetFormula.name)}</b>
+                  <button className="fsheet__close" type="button" aria-label="Đóng" onClick={() => setSheetIndex(null)}>
+                    <Icon name="close" size={17} />
+                  </button>
+                </header>
+                {sheetFormula.secs.length >= 2 && (
+                  <nav className="fsheet__jump" aria-label="Nhảy tới mục">
+                    {sheetFormula.secs.map((section, index) => (
+                      <button key={index} type="button" onClick={() => jumpToSection(index)}>
+                        {section.t}
+                      </button>
+                    ))}
+                  </nav>
+                )}
+                <div className="fsheet__body" ref={sheetBodyRef}>
+                  {sheetFormula.secs.map((section, index) => {
+                    const diagramId = section.t ? SECTION_DIAGRAMS[section.t.slice(0, 2)] : undefined;
+                    return (
+                      <article className="formula-section" key={`${section.t ?? "section"}-${index}`}>
+                        {section.t && <h3>{section.t}</h3>}
+                        {section.note && <p className="formula-note">{section.note}</p>}
+                        {diagramId && (
+                          <div className="fdiagram-wrap">
+                            <FormulaDiagram id={diagramId} />
+                          </div>
+                        )}
+                        {/* A3: sơ đồ keyword-ops đã nói đủ, không lặp lại bằng thẻ chữ.
+                            A1/A2: gom vào một thẻ chung có kẻ ngang, tránh "thẻ hóa" từng dòng ngắn. */}
+                        {section.t?.slice(0, 2) === "A3" ? null : ["A1", "A2"].includes(section.t?.slice(0, 2) ?? "") ? (
+                          <div className="fgroup">
+                            {section.rows.slice(1).map((row, rowIndex) => {
+                              // Dòng quy đổi: mỗi vế đẳng thức nối bằng " ; " xuống một dòng riêng.
+                              const formulaLines = row[2] !== undefined ? row[1].split(/\s*;\s*/) : [row[1]];
+                              const noteLines = row[2]?.trim() ? row[2].split(/\s*;\s*/) : [];
+                              return (
+                                <div className="frow" key={rowIndex}>
+                                  <b>{row[0]}</b>
+                                  <span className={row[2] !== undefined ? "frow__formula" : undefined}>
+                                    {formulaLines.map((line, lineIndex) => (
+                                      <span className="frow__line" key={lineIndex}>{line}</span>
+                                    ))}
+                                  </span>
+                                  {noteLines.length > 0 && (
+                                    <small>
+                                      {noteLines.map((line, lineIndex) => (
+                                        <span className="frow__line" key={lineIndex}>{line}</span>
+                                      ))}
+                                    </small>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        ) : (
+                          <div className="fcards">
+                            {section.rows.slice(1).map((row, rowIndex) => (
+                              <FormulaRowCard key={rowIndex} row={row} />
+                            ))}
+                          </div>
+                        )}
+                      </article>
+                    );
+                  })}
                 </div>
-              </article>
-            ))}
-          </section>
+              </div>
+            </div>, document.body)}
         </div>
       )}
     </div>

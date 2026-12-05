@@ -798,70 +798,6 @@
 
 /* -------------------------------------------------------------- formulas -- */
 
-.formula-grid {
-  display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
-  gap: 22px;
-  align-items: start;
-}
-
-.formula-index { padding: 20px 14px 14px; }
-
-.formula-index__list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: 12px;
-}
-
-.formula-link {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 9px 10px;
-  border-radius: var(--radius-sm);
-  text-align: left;
-  font-size: var(--fs-micro);
-  color: var(--ink-2);
-  transition: background .15s ease, transform .16s ease;
-}
-
-.formula-link:hover { background: var(--surface-2); }
-
-.formula-link > span {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  flex: 0 0 22px;
-  border-radius: var(--radius-xs);
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  font-size: var(--fs-micro);
-  font-weight: 700;
-  color: var(--faint);
-}
-
-.formula-link b { flex: 1; font-weight: 500; line-height: 1.35; }
-
-.formula-link > svg { color: var(--faint); }
-
-.formula-link.is-active {
-  background: var(--forest);
-  color: var(--ink-invert);
-}
-
-.formula-link.is-active > span {
-  background: var(--lime);
-  border-color: var(--lime);
-  color: var(--forest);
-}
-
-.formula-link.is-active > svg { color: rgba(255, 255, 255, .6); }
-
-.formula-detail { padding: 26px 30px 28px; }
-
 .formula-section { margin-top: 22px; }
 
 .formula-section h3 { font-size: 1rem; font-weight: 600; }
@@ -875,28 +811,387 @@
 
 .table-wrap { overflow-x: auto; }
 
-.formula-section table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: var(--fs-small);
+/* ------------------------------------------- formula hub + bottom sheet -- */
+
+.fhub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.formula-section th,
-.formula-section td {
-  padding: 9px 12px;
+.fhub-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  padding: 16px 15px 14px;
   border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
   text-align: left;
-  vertical-align: top;
+  color: var(--ink);
+  transition: transform .18s var(--ease-spring), border-color .15s ease;
 }
 
-.formula-section th {
+.fhub-card:active { transform: scale(.98); }
+
+.fhub-card.is-marked { border-color: var(--line-strong); }
+
+.fhub-card__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
   background: var(--surface-2);
-  font-weight: 600;
+  border: 1px solid var(--line);
   color: var(--ink);
+}
+
+.fhub-card > b {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.fhub-card__sub {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: var(--fs-micro);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.fhub-card__count {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  color: var(--faint);
+}
+
+.fhub-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fhub-result {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  text-align: left;
+  color: var(--ink);
+}
+
+.fhub-result b { flex: 1; font-size: var(--fs-small); font-weight: 600; line-height: 1.4; }
+
+.fhub-result span { font-size: var(--fs-micro); color: var(--faint); white-space: nowrap; }
+
+.fhub-result > svg { color: var(--faint); flex: 0 0 auto; }
+
+.fhub-empty {
+  padding: 34px 0;
+  text-align: center;
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+
+.fsheet {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.fsheet__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 13, 20, .45);
+  animation: fsheet-fade .25s ease;
+}
+
+.fsheet__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 88dvh;
+  background: var(--surface);
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -12px 44px rgba(11, 13, 20, .25);
+  animation: fsheet-up .38s var(--ease-glide);
+}
+
+.fsheet__handle {
+  width: 40px;
+  height: 4px;
+  margin: 10px auto 2px;
+  border-radius: var(--radius-pill);
+  background: var(--line-strong);
+  flex: 0 0 auto;
+}
+
+.fsheet__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px 13px;
+  border-bottom: 1px solid var(--line);
+  flex: 0 0 auto;
+}
+
+.fsheet__head .fhub-card__icon { width: 38px; height: 38px; }
+
+.fsheet__head b { flex: 1; font-size: var(--fs-body); font-weight: 600; line-height: 1.35; }
+
+.fsheet__close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+
+.fsheet__body {
+  overflow-y: auto;
+  padding: 4px 20px 28px;
+  overscroll-behavior: contain;
+}
+
+.fsheet__body .formula-section:first-child { margin-top: 16px; }
+
+/* Thẻ công thức trực quan trong ngăn kéo: thay cho bảng 3 cột cũ. */
+.fcards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.fcard {
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.fcard__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fcard__title {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.fcard__unit {
+  flex: 0 0 auto;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  color: var(--ink-2);
   white-space: nowrap;
 }
 
-.formula-section td:first-child { font-weight: 500; color: var(--ink-2); }
+.fcard__formula {
+  margin-top: 10px;
+  padding: 12px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  text-align: center;
+  font-size: var(--fs-small);
+  font-weight: 550;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.frac {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.frac__stack {
+  display: inline-flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.frac__num {
+  padding: 0 8px 5px;
+  border-bottom: 1.5px solid currentColor;
+}
+
+.frac__den { padding: 5px 8px 0; }
+
+.frac__suffix { font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+
+@media (max-width: 480px) {
+  .fcard__formula { font-size: 13px; }
+}
+
+.fcard__note {
+  margin-top: 9px;
+  font-size: var(--fs-micro);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.fcard__body {
+  margin-top: 6px;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* Sơ đồ SVG tối giản: mực currentColor + một màu nhấn xanh biển. */
+.fdiagram-wrap {
+  margin-top: 12px;
+  padding: 10px 12px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.fdiagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--ink-2);
+}
+
+.fdiagram text { font-family: var(--font-sn); }
+
+.fdiagram .fd-a { stroke: #0284C7; }
+
+.fdiagram .fd-af { fill: #0284C7; }
+
+/* Biểu thức ghép: mỗi công thức một dòng; khối dài căn trái cho dễ đọc. */
+.fcard__line { display: block; }
+
+.fcard__line + .fcard__line { margin-top: 5px; }
+
+.fcard__formula.is-long { text-align: left; }
+
+/* A1/A2: một thẻ chung, các dòng ngăn bằng kẻ ngang mảnh. */
+.fgroup {
+  margin-top: 12px;
+  padding: 4px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.frow { padding: 10px 0; }
+
+.frow + .frow { border-top: 1px solid var(--line); }
+
+.frow b {
+  display: block;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.frow span {
+  display: block;
+  margin-top: 3px;
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.frow span.frow__formula { font-weight: 550; color: var(--ink); }
+
+.frow__line { display: block; }
+
+.frow__line + .frow__line { margin-top: 2px; }
+
+.frow small {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--fs-micro);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Hàng pill nhảy nhanh dưới tiêu đề ngăn kéo. */
+.fsheet__jump {
+  display: flex;
+  gap: 8px;
+  padding: 10px 18px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  flex: 0 0 auto;
+  scrollbar-width: none;
+}
+
+.fsheet__jump::-webkit-scrollbar { display: none; }
+
+.fsheet__jump button {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: transform .16s var(--ease-spring);
+}
+
+.fsheet__jump button:active { transform: scale(.96); }
+
+.fsheet__body .formula-section { scroll-margin-top: 8px; }
+
+@keyframes fsheet-up {
+  from { transform: translateY(36px); opacity: .4; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fsheet-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (min-width: 961px) {
+  .fhub-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+  .fsheet { align-items: center; padding: 24px; }
+
+  .fsheet__panel {
+    max-width: 720px;
+    max-height: 84dvh;
+    border-radius: 24px;
+  }
+
+  .fsheet__handle { display: none; }
+}
 
 /* --------------------------------------------------------------- practice -- */
 
