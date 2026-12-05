@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { appendix, formulas, lessonById, lessons, regions } from "@/lib/content";
-import { Kicker } from "@/components/ui";
 import type { Formula, Mission, Region, StudentProgress } from "@/lib/types";
 import { LessonBody } from "@/components/LessonBody";
 
@@ -40,14 +39,38 @@ function lessonShortName(name: string) {
 
 export function LibraryView(props: Props) {
   const {
-    progress, selectedLessonId, region, search, tab, formulaIndex, lessonMode,
+    progress, selectedLessonId, search, tab, formulaIndex, lessonMode,
     mission, missionChoice, missionSubmitted,
   } = props;
 
   const [indexOpen, setIndexOpen] = useState(false);
+  const endRef = useRef<HTMLDivElement>(null);
+  const firedRef = useRef<number | null>(null);
+  const completeRef = useRef(props.onCompleteLesson);
 
   const lesson = lessonById.get(selectedLessonId) ?? lessons[0];
   const done = progress.completedLessons.includes(lesson.id);
+
+  useEffect(() => {
+    completeRef.current = props.onCompleteLesson;
+  });
+
+  // Hoàn thành tự ghi nhận: đọc tới cuối trang ( chân trang đọc chạm
+  // vào khung nhìn ) là xong bài — không còn nút bấm tay. Phụ lục
+  // ( id 0 ) là tài liệu tra cứu nên không tính.
+  useEffect(() => {
+    if (tab !== "lessons" || lessonMode !== "read" || done || lesson.id === 0) return;
+    const el = endRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting) && firedRef.current !== lesson.id) {
+        firedRef.current = lesson.id;
+        completeRef.current();
+      }
+    }, { threshold: 0.1 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [tab, lessonMode, done, lesson.id]);
   const notes = progress.notes[lesson.id] ?? "";
   const highlights = progress.highlights[lesson.id] ?? [];
   const currentFormula = formulas[formulaIndex] ?? formulas[0];
@@ -124,13 +147,6 @@ export function LibraryView(props: Props) {
               <span>Mục lục · {visibleCount} bài</span>
               <Icon name="chevron-down" size={16} />
             </button>
-            <div className="lesson-index__head">
-              <div>
-                <Kicker>Lộ trình 21 bài</Kicker>
-                <h2>Mục lục</h2>
-              </div>
-              <span className="counter">{visibleCount}</span>
-            </div>
             <div className="lesson-index__scroll">
               {visibleRegions.map(({ region: item, lessons: groupLessons }) => {
                 const groupDone = item.lessonIds.filter((id) => progress.completedLessons.includes(id)).length;
@@ -176,23 +192,6 @@ export function LibraryView(props: Props) {
           </aside>
 
           <article className="card reader">
-            <header className="reader__head">
-              <div className="crumb">
-                <span>{region.title}</span>
-                <Icon name="chevron-right" size={13} />
-                <b>Bài {String(lesson.id).padStart(2, "0")}</b>
-              </div>
-              <div className="reader__head-actions">
-                {done ? (
-                  <span className="pill pill--done"><Icon name="check-circle" size={14} /> Đã ghi dấu</span>
-                ) : (
-                  <button className="button button--small button--forest" type="button" onClick={props.onCompleteLesson}>
-                    <Icon name="check" size={14} /> Đánh dấu hoàn tất
-                  </button>
-                )}
-              </div>
-            </header>
-
             <div className="reader__title">
               <h1>{lessonShortName(lesson.name)}</h1>
             </div>
@@ -234,7 +233,7 @@ export function LibraryView(props: Props) {
                   />
                 </section>
 
-                <div className="reader__foot">
+                <div className="reader__foot" ref={endRef}>
                   <button className="button button--outline" type="button" onClick={() => props.onLessonMode("mission")} disabled={!mission}>
                     <Icon name="compass" size={15} /> Thử nhiệm vụ
                   </button>
@@ -263,12 +262,6 @@ export function LibraryView(props: Props) {
       ) : (
         <div className="formula-grid">
           <aside className="card formula-index">
-            <div className="lesson-index__head">
-              <div>
-                <Kicker>Công cụ tính toán</Kicker>
-                <h2>Sổ tay công thức</h2>
-              </div>
-            </div>
             <div className="formula-index__list">
               {formulas.map((item: Formula, index: number) => (
                 <button
@@ -286,13 +279,6 @@ export function LibraryView(props: Props) {
           </aside>
 
           <section className="card formula-detail">
-            <header>
-              <div>
-                <Kicker>Tờ ghi nhớ · {String(formulaIndex + 1).padStart(2, "0")}</Kicker>
-                <h1>{currentFormula.name.replace(/^[A-G] · /, "")}</h1>
-              </div>
-              <span className="formula-letter">{String.fromCharCode(65 + formulaIndex)}</span>
-            </header>
             {currentFormula.secs.map((section, index) => (
               <article className="formula-section" key={`${section.t ?? "section"}-${index}`}>
                 {section.t && <h3>{section.t}</h3>}
