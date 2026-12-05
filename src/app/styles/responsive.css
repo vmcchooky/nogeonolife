@@ -247,7 +247,6 @@
   .regions-summary .text-link { justify-self: start; }
 
   .map-stage { padding: 12px 12px 10px; }
-  .map-stage__head { align-items: flex-start; gap: 6px; }
 
   .region-menu { padding: 8px; }
   .region-menu__list {
