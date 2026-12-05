@@ -3,8 +3,9 @@
 import { Icon } from "@/components/Icon";
 import { Kicker, ProgressRing, Stamp } from "@/components/ui";
 import { getStudyStats, lastSevenDays } from "@/lib/progress";
+import { regionMeta } from "@/lib/regions";
 import type { Lesson, Region, StudentProgress } from "@/lib/types";
-import { WorldMap } from "@/components/WorldMap";
+import { AtlasMap } from "@/components/AtlasMap";
 
 type Props = {
   progress: StudentProgress;
@@ -55,7 +56,12 @@ export function HomeView({ progress, stats, nextLesson, onContinue, onOpenJourne
             <span><Icon name="compass" size={13} /> TẬP BẢN ĐỒ</span>
             <span>{stats.completedRegions}/{stats.totalRegions} vùng</span>
           </div>
-          <WorldMap compact completedLessons={progress.completedLessons} onSelect={onOpenRegion} />
+          <AtlasMap
+            compact
+            regions={regionMeta}
+            completedRegions={regionMeta.filter((region) => region.lessonIds.every((id) => progress.completedLessons.includes(id))).map((region) => region.id)}
+            onSelect={(region) => onOpenRegion(region as Region)}
+          />
         </div>
       </section>
 

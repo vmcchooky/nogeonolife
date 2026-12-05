@@ -1,10 +1,11 @@
 "use client";
 
 import { Icon } from "@/components/Icon";
-import { lessonById, regions } from "@/lib/content";
+import { RegionAtlasInfo } from "@/components/RegionAtlasInfo";
+import { regionMeta, regionLessons } from "@/lib/regions";
 import { Kicker, Stamp } from "@/components/ui";
 import type { Mission, Region, StudentProgress } from "@/lib/types";
-import { WorldMap } from "@/components/WorldMap";
+import { AtlasMap } from "@/components/AtlasMap";
 
 type Props = {
   progress: StudentProgress;
@@ -15,10 +16,11 @@ type Props = {
 };
 
 export function JourneyView({ progress, selectedRegionId, onSelectRegion, onOpenLesson, missionByLesson }: Props) {
-  const selectedRegion = regions.find((region) => region.id === selectedRegionId) ?? regions[0];
-  const regionLessons = selectedRegion.lessonIds
-    .map((id) => lessonById.get(id))
-    .filter((lesson): lesson is NonNullable<typeof lesson> => Boolean(lesson));
+  const selectedRegion = regionMeta.find((region) => region.id === selectedRegionId) ?? regionMeta[0];
+  const stops = regionLessons(selectedRegion);
+  const openRegions = regionMeta
+    .filter((region) => region.lessonIds.every((id) => progress.completedLessons.includes(id)))
+    .map((region) => region.id);
   const doneCount = selectedRegion.lessonIds.filter((id) => progress.completedLessons.includes(id)).length;
   const complete = doneCount === selectedRegion.lessonIds.length;
 
@@ -38,17 +40,31 @@ export function JourneyView({ progress, selectedRegionId, onSelectRegion, onOpen
       </header>
 
       <section className="card map-stage">
-        <WorldMap
-          completedLessons={progress.completedLessons}
+        <div className="map-stage__head">
+          <div>
+            <h2>Bản đồ hành trình</h2>
+            <p>
+              Mở hết bài của một vùng, vùng đó sáng lên và lộ trình nối dài thêm một chặng.
+            </p>
+          </div>
+          <span className="map-stage__hint">
+            <Icon name="compass" size={13} /> Chọn vùng trên bản đồ hoặc trong danh sách
+          </span>
+        </div>
+        <AtlasMap
+          regions={regionMeta}
+          completedRegions={openRegions}
           selectedId={selectedRegionId}
-          onSelect={onSelectRegion}
+          onSelect={(region) => onSelectRegion(region)}
+          interactive
+          showRoute
         />
       </section>
 
       <div className="journey-grid">
         <aside className="card region-menu">
           <div className="region-menu__list">
-            {regions.map((region, index) => {
+            {regionMeta.map((region, index) => {
               const done = region.lessonIds.filter((id) => progress.completedLessons.includes(id)).length;
               const isComplete = done === region.lessonIds.length;
               return (
@@ -86,7 +102,7 @@ export function JourneyView({ progress, selectedRegionId, onSelectRegion, onOpen
           </header>
 
           <div className="region-route">
-            {regionLessons.map((lesson, index) => {
+            {stops.map((lesson, index) => {
               const done = progress.completedLessons.includes(lesson.id);
               const mission = missionByLesson.get(lesson.id);
               return (
@@ -95,7 +111,7 @@ export function JourneyView({ progress, selectedRegionId, onSelectRegion, onOpen
                     <span className={`route-stop__dot ${done ? "is-done" : ""}`}>
                       {done ? <Icon name="check" size={13} strokeWidth={3} /> : index + 1}
                     </span>
-                    {index < regionLessons.length - 1 && <i />}
+                    {index < stops.length - 1 && <i />}
                   </div>
                   <div className="route-stop__body">
                     <span className="route-stop__meta">
@@ -112,8 +128,10 @@ export function JourneyView({ progress, selectedRegionId, onSelectRegion, onOpen
             })}
           </div>
 
+          <RegionAtlasInfo region={selectedRegion} open={complete} />
+
           <footer className="region-stage__foot">
-            <button className="button button--lime-dark button--full" type="button" onClick={() => onOpenLesson(regionLessons.find((lesson) => !progress.completedLessons.includes(lesson.id))?.id ?? regionLessons[0].id)}>
+            <button className="button button--lime-dark button--full" type="button" onClick={() => onOpenLesson(stops.find((lesson) => !progress.completedLessons.includes(lesson.id))?.id ?? stops[0].id)}>
               {complete ? "Ôn lại chặng đầu" : "Đi tiếp chặng đang dở"} <Icon name="arrow-right" size={16} />
             </button>
           </footer>

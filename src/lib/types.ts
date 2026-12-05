@@ -51,8 +51,9 @@ export type Region = {
   id: string;
   title: string;
   sub: string;
-  x: number;
-  y: number;
+  /** Điểm neo trên bản đồ, bằng kinh–vĩ độ (xem `atlas-projection.ts`). */
+  lon: number;
+  lat: number;
   lessonIds: number[];
 };
 

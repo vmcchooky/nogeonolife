@@ -226,10 +226,11 @@
   .hero__actions .button { width: 100%; }
   .hero__atlas { padding: 9px 9px 5px; border-radius: 20px; }
 
-  .atlas__pin-label { display: none; }
-  .atlas--compact .atlas__pin-dot { width: 17px; height: 17px; flex-basis: 17px; font-size: 6.5px; }
-  .atlas__legend { left: 16px; bottom: 16px; font-size: 7.5px; padding: 4px 9px; }
-  .atlas__labels text { font-size: 7px; }
+  /* Chữ trong bản đồ phóng theo khung (container query ở atlas-home.css);
+     ở đây chỉ nới padding khung cho khỏi sát mép. */
+  .atlas2__frame { padding: 8px; }
+  .atlas2__foot { flex-wrap: wrap; gap: 6px 10px; }
+  .map-stage__hint { display: none; }
 
   .rich-table table { min-width: 0; font-size: 11px; }
   .rich table th,

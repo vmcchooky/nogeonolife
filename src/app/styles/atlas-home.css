@@ -1,208 +1,359 @@
 /* Atlas, hero, home split, regions and the journey map.
    Imported after shell.css. */
-/* ------------------------------------------------------------------ atlas -- */
+/* ------------------------------------------------------------------ atlas --
+   Tập bản đồ vẽ từ dữ liệu Natural Earth (xem `scripts/build-atlas.mjs`).
+   Mọi màu đi qua token --atlas-* trong tokens.css nên đổi theme là đổi bản đồ.
 
-.atlas { width: 100%; }
+   Cấu trúc: .atlas2 > __frame > __head / __canvas (svg + pins) / __foot / __hint.
+   Pin là <button> HTML đặt tuyệt đối theo phần trăm, KHÔNG nằm trong SVG, để
+   focus bàn phím, tooltip và vòng tiến độ dùng được CSS thường. */
 
-.atlas__frame {
-  position: relative;
-  padding: 14px;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, #EFF3E6, #E6EEDD);
-  border: 1px solid #D6E0CE;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7);
-}
-
-.atlas__art {
+.atlas2 {
   width: 100%;
-  height: auto;
-  border-radius: 20px;
-  color: #6E8B7C;
-  background: #EDF2E4;
+  container-type: inline-size;
 }
 
-.atlas__labels text {
-  font-family: var(--sans);
-  font-size: 10px;
-  letter-spacing: .22em;
-  opacity: .38;
-}
-
-.atlas__pin {
-  position: absolute;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 0;
-  transform: translate(-50%, -50%);
-  color: var(--forest);
-  transition: z-index .2s;
-}
-
-/* The visible pin stays 28px; the finger gets a 44px target. */
-.atlas__pin::after {
-  position: absolute;
-  inset: -8px;
-  content: "";
-}
-
-.atlas__pin:hover,
-.atlas__pin:focus-visible { z-index: 6; }
-
-/* Progress ring around the pin dot, filled by the --pin-progress fraction
-   (0..1) the component sets inline per region. The ring is pure data: state
-   classes stay orthogonal (is-partial only records "started", is-complete
-   overrides the fill to lime), so a future state recolours --pin-fill /
-   --pin-track in tokens.css instead of restructuring the pin. */
-.atlas__pin-ring {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
-  border-radius: 50%;
-  background: conic-gradient(var(--pin-fill) calc(var(--pin-progress, 0) * 1turn), var(--pin-track) 0);
-  transition: transform .2s ease;
-}
-
-.atlas__pin-dot {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  flex: 0 0 28px;
-  border-radius: 50%;
-  background: var(--surface);
-  border: 1.5px solid var(--forest);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .02em;
-  color: var(--forest);
-  box-shadow: 0 4px 10px -4px rgba(8, 42, 33, .35);
-  transition: background .2s ease, color .2s ease;
-}
-
-.atlas__pin:hover .atlas__pin-dot,
-.atlas__pin.is-active .atlas__pin-dot {
-  background: var(--forest);
-  color: var(--lime);
-}
-
-.atlas__pin:hover .atlas__pin-ring,
-.atlas__pin.is-active .atlas__pin-ring { transform: scale(1.1); }
-
-.atlas__pin.is-complete .atlas__pin-ring { background: var(--lime); }
-
-.atlas__pin.is-complete .atlas__pin-dot {
-  background: var(--lime);
-  border-color: var(--forest);
-  color: var(--forest);
-}
-
-.atlas__pin-label {
+.atlas2__frame {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
-  margin-left: -2px;
-  padding: 3px 9px 3px 10px;
-  border-radius: 0 999px 999px 0;
-  background: rgba(255, 253, 247, .88);
-  border: 1px solid #D6E0CE;
-  border-left: 0;
-  font-size: 10.5px;
-  line-height: 1.3;
-  white-space: nowrap;
-  backdrop-filter: blur(4px);
-  transition: background .2s ease, box-shadow .2s ease;
-}
-
-.atlas__pin-label b { font-weight: 600; }
-
-.atlas__pin-label small {
-  font-size: 9px;
-  font-weight: 600;
-  color: var(--faint);
-  letter-spacing: .04em;
-}
-
-.atlas__pin:hover .atlas__pin-label,
-.atlas__pin.is-active .atlas__pin-label {
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: 0 6px 14px -8px rgba(8, 42, 33, .4);
+  box-shadow: var(--shadow-sm);
 }
 
-.atlas__pin.is-active .atlas__pin-label b { color: var(--forest); }
-
-.atlas__legend {
-  position: absolute;
-  left: 26px;
-  bottom: 24px;
-  display: flex;
-  gap: 14px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(255, 253, 247, .8);
-  border: 1px solid #D6E0CE;
-  font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: .04em;
-  color: var(--muted);
-  backdrop-filter: blur(4px);
-}
-
-.atlas__legend span { display: flex; align-items: center; gap: 5px; }
-
-.atlas__legend-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  border: 1.5px solid var(--forest);
-  background: var(--surface);
-}
-
-.atlas__legend-dot.is-done { background: var(--lime); }
-
-.atlas__legend-dot.is-partial {
-  border-color: var(--pin-fill);
-  background: conic-gradient(var(--pin-fill) 0.5turn, var(--pin-track) 0);
-}
-
-.atlas__foot {
+.atlas2__head {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 10px 6px 0;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px;
   font-size: 10.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.atlas2__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.atlas2__title svg { color: var(--atlas-accent); }
+
+.atlas2__count { font-variant-numeric: tabular-nums; }
+.atlas2__count b { color: var(--ink); font-weight: 700; }
+
+.atlas2__canvas {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - 8px);
+  background: var(--atlas-water);
+  /* Nhiệt độ giấy: một lớp chấm mờ để bản đồ không phẳng lì như ảnh vector. */
+  background-image: radial-gradient(var(--atlas-grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.atlas2__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Bản đồ là hình chữ nhật 1000×500; giữ tỉ lệ để bờ biển không bị kéo méo. */
+  aspect-ratio: 2 / 1;
+}
+
+.atlas2__land path { stroke: var(--atlas-coast); stroke-width: .7; stroke-linejoin: round; }
+.atlas2__land--locked path { fill: var(--atlas-land-locked); }
+/* Vùng đã mở: đất sáng hơn hẳn + viền đậm hơn một bậc, để ranh giới "đã khám
+   phá" vẫn đọc được kể cả khi khung bản đồ co xuống 320px. */
+.atlas2__land--open path {
+  fill: var(--atlas-land);
+  stroke: var(--atlas-accent);
+  stroke-width: .9;
+}
+
+.atlas2__grid path { fill: none; stroke: var(--atlas-grid); stroke-width: .6; }
+.atlas2__special path { fill: none; stroke: var(--atlas-equator); stroke-width: .8; }
+.atlas2__special .is-equator { stroke-width: 1.4; stroke-dasharray: 6 5; }
+
+/* Lộ trình: KHÔNG nối cả tám vùng thành một sợi chỉ (nhìn như mạng nhện và
+   không có nghĩa địa lí). Chỉ vẽ một cung duy nhất từ vùng đang chọn tới vùng
+   nên đi tiếp — cung này là câu trả lời cho "đi đâu bây giờ". */
+.atlas2__route {
+  fill: none;
+  stroke: var(--atlas-route);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1 7;
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+  animation: route-march 1.8s linear infinite;
+}
+
+.atlas2__route-arrow { fill: var(--atlas-route); }
+
+.atlas2__route-note {
+  fill: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  paint-order: stroke;
+  stroke: var(--atlas-water);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+@keyframes route-march {
+  to { stroke-dashoffset: -16; }
+}
+
+/* Khi một vùng mở khoá, quầng sáng nở ra MỘT nhịp rồi đứng yên — bản đồ giấy
+   không tự phát sáng mãi. (prefers-reduced-motion thu animation về cuối.) */
+.atlas2__reveal {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: atlas-reveal .95s cubic-bezier(.2, .78, .2, 1) both;
+}
+
+@keyframes atlas-reveal {
+  from { transform: scale(.25); opacity: .35; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.atlas2__labels { pointer-events: none; }
+
+.atlas2__label {
+  fill: var(--faint);
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  paint-order: stroke;
+  stroke: var(--atlas-water);
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
+}
+
+.atlas2__label.is-md { fill: var(--ink-2); font-size: 10.5px; letter-spacing: .16em; }
+.atlas2__label.is-ocean {
+  fill: var(--faint);
+  font-style: italic;
   font-weight: 500;
-  letter-spacing: .03em;
-  color: #5B7364;
+  letter-spacing: .04em;
+  text-transform: none;
+  opacity: .75;
+}
+.atlas2__label.tier-3 { opacity: .7; }
+
+/* ------------------------------------------------------------------- pins -- */
+
+.atlas2__pins {
+  position: absolute;
+  inset: 0;
+  /* Không chặn thao tác trên SVG phía dưới; từng pin tự bật lại. */
+  pointer-events: none;
 }
 
-.atlas__coord { margin-left: auto; letter-spacing: .08em; opacity: .7; }
-
-.atlas--compact .atlas__frame { padding: 10px; border-radius: 22px; }
-.atlas--compact .atlas__art { border-radius: 14px; }
-
-.atlas--compact .atlas__pin-ring {
-  width: 25px;
-  height: 25px;
-  flex-basis: 25px;
+.pin2 {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  pointer-events: auto;
+  transition: transform .18s ease;
 }
 
-.atlas--compact .atlas__pin-dot {
-  width: 20px;
-  height: 20px;
-  flex-basis: 20px;
-  font-size: 7.5px;
-  border-width: 1.2px;
+.pin2__dot {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1.5px solid var(--atlas-accent);
+  background: var(--surface);
+  color: var(--atlas-accent);
+  font-size: 9px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
 }
 
-.atlas--compact .atlas__pin-label { padding: 2px 7px 2px 8px; font-size: 8px; }
-.atlas--compact .atlas__pin-label small { display: none; }
-.atlas--compact .atlas__legend { display: none; }
-.atlas--compact .atlas__foot { font-size: 8.5px; padding-top: 8px; }
-.atlas--compact .atlas__coord { display: none; }
+/* Vòng "sóng" chỉ chạy khi vùng vừa mở khoá — dừng sau một nhịp để bản đồ
+   không nhấp nháy liên tục (một atlas giấy không tự phát sáng). */
+.pin2__ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--atlas-accent);
+  opacity: 0;
+}
+
+.pin2.is-open .pin2__dot {
+  background: var(--atlas-accent);
+  border-color: var(--atlas-accent);
+  color: var(--atlas-water);
+  box-shadow: 0 6px 14px -8px rgba(11, 13, 20, .8);
+}
+
+.pin2.is-active .pin2__dot { transform: scale(1.12); }
+
+.pin2.is-active .pin2__ring {
+  opacity: .5;
+  inset: -9px;
+  border-style: dashed;
+}
+
+.pin2:hover { transform: scale(1.06); }
+
+.pin2:focus-visible { outline-offset: 4px; }
+
+.pin2__label {
+  position: absolute;
+  left: 30px;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: max-content;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 1.3;
+  text-align: left;
+  opacity: 0;
+  transform: translate(-4px, -50%);
+  pointer-events: none;
+  transition: opacity .16s ease, transform .16s ease;
+}
+
+.pin2__label b { font-weight: 600; }
+.pin2__label small { color: var(--faint); font-size: 10px; }
+
+.pin2:hover .pin2__label,
+.pin2:focus-visible .pin2__label,
+.pin2.is-active .pin2__label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+/* Nhãn xổ sang phải; pin ở nửa phải lật sang trái để không tràn khung. Việc
+   quyết định lật do JS tính theo khung nhìn hiện tại, nên vẫn đúng khi zoom. */
+.pin2.is-flip .pin2__label { left: auto; right: 30px; }
+
+/* Pin nằm ngoài khung nhìn khi zoom: ẩn khỏi mắt và khỏi thứ tự tab. */
+.pin2.is-offscreen { visibility: hidden; pointer-events: none; }
+
+/* ------------------------------------------------------------------ tools -- */
+
+.atlas2__tools {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.atlas2__tools button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.atlas2__tools button:hover { background: var(--surface-2); color: var(--ink); }
+.atlas2__reset { border-top: 1px solid var(--line); border-radius: 0 0 9px 9px; }
+
+/* ------------------------------------------------------------------- foot -- */
+
+.atlas2__foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 2px 0;
+  font-size: 10.5px;
+  color: var(--faint);
+}
+
+.atlas2__legend { display: inline-flex; align-items: center; gap: 6px; }
+
+.dot2 {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--atlas-accent);
+}
+
+.dot2.is-locked { background: var(--atlas-land-locked); }
+.dot2.is-open { background: var(--atlas-accent); }
+
+.atlas2__coord { margin-left: auto; letter-spacing: .08em; }
+.atlas2__credit { letter-spacing: .06em; opacity: .8; }
+
+.atlas2__hint {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 34px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ink) 94%, transparent);
+  color: var(--surface);
+  font-size: 11.5px;
+  line-height: 1.5;
+  box-shadow: var(--shadow-lift);
+  pointer-events: none;
+  animation: hint-in .18s ease both;
+}
+
+@keyframes hint-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Gọn cho thẻ hero: ẩn chân, thu nhỏ pin và nhãn. Dùng container query để
+   tự co theo bề rộng thật của khung, không phải bề rộng màn hình. */
+.atlas2--compact .atlas2__frame { padding: 9px; gap: 6px; border-radius: 18px; }
+.atlas2--compact .atlas2__head { font-size: 9.5px; }
+.atlas2--compact .atlas2__foot { display: none; }
+.atlas2--compact .pin2 { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+.atlas2--compact .pin2__dot { font-size: 7.5px; }
+.atlas2--compact .pin2__label { display: none; }
+
+@container (max-width: 480px) {
+  .atlas2__label { font-size: 8px; letter-spacing: .1em; }
+  .atlas2__label.is-md { font-size: 9px; }
+  .atlas2__label.tier-3 { display: none; }
+  .atlas2__foot { font-size: 9.5px; }
+  .atlas2__coord { display: none; }
+  .pin2 { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
+  .pin2__label { max-width: 42cqw; }
+}
 
 /* ------------------------------------------------------------------- hero -- */
 
@@ -810,3 +961,109 @@
 .region-reward svg { color: var(--gold); flex: 0 0 auto; }
 .region-reward b { color: var(--ink); }
 
+
+/* -------------------------------------------------------- region atlas card --
+   Thẻ bổ trợ dưới bản đồ: toạ độ thật + đặc điểm địa lí của vùng đang chọn. */
+
+.region-atlas {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+
+.region-atlas__coord { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+
+.region-atlas__pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--atlas-accent);
+  color: var(--surface);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.region-atlas dl { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; }
+
+.region-atlas dl > div { display: flex; align-items: baseline; gap: 6px; }
+
+.region-atlas dt {
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.region-atlas dd {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.region-atlas__note {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.region-atlas__note svg { flex: 0 0 auto; margin-top: 2px; color: var(--atlas-accent); }
+
+/* map-stage: khung chứa bản đồ ở màn Hành trình */
+.map-stage { display: flex; flex-direction: column; gap: 14px; }
+
+.map-stage__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.map-stage__head h2 { font-size: 1.25rem; }
+
+.map-stage__head p { margin-top: 4px; font-size: 12.5px; color: var(--muted); max-width: 46ch; }
+
+.map-stage__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--faint);
+}
+
+/* Pin "toàn cầu": huy hiệu la bàn, không đánh số thứ tự chặng — nó không đại
+   diện cho một điểm trên bản đồ. To hơn pin thường để đọc như dấu triện. */
+.pin2.is-global { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
+
+.pin2.is-global .pin2__dot {
+  border-style: dashed;
+  border-width: 1.5px;
+  font-size: 0;
+}
+
+.pin2.is-global.is-open .pin2__dot {
+  border-style: solid;
+  background: var(--atlas-accent);
+  color: var(--atlas-water);
+}
+
+.pin2.is-global.is-active .pin2__ring {
+  inset: -7px;
+  border-style: solid;
+  opacity: .35;
+}
+
+.atlas2--compact .pin2.is-global { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
