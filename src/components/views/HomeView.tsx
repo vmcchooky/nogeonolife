@@ -40,7 +40,7 @@ export function HomeView({ progress, stats, nextLesson, onContinue, onOpenJourne
             <em>ghi dấu từng chặng.</em>
           </h1>
           <p className="hero__meta">
-            <b>{stats.lessonCount}</b> bài · <b>{stats.totalRegions}</b> vùng
+            <b>{stats.lessonCount}</b> bài · <b>{stats.totalRegions}</b> chặng
           </p>
           <div className="hero__actions">
             <button className="button button--lime" type="button" onClick={onContinue}>
@@ -102,10 +102,10 @@ export function HomeView({ progress, stats, nextLesson, onContinue, onOpenJourne
         </section>
       </div>
 
-      <section className="regions-summary" aria-label="Tiến độ tám vùng">
+      <section className="regions-summary" aria-label="Tiến độ tám chặng">
         <div className="regions-summary__copy">
-          <span>Tám vùng khám phá</span>
-          <b>{stats.completedRegions}/{stats.totalRegions} vùng hoàn thành</b>
+          <span>Tám chặng khám phá</span>
+          <b>{stats.completedRegions}/{stats.totalRegions} chặng hoàn thành</b>
         </div>
         <span className="meter meter--thin"><i style={{ width: `${percent(stats.completedRegions, stats.totalRegions)}%` }} /></span>
         <button className="text-link" type="button" onClick={onOpenJourney}>
