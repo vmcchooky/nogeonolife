@@ -41,3 +41,5 @@ Kết nối repository với Vercel, khai báo các biến môi trường ở c�
 
 
 <!-- Bản dựng lại để kích hoạt deploy production sau PR #33. -->
+
+<!-- Bản dựng lại để kích hoạt deploy production sau PR #35. -->
