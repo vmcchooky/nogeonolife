@@ -420,23 +420,6 @@
   animation: atlas-in .8s cubic-bezier(.22, 1, .36, 1) .18s both;
 }
 
-.hero__atlas-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 2px 6px 10px;
-  font-size: var(--fs-graphic);
-  font-weight: 600;
-  letter-spacing: .16em;
-  color: rgba(255, 255, 255, .55);
-}
-
-.hero__atlas-head span:first-child {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
 /* -------------------------------------------------------------- home split -- */
 
 .home-split {
