@@ -58,7 +58,7 @@ const base: RegionMeta[] = [
     lat: 56,
     note: "Ba bài mở đầu không thuộc một châu lục nào: chúng nói về cách thế giới vận hành.",
     lessonIds: [1, 2, 4],
-    anchor: { lon: -34, lat: 60 },
+    anchor: { lon: -46, lat: 54 },
     halo: { lon: -32, lat: 56, radiusKm: 2400 },
     viewport: { lon: [-70, 110], lat: [-20, 82] },
     labels: [
