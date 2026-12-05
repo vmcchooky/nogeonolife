@@ -45,6 +45,7 @@ export function LibraryView(props: Props) {
 
   const [indexOpen, setIndexOpen] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const firedRef = useRef<number | null>(null);
   const completeRef = useRef(props.onReadToEnd);
 
@@ -71,6 +72,15 @@ export function LibraryView(props: Props) {
     io.observe(el);
     return () => io.disconnect();
   }, [tab, lessonMode, done, lesson.id]);
+
+  // Chuyển bài: mục đang chọn tự trượt vào giữa khung menu cho dễ thấy.
+  useEffect(() => {
+    const container = scrollRef.current;
+    const active = container?.querySelector<HTMLElement>(".lesson-link.is-active");
+    if (!container || !active) return;
+    const delta = active.getBoundingClientRect().top - container.getBoundingClientRect().top;
+    container.scrollBy({ top: delta - (container.clientHeight - active.clientHeight) / 2, behavior: "smooth" });
+  }, [lesson.id]);
   const notes = progress.notes[lesson.id] ?? "";
   const highlights = progress.highlights[lesson.id] ?? [];
   const currentFormula = formulas[formulaIndex] ?? formulas[0];
@@ -147,7 +157,7 @@ export function LibraryView(props: Props) {
               <span>Mục lục · {visibleCount} bài</span>
               <Icon name="chevron-down" size={16} />
             </button>
-            <div className="lesson-index__scroll">
+            <div className="lesson-index__scroll" ref={scrollRef}>
               {visibleRegions.map(({ region: item, lessons: groupLessons }) => {
                 const groupDone = item.lessonIds.filter((id) => progress.completedLessons.includes(id)).length;
                 return (
@@ -191,7 +201,7 @@ export function LibraryView(props: Props) {
             </div>
           </aside>
 
-          <article className="card reader">
+          <article className="card reader" key={lesson.id}>
             <div className="reader__title">
               <h1>{lessonShortName(lesson.name)}</h1>
             </div>
