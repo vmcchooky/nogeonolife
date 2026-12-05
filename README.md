@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/logo-dark.svg">
+  <img alt="NOGEONOLIFE" src="public/logo-light.svg" width="240">
+</picture>
+
 # NOGEONOLIFE — Hành trình Địa lí 11
 
 Ứng dụng Next.js chuyển nội dung ôn tập từ file HTML sang hành trình khám phá theo chủ đề. Bài học, công thức, câu lý thuyết và câu tính toán mẫu được lưu trong `src/content/source.json`; 101 câu đã duyệt nằm trong `src/content/questions-reviewed.json` và `src/content/questions-practice.json`; 21 nhiệm vụ bản đồ/biểu đồ được khai báo ở `src/lib/missions.ts`.

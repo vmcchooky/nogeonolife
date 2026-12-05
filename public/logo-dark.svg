@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 56" fill="none">
+  <circle cx="26" cy="28" r="18" stroke="#FFFFFF" stroke-width="3.5"/>
+  <polygon points="35,19 29,31 23,25" fill="#0284C7"/>
+  <polygon points="17,37 23,25 29,31" fill="#FFFFFF"/>
+  <circle cx="26" cy="28" r="2" fill="#09090B"/>
+  <text x="58" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="1" fill="#FFFFFF">NO<tspan fill="#0284C7">GEO</tspan>NOLIFE</text>
+</svg>

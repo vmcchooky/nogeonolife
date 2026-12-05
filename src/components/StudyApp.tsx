@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Icon, type IconName } from "@/components/Icon";
+import LogoMark from "@/components/LogoMark";
 import { StatusGlyph } from "@/components/StatusGlyph";
 import { AuthDialog } from "@/components/AuthDialog";
 import { HomeView } from "@/components/views/HomeView";
@@ -342,7 +343,7 @@ export function StudyApp() {
   if (!ready || !stats) {
     return (
       <div className="boot">
-        <span className="boot__mark"><Icon name="compass" size={22} /></span>
+        <span className="boot__mark"><LogoMark variant="dark" size={42} /></span>
         <div>
           <b>NOGEONOLIFE</b>
           <span>Đang mở tập bản đồ…</span>
@@ -357,7 +358,7 @@ export function StudyApp() {
     <div className="app">
       <aside className="sidebar">
         <button className="brand" type="button" onClick={() => navigate("home")}>
-          <span className="brand__mark" aria-hidden="true"><Icon name="compass" size={21} strokeWidth={2.1} /></span>
+          <span className="brand__mark" aria-hidden="true"><LogoMark variant="dark" size={38} /></span>
           <span className="brand__word">
             NOGEONO<b>LIFE</b>
             <small>HÀNH TRÌNH ĐỊA LÍ 11</small>
