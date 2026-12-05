@@ -431,12 +431,24 @@
 
 /* -------------------------------------------------------------- home split -- */
 
+/* Thẻ "Tám chặng" nằm dưới thẻ chặng tiếp theo ở cột trái, thẻ "Hôm nay"
+   cao bên phải ôm cả hai hàng — hết lỗ trống dưới thẻ trái, trang gọn
+   lại một hàng so với dải toàn chiều ngang trước đây. */
 .home-split {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-areas:
+    "next daily"
+    "summary daily";
   gap: 22px;
   align-items: start;
 }
+
+.next-card { grid-area: next; }
+
+.daily-card { grid-area: daily; }
+
+.regions-summary { grid-area: summary; align-self: stretch; }
 
 /* Grid items default to min-width:auto and refuse to shrink below their
    content — the two cards forced the page 34px wide on a 320px phone. */

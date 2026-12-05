@@ -113,7 +113,10 @@
 
 .hero__atlas { display: none; }
 
-.home-split { grid-template-columns: 1fr; }
+.home-split {
+  grid-template-columns: 1fr;
+  grid-template-areas: "next" "daily" "summary";
+}
 
 .journey-grid { grid-template-columns: 1fr; }
 
