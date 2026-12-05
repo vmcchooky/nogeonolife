@@ -129,7 +129,14 @@ export function AtlasMap({ regions, completedRegions, selectedId, onSelect, comp
   const layout = (point: [number, number]) => {
     const x = ((point[0] - view.x) / view.w) * 100;
     const y = ((point[1] - view.y) / view.h) * 100;
-    return { x, y, flip: x > 58, flipY: y > 55, offscreen: x < -4 || x > 104 || y < -6 || y > 106 };
+    return {
+      x,
+      y,
+      flip: x > 58,
+      flipY: y > 55,
+      flipDown: y <= 20,
+      offscreen: x < -4 || x > 104 || y < -6 || y > 106,
+    };
   };
 
   const regionPin = (id?: string) => pins.find((pin) => pin.region.id === id);
@@ -228,7 +235,7 @@ export function AtlasMap({ regions, completedRegions, selectedId, onSelect, comp
     <div className={`atlas2 ${compact ? "atlas2--compact" : ""} ${interactive ? "atlas2--interactive" : ""}`}>
       <div className="atlas2__frame">
         <div
-          className="atlas2__canvas"
+          className="atlas2__stage"
           ref={canvasRef}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
@@ -236,6 +243,7 @@ export function AtlasMap({ regions, completedRegions, selectedId, onSelect, comp
           onPointerCancel={onPointerEnd}
           onDoubleClick={interactive ? resetView : undefined}
         >
+        <div className="atlas2__canvas">
           <svg
             className="atlas2__svg"
             viewBox={viewBox}
@@ -339,8 +347,11 @@ export function AtlasMap({ regions, completedRegions, selectedId, onSelect, comp
                 )}
             </g>
           </svg>
+        </div>
 
-          {/* Pin là nút HTML thật: focus bàn phím, tooltip, không phụ thuộc SVG */}
+          {/* Pin là nút HTML thật: focus bàn phím, tooltip, không phụ thuộc SVG.
+              Lớp pin nằm ngoài canvas (canvas cắt tràn để giữ đất khi zoom)
+              nên hộp thoại của pin được tràn ra khỏi mép bản đồ. */}
           <div className="atlas2__pins">
             {pins.map((pin) => {
                 const spot = layout(pin.point);
@@ -350,7 +361,7 @@ export function AtlasMap({ regions, completedRegions, selectedId, onSelect, comp
                 type="button"
                 className={`pin2 ${pin.isOpen ? "is-open" : "is-locked"} ${pin.isActive ? "is-active" : ""} ${
                   pin.isGlobal ? "is-global" : ""
-                } ${spot.flip ? "is-flip" : ""} ${spot.flipY ? "is-flip-y" : ""} ${spot.offscreen ? "is-offscreen" : ""}`}
+                } ${spot.flip ? "is-flip" : ""} ${spot.flipY ? "is-flip-y" : ""} ${spot.flipDown && !spot.flipY ? "is-flip-down" : ""} ${spot.offscreen ? "is-offscreen" : ""}`}
                 style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
                 tabIndex={spot.offscreen ? -1 : undefined}
                 onClick={() => {
