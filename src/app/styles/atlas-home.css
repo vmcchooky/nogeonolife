@@ -664,16 +664,6 @@
   background: transparent;
 }
 
-.map-stage__head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 16px;
-}
-
-.map-stage__head h2 { margin-top: 5px; }
-
 .journey-grid {
   display: grid;
   grid-template-columns: 290px minmax(0, 1fr);
@@ -971,16 +961,6 @@
 
 /* map-stage: khung chứa bản đồ ở màn Hành trình */
 .map-stage { display: flex; flex-direction: column; gap: 14px; }
-
-.map-stage__head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.map-stage__head h2 { font-size: 1.25rem; }
 
 /* Pin "toàn cầu": huy hiệu la bàn, không đánh số thứ tự chặng — nó không đại
    diện cho một điểm trên bản đồ. To hơn pin thường để đọc như dấu triện. */
