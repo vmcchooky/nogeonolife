@@ -13,7 +13,8 @@ import { lessonById, lessons, regionById, regionByLesson, regions } from "@/lib/
 import { missionByLesson } from "@/lib/missions";
 import {
   achievementDefinitions, completeLesson, emptyProgress, getStudyStats,
-  LOCAL_PROGRESS_KEY, logActivity, markAchievementsSeen, newestUnlocks, normalizeProgress,
+  LOCAL_PROGRESS_KEY, logActivity, markAchievementsSeen, markLessonRead, markMissionDone,
+  newestUnlocks, normalizeProgress,
   recordAttempt, updateHighlights, updateNote,
 } from "@/lib/progress";
 import type { Attempt, Mission, PracticeRecord, Profile, Region, StudentProgress } from "@/lib/types";
@@ -270,8 +271,15 @@ export function StudyApp() {
       explanation: currentMission.explanation,
     })), 1));
     setMissionSubmitted(true);
-    // Hoàn thành nhiệm vụ ( trả lời đúng ) cũng tự ghi nhận xong bài.
-    if (correct) applyProgress((current) => completeLesson(current, selectedLessonId));
+    // Xong bài cần đủ hai vế: đọc tới cuối VÀ làm xong nhiệm vụ.
+    // Vế nhiệm vụ chốt ở đây; nếu vế đọc đã có thì hoàn thành luôn.
+    if (correct) {
+      const readOk = progress.completedLessons.includes(selectedLessonId) || progress.readLessons.includes(selectedLessonId);
+      applyProgress((current) => {
+        const marked = markMissionDone(current, selectedLessonId);
+        return readOk ? completeLesson(marked, selectedLessonId) : marked;
+      });
+    }
   }
 
   function finishPractice(records: PracticeRecord[], focus: PracticeRequest["focus"]) {
@@ -459,9 +467,19 @@ export function StudyApp() {
                 else setMissionChoice(index);
               }}
               onSubmitMission={submitMission}
-              onCompleteLesson={() => {
-                const unlocked = applyProgress((current) => completeLesson(current, selectedLessonId));
-                if (!unlocked) notify("Con dấu mới đã được thêm vào hành trình.");
+              onReadToEnd={(id) => {
+                // Vế đọc chốt ở đây; hoàn thành khi vế nhiệm vụ cũng đã có
+                // ( bài không có nhiệm vụ thì vế này tự đủ ).
+                const missionOk = progress.completedLessons.includes(id)
+                  || !missionByLesson.has(id)
+                  || progress.missionsDone.includes(id);
+                const unlocked = applyProgress((current) => {
+                  const marked = markLessonRead(current, id);
+                  return missionOk ? completeLesson(marked, id) : marked;
+                });
+                if (missionOk && !progress.completedLessons.includes(id) && !unlocked) {
+                  notify("Con dấu mới đã được thêm vào hành trình.");
+                }
               }}
               onNote={(value) => setProgress((current) => updateNote(current, selectedLessonId, value))}
               onAddHighlight={(text) => setProgress((current) => updateHighlights(current, selectedLessonId, [...(current.highlights[selectedLessonId] ?? []), text]))}

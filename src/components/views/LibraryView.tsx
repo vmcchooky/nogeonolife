@@ -27,7 +27,7 @@ type Props = {
   onLessonMode: (mode: LessonMode) => void;
   onChooseMission: (index: number) => void;
   onSubmitMission: () => void;
-  onCompleteLesson: () => void;
+  onReadToEnd: (lessonId: number) => void;
   onNote: (value: string) => void;
   onAddHighlight: (text: string) => void;
   onRemoveHighlight: (text: string) => void;
@@ -46,16 +46,16 @@ export function LibraryView(props: Props) {
   const [indexOpen, setIndexOpen] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
   const firedRef = useRef<number | null>(null);
-  const completeRef = useRef(props.onCompleteLesson);
+  const completeRef = useRef(props.onReadToEnd);
 
   const lesson = lessonById.get(selectedLessonId) ?? lessons[0];
   const done = progress.completedLessons.includes(lesson.id);
 
   useEffect(() => {
-    completeRef.current = props.onCompleteLesson;
+    completeRef.current = props.onReadToEnd;
   });
 
-  // Hoàn thành tự ghi nhận: đọc tới cuối trang ( chân trang đọc chạm
+  // Vế đọc của điều kiện hoàn thành: đọc tới cuối trang ( chân trang
   // vào khung nhìn ) là xong bài — không còn nút bấm tay. Phụ lục
   // ( id 0 ) là tài liệu tra cứu nên không tính.
   useEffect(() => {
@@ -65,7 +65,7 @@ export function LibraryView(props: Props) {
     const io = new IntersectionObserver((entries) => {
       if (entries.some((entry) => entry.isIntersecting) && firedRef.current !== lesson.id) {
         firedRef.current = lesson.id;
-        completeRef.current();
+        completeRef.current(lesson.id);
       }
     }, { threshold: 0.1 });
     io.observe(el);
