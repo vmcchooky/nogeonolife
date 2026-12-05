@@ -380,7 +380,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px;
-  font-size: var(--fs-micro);
+  font-size: var(--fs-small);
   letter-spacing: .02em;
   color: rgba(255, 255, 255, .62);
 }
@@ -418,14 +418,12 @@
   100% { box-shadow: 0 0 0 0 rgba(22, 22, 28, 0); }
 }
 
+/* Chỉ còn một khung viền quanh bản đồ: khung của chính bản đồ
+   (.atlas2__frame). Lớp bọc hero trong suốt, không nền, không viền,
+   không đệm — trước đây hai khung bo góc lồng nhau nhìn rối. */
 .hero__atlas {
   position: relative;
   z-index: 2;
-  padding: 12px 12px 8px;
-  border-radius: var(--radius-xl);
-  background: rgba(255, 255, 255, .06);
-  border: 1px solid rgba(255, 255, 255, .14);
-  backdrop-filter: blur(6px);
   animation: atlas-in .8s cubic-bezier(.22, 1, .36, 1) .18s both;
 }
 
