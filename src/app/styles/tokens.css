@@ -293,7 +293,11 @@ html {
 body {
   margin: 0;
   min-width: 320px;
+  /* dvh thay vh: trên Chrome Android, 100vh cao hơn vùng nhìn thấy
+     đúng bằng thanh địa chỉ — thân trang thò xuống dưới các màn hình
+     phủ kín (màn hình chào) thành một dải sáng thừa ở đáy. */
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);

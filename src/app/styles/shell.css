@@ -6,6 +6,7 @@
   display: grid;
   grid-template-columns: 268px minmax(0, 1fr);
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .main {
@@ -44,6 +45,7 @@
   flex-direction: column;
   gap: 24px;
   height: 100vh;
+  height: 100dvh;
   padding: 26px 20px 22px;
   background: var(--forest);
   color: #D8DEE9;
@@ -762,6 +764,7 @@
   justify-content: center;
   gap: 14px;
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--forest);
   color: var(--ink-invert);
 }
