@@ -303,6 +303,19 @@ export function StudyApp() {
      the cloud check runs in the background and merges in when it lands */
   useEffect(() => {
     let cancelled = false;
+    /* Màn hình chào (boost) chỉ hiện khi cloud bật + chưa đăng nhập +
+       chưa bấm dùng thử. Hai điều đầu được ghi nhớ từ lần mở trước
+       (ngnl-cloud / ngnl-session): nếu lần này nhiều khả năng màn hình
+       chào sẽ hiện, giữ nguyên màn hình chờ tới khi kiểm tra xong —
+       không để lóe trang đang học dở rồi mới bị che. Có chốt an toàn
+       2,5 giây: mạng treo thì app vẫn mở từ bản local. */
+    let holdForAuth = false;
+    try {
+      holdForAuth = localStorage.getItem("ngnl-cloud") !== "0"
+        && localStorage.getItem("ngnl-session") !== "1"
+        && sessionStorage.getItem("ngnl-boost-skip") !== "1";
+    } catch { /* storage bị chặn: coi như lần mở đầu */ }
+    let failsafe: number | undefined;
     async function hydrate() {
       let local = emptyProgress();
       try {
@@ -318,12 +331,17 @@ export function StudyApp() {
         setSelectedLessonId(firstOpen.id);
         setSelectedRegionId(regionByLesson.get(firstOpen.id)?.id ?? regions[0].id);
       }
-      setReady(true);
+      if (!holdForAuth) setReady(true);
+      else failsafe = window.setTimeout(() => { if (!cancelled) setReady(true); }, 2500);
 
       try {
         const response = await fetch("/api/auth/me", { cache: "no-store" });
         const auth = await response.json();
         if (cancelled) return;
+        try {
+          localStorage.setItem("ngnl-cloud", auth.configured ? "1" : "0");
+          localStorage.setItem("ngnl-session", auth.profile ? "1" : "0");
+        } catch { /* ignore */ }
         setCloudConfigured(Boolean(auth.configured));
         if (auth.profile) {
           setProfile(auth.profile as Profile);
@@ -343,9 +361,10 @@ export function StudyApp() {
           setShowBoost(true);
         }
       } catch { /* offline: the local copy is the source of truth */ }
+      if (!cancelled) setReady(true);
     }
     void hydrate();
-    return () => { cancelled = true; };
+    return () => { cancelled = true; if (failsafe) window.clearTimeout(failsafe); };
   }, []);
 
   /* persist: one debounced writer for both guests (localStorage) and
@@ -520,11 +539,16 @@ export function StudyApp() {
       }
     } catch { setSyncError(true); }
     setProfile(nextProfile);
+    try {
+      localStorage.setItem("ngnl-cloud", "1");
+      localStorage.setItem("ngnl-session", "1");
+    } catch { /* ignore */ }
     notify(`Chào mừng, ${nextProfile.displayName}!`);
   }
 
   async function logOut() {
     await fetch("/api/auth/logout", { method: "POST" }).catch(() => undefined);
+    try { localStorage.setItem("ngnl-session", "0"); } catch { /* ignore */ }
     setProfile(null);
     if (cloudConfigured) {
       sessionStorage.removeItem("ngnl-boost-skip");
