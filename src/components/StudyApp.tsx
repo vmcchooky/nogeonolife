@@ -5,12 +5,12 @@ import { Icon, type IconName } from "@/components/Icon";
 import LogoMark from "@/components/LogoMark";
 import { StatusGlyph } from "@/components/StatusGlyph";
 import { AuthDialog } from "@/components/AuthDialog";
-import { AccuracyGauge } from "@/components/AccuracyGauge";
 import { HomeView } from "@/components/views/HomeView";
 import { JourneyView } from "@/components/views/JourneyView";
 import { LibraryView } from "@/components/views/LibraryView";
 import { PracticeView, type PracticeRequest } from "@/components/views/PracticeView";
 import { ProfileView } from "@/components/views/ProfileView";
+import { AboutView } from "@/components/views/AboutView";
 import { lessonById, lessons, regionById, regionByLesson, regions } from "@/lib/content";
 import { missionByLesson } from "@/lib/missions";
 import {
@@ -21,7 +21,7 @@ import {
 } from "@/lib/progress";
 import type { Attempt, Mission, PracticeRecord, Profile, Region, StudentProgress } from "@/lib/types";
 
-type Page = "home" | "journey" | "library" | "practice" | "profile";
+type Page = "home" | "journey" | "library" | "practice" | "profile" | "about";
 type LibraryTab = "lessons" | "formulas";
 type LessonMode = "read" | "mission";
 
@@ -38,6 +38,7 @@ const pageCopy: Record<Page, { eyebrow: string; title: string }> = {
   library: { eyebrow: "Tủ sách Địa lí", title: "Bài học & công thức" },
   practice: { eyebrow: "Thực địa & luyện tập", title: "Phòng luyện" },
   profile: { eyebrow: "Hồ sơ cá nhân", title: "Dấu mốc của bạn" },
+  about: { eyebrow: "Giới thiệu", title: "Về Nogeonolife" },
 };
 
 function makeAttempt(values: Omit<Attempt, "id" | "date">): Attempt {
@@ -267,7 +268,7 @@ export function StudyApp() {
   useEffect(() => {
     const applyHash = () => {
       const hash = window.location.hash.replace("#", "");
-      if (hash === "home" || hash === "journey" || hash === "library" || hash === "practice" || hash === "profile") {
+      if (hash === "home" || hash === "journey" || hash === "library" || hash === "practice" || hash === "profile" || hash === "about") {
         setPage(hash);
       }
     };
@@ -406,7 +407,7 @@ export function StudyApp() {
   function submitMission() {
     if (!currentMission || missionChoice == null || missionSubmitted) return;
     const correct = missionChoice === currentMission.answer;
-    notify(correct ? "+6 điểm khám phá cho nhiệm vụ chính xác." : "Đã lưu lượt này. Thử lại để cải thiện điểm.");
+    notify(correct ? "+6 điểm khám phá cho nhiệm vụ chính xác." : "Đã lưu lượt này.");
     applyProgress((current) => logActivity(recordAttempt(current, makeAttempt({
       kind: "mission",
       lessonId: selectedLessonId,
@@ -552,15 +553,9 @@ export function StudyApp() {
       <main className="main">
         <header className="topbar">
           <div className="topbar__crumb">
-            {page === "practice" ? (
-              <AccuracyGauge value={practiceAccuracy} />
-            ) : (
-              <>
-                <span>NOGEONOLIFE</span>
-                <Icon name="chevron-right" size={12} />
-                <b>{pageInfo.title}</b>
-              </>
-            )}
+            <span>NOGEONOLIFE</span>
+            <Icon name="chevron-right" size={12} />
+            <b>{pageInfo.title}</b>
           </div>
           <div className="topbar__actions">
             <span className="xp-pill"><Icon name="star" size={13} filled /> <b>{stats.xp}</b> XP</span>
@@ -647,6 +642,14 @@ export function StudyApp() {
             <PracticeView
               key={practiceRequest?.nonce ?? "practice"}
               request={practiceRequest}
+              stats={{
+                accuracy: practiceAccuracy,
+                correctAnswers: progress.attempts.reduce((sum, attempt) => sum + attempt.correct, 0),
+                totalAnswers: practiceTotal,
+                completedPercent,
+                completedLessons: progress.completedLessons.length,
+                totalLessons: lessons.length,
+              }}
               onFinish={finishPractice}
               onGoHome={() => navigate("home")}
               onOpenLesson={(id) => goToLesson(id)}
@@ -660,8 +663,11 @@ export function StudyApp() {
               profile={profile}
               onLogin={() => setAuthOpen(true)}
               onLogout={logOut}
+              onAbout={() => navigate("about")}
             />
           )}
+
+          {page === "about" && <AboutView onBack={() => navigate("profile")} />}
         </div>
 
         <footer className="page-footer">

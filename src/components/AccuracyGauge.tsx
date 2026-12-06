@@ -8,7 +8,7 @@ import { useEffect, useId, useRef } from "react";
  * ngập nước và sẫm ở phần khô. Vẽ bằng SVG + rAF cập nhật trực tiếp DOM
  * (không qua state React); tôn trọng prefers-reduced-motion.
  */
-export function AccuracyGauge({ value }: { value: number }) {
+export function AccuracyGauge({ value, size = 40 }: { value: number; size?: number }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const frontRef = useRef<SVGPathElement>(null);
   const backRef = useRef<SVGPathElement>(null);
@@ -85,7 +85,7 @@ export function AccuracyGauge({ value }: { value: number }) {
   }, []);
 
   return (
-    <span className="accuracy-gauge" role="img" aria-label={`Độ chính xác ${value} phần trăm`}>
+    <span className="accuracy-gauge" style={{ width: size, height: size }} role="img" aria-label={`Độ chính xác ${value} phần trăm`}>
       <svg viewBox="0 0 220 220" aria-hidden="true">
         <defs>
           <linearGradient id={`${uid}-ocean`} x1="0%" y1="0%" x2="0%" y2="100%">

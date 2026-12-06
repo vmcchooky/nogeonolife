@@ -19,47 +19,47 @@
 *::after { box-sizing: border-box; }
 
 :root {
-  --paper: #EDF1FB;
-  --paper-2: #E2E8F5;
+  --paper: #F3F8FD;
+  --paper-2: #E0ECF9;
   --surface: #FFFFFF;
-  --surface-2: #F2F5FB;
-  --ink: #1C1F26;
-  --ink-2: #454F5E;
-  --muted: #5C6879;
+  --surface-2: #EAF3FC;
+  --ink: #1D2E47;
+  --ink-2: #3A5578;
+  --muted: #58708F;
   /* Faint carries real text (labels, meta) at 6.5-11.5px across 60+
      places, so it must clear 4.5:1 on the worst ground it sits on
      (paper-2): #5B6774 measures 4.7 there, 5.1 on paper, 5.8 on white.
      The previous #707B8C measured 3.5-4.3 and failed everywhere. */
-  --faint: #5B6774;
+  --faint: #56708F;
   /* Marks that sit on a LIGHT ground (current quiz segment, completed
      pin ring, legend dot): silver --lime is 1.3-1.5:1 there and
      vanishes, so these take a dark slate instead. On black grounds the
      silver --lime stays the mark colour. In dark theme this token is
      the light silver, where it already works. */
-  --accent-ground: #3A4353;
-  --line: #D8DEE9;
-  --line-strong: #6B7A90;
-  --forest: #16161C;
-  --forest-deep: #0E0E12;
-  --forest-mid: #2A2A33;
-  --forest-soft: #E4E9F2;
+  --accent-ground: #355982;
+  --line: #CFE0F1;
+  --line-strong: #6E93B8;
+  --forest: #223A5E;
+  --forest-deep: #182A46;
+  --forest-mid: #355982;
+  --forest-soft: #D0E1F2;
   /* Atlas pin progress ring: filled arc vs. remaining track. Semantic
      tokens so a future state (locked, mastery tier) recolours the ring
      here instead of in the component sheet. */
   --pin-fill: var(--forest);
-  --pin-track: #D5DAE1;
-  --lime: #C9CED6;
-  --lime-soft: #E9EDF3;
-  --lime-ink: #1C1F26;
+  --pin-track: #CBDCF0;
+  --lime: #9FC0E3;
+  --lime-soft: #E3EEF9;
+  --lime-ink: #223A5E;
   --gold: #B8862F;
   --gold-ink: #6B4E12;
   --gold-soft: #F4E9D0;
-  --sage: #97A1B4;
+  --sage: #7E97B0;
   --coral: #9F1239;
   --coral-soft: #FBDFE3;
-  --shadow-sm: 0 2px 10px rgba(17, 20, 28, .05);
-  --shadow: 0 26px 60px -40px rgba(17, 20, 28, .38);
-  --shadow-lift: 0 20px 40px -28px rgba(17, 20, 28, .3);
+  --shadow-sm: 0 2px 10px rgba(24, 42, 70, .05);
+  --shadow: 0 26px 60px -40px rgba(24, 42, 70, .38);
+  --shadow-lift: 0 20px 40px -28px rgba(24, 42, 70, .3);
   /* Radius scale. --radius (22) and --radius-lg (32) predate the scale and
      keep their values; every literal radius in the component sheets now
      resolves to one of these steps. */
@@ -87,23 +87,23 @@
   --fs-display: 26px;
   /* Light text on dark surfaces (hero, rail, dark cards) — one token
      instead of the #F4F6F9 / #FFFFFF / #F2F4F8 literals it replaces. */
-  --ink-invert: #F4F6F9;
+  --ink-invert: #F3F8FD;
   /* "Done" green ink for small status text; the dark value is the bright
      success green, so done pills/tags need no per-theme override. */
-  --done-ink: #14532D;
+  --done-ink: #2F5B8F;
   /* Atlas land states: unexplored land sits pale under fog, the base
      tone is the atlas's standard land, and a completed region's land is
      the brightest silver. Strokes follow the same ladder. */
-  --land-locked-a: #E2E6EC;
-  --land-locked-b: #CBD2DC;
-  --land-base-a: #E4E7EC;
-  --land-base-b: #C6CCD4;
-  --land-lit-a: #FBFCFD;
-  --land-lit-b: #E6EBF1;
-  --land-stroke-locked: #B4BCC7;
-  --land-stroke-base: #9AA1AD;
-  --land-stroke-lit: #6E7787;
-  --atlas-vignette: #B9C2CE;
+  --land-locked-a: #C9DCEF;
+  --land-locked-b: #A9C4E2;
+  --land-base-a: #DCE9F7;
+  --land-base-b: #BCD4EE;
+  --land-lit-a: #FFFFFF;
+  --land-lit-b: #E8F2FC;
+  --land-stroke-locked: #9DBBDB;
+  --land-stroke-base: #7FA3C8;
+  --land-stroke-lit: #4D79A8;
+  --atlas-vignette: #A9C4E2;
   --sans: var(--font-sn), "SN Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Display headings are Fraunces; the --serif name stays so component
      sheets need no churn. Body/UI text stays SN Pro via --sans. */
@@ -115,24 +115,24 @@
      dùng trên nền giấy; --atlas-glow là quầng sáng mềm phía sau vùng đã mở. */
   /* Thang trắng–đen–xám (bộ MoonStorm): khung, nhãn và pin của atlas dùng
      token riêng để không lệ thuộc palette của theme nền. */
-  --atlas-water: #E4E9F2;
+  --atlas-water: #DCEAF7;
   --atlas-land: #FFFFFF;
   /* Đất chưa mở phải tối hơn mặt nước rõ rệt, nếu không cả bản đồ thành một
      mảng nhạt và "vùng sáng lên" không còn tương phản để đọc. */
-  --atlas-land-locked: #C6CEDA;
-  --atlas-coast: #8A94A3;
-  --atlas-grid: #CCD4DE;
-  --atlas-equator: #7C8593;
-  --atlas-accent: #1C1F26;
+  --atlas-land-locked: #B9CFE8;
+  --atlas-coast: #7FA3C8;
+  --atlas-grid: #C3D8EE;
+  --atlas-equator: #6E93B8;
+  --atlas-accent: #223A5E;
   --atlas-on-accent: #FFFFFF;
   --atlas-frame: #FFFFFF;
-  --atlas-frame-line: #D8DEE9;
-  --atlas-ink: #1C1F26;
-  --atlas-muted: #5C6879;
-  --atlas-glow: #B9C4D4;
+  --atlas-frame-line: #CFE0F1;
+  --atlas-ink: #1D2E47;
+  --atlas-muted: #58708F;
+  --atlas-glow: #9FC0E3;
   --atlas-glow-strength: .55;
-  --atlas-route: #1C1F26;
-  --atlas-route-pending: #C3CBDA;
+  --atlas-route: #223A5E;
+  --atlas-route-pending: #B9CFE8;
 }
 
 /* ==========================================================================
@@ -143,66 +143,66 @@
    ========================================================================== */
 [data-theme="dark"] {
   color-scheme: dark;
-  --paper: #0B0D14;
-  --paper-2: #0E1119;
-  --surface: #12151F;
-  --surface-2: #171B28;
-  --ink: #E8EBF4;
-  --ink-2: #B9C2D2;
-  --muted: #97A1B4;
-  --faint: #7C8698;
-  --line: rgba(148, 163, 184, .2);
-  --line-strong: #5B6B82;
-  --forest-soft: #1E2432;
+  --paper: #0A1322;
+  --paper-2: #0D1830;
+  --surface: #12203A;
+  --surface-2: #182A4A;
+  --ink: #EAF2FC;
+  --ink-2: #BDD2EA;
+  --muted: #97AECD;
+  --faint: #7E97B5;
+  --line: rgba(159, 192, 227, .2);
+  --line-strong: #54749C;
+  --forest-soft: #1B2C49;
   --pin-fill: var(--lime);
   --pin-track: var(--line);
-  --lime: #E8EBF4;
-  --lime-soft: #1E2432;
-  --lime-ink: #E8EBF4;
+  --lime: #D0E1F2;
+  --lime-soft: #1B2C49;
+  --lime-ink: #EAF2FC;
   --gold: #FFD484;
   --gold-ink: #FFD484;
   --gold-soft: #33260A;
   --coral: #FF9DB1;
   --coral-soft: #3A1220;
-  --accent-ground: #E8EBF4;
-  --done-ink: #7EE2A8;
+  --accent-ground: #D0E1F2;
+  --done-ink: #9FC0E3;
   /* Atlas at night: unexplored land nearly vanishes into the dark
      ocean, unclaimed land is mid slate, completed land shines silver. */
-  --land-locked-a: #272D39;
-  --land-locked-b: #21252E;
-  --land-base-a: #414959;
-  --land-base-b: #323844;
-  --land-lit-a: #B9C0CB;
-  --land-lit-b: #8B94A1;
-  --land-stroke-locked: #363E4C;
-  --land-stroke-base: #525B6B;
-  --land-stroke-lit: #AEB6C2;
+  --land-locked-a: #1B2C49;
+  --land-locked-b: #16233C;
+  --land-base-a: #33507A;
+  --land-base-b: #2A4266;
+  --land-lit-a: #9FC0E3;
+  --land-lit-b: #7FA8D0;
+  --land-stroke-locked: #2A4266;
+  --land-stroke-base: #4D79A8;
+  --land-stroke-lit: #9FC0E3;
   --atlas-vignette: #000000;
   --shadow-sm: 0 2px 10px rgba(0, 0, 0, .35);
   --shadow: 0 26px 60px -40px rgba(0, 0, 0, .8);
   --shadow-lift: 0 20px 40px -28px rgba(0, 0, 0, .65);
   /* Bản đồ ban đêm: nền biển tối hơn mặt giấy, đất sáng hơn nền để vẫn đọc
      được hình khối lục địa; quầng sáng chuyển sang mực sáng. */
-  --atlas-water: #06070B;
+  --atlas-water: #081020;
   /* Ban đêm, đất chưa mở gần như chìm vào nền; đất đã mở phải sáng hơn hẳn
      (tỉ lệ ~2,6:1) nếu không "vùng sáng lên" chỉ còn là chuyện kể. */
-  --atlas-land: #454F61;
+  --atlas-land: #2A4266;
   /* Đất chưa mở phải còn đọc được hình lục địa trên nền biển #06070B:
      #101319 cũ gần như trùng màu biển, châu Phi biến mất ở 320px. */
-  --atlas-land-locked: #1E242E;
-  --atlas-coast: #525B6B;
-  --atlas-grid: #1B2028;
-  --atlas-equator: #39424F;
-  --atlas-accent: #E8EBF4;
-  --atlas-on-accent: #12151F;
-  --atlas-frame: #12151F;
-  --atlas-frame-line: rgba(148, 163, 184, .22);
-  --atlas-ink: #E8EBF4;
-  --atlas-muted: #97A1B4;
-  --atlas-glow: #E8EBF4;
+  --atlas-land-locked: #16263F;
+  --atlas-coast: #3D5A80;
+  --atlas-grid: #16263C;
+  --atlas-equator: #33507A;
+  --atlas-accent: #D0E1F2;
+  --atlas-on-accent: #12203A;
+  --atlas-frame: #101E33;
+  --atlas-frame-line: rgba(159, 192, 227, .22);
+  --atlas-ink: #EAF2FC;
+  --atlas-muted: #97AECD;
+  --atlas-glow: #6E9ECC;
   --atlas-glow-strength: .5;
-  --atlas-route: #E8EBF4;
-  --atlas-route-pending: #333B4A;
+  --atlas-route: #D0E1F2;
+  --atlas-route-pending: #2A4266;
 }
 
 /* --forest is a near-black; where components use it as small text or an
@@ -218,33 +218,44 @@
   .route-stop__dot.is-done,
   .rich li::marker,
   .rich a,
-  .option.is-correct > svg,
   .formula-link.is-active > span,
-  .practice-mode__icon,
   .true-false__choice:hover:not(:disabled),
   .true-false__row.is-correct .true-false__truth,
   .achievement-tile__date b,
   .auth-switch button,
   .mobile-nav button.is-active,
   .theme-toggle:hover
-) { color: #B9C2D2; }
+) { color: #BDD2EA; }
 
-[data-theme="dark"] .profile-mini .avatar { background: var(--surface-2); color: #B9C2D2; }
+[data-theme="dark"] .profile-mini .avatar { background: var(--surface-2); color: #BDD2EA; }
 
 /* The result stamp prints in paper white at night. */
 [data-theme="dark"] .result-stamp {
-  border-color: rgba(232, 235, 244, .45);
+  border-color: rgba(208, 225, 242, .45);
   color: var(--lime);
 }
 
-[data-theme="dark"] .result-stamp::before { border-color: rgba(232, 235, 244, .35); }
+[data-theme="dark"] .result-stamp::before { border-color: rgba(208, 225, 242, .35); }
 
-[data-theme="dark"] .feedback.is-correct { border-color: rgba(126, 226, 168, .4); }
-[data-theme="dark"] .feedback.is-wrong { border-color: rgba(255, 157, 177, .4); }
-[data-theme="dark"] .option.is-correct { border-color: rgba(126, 226, 168, .45); }
-[data-theme="dark"] .option.is-wrong { border-color: rgba(255, 157, 177, .45); }
-[data-theme="dark"] .true-false__row.is-correct { border-color: rgba(126, 226, 168, .4); }
-[data-theme="dark"] .true-false__row.is-wrong { border-color: rgba(255, 157, 177, .4); }
+[data-theme="dark"] .feedback.is-correct { border-color: rgba(208, 225, 242, .5); }
+[data-theme="dark"] .feedback.is-wrong { border-color: rgba(208, 225, 242, .3); }
+[data-theme="dark"] .option.is-correct { border-color: rgba(208, 225, 242, .55); }
+[data-theme="dark"] .option.is-wrong { border-color: rgba(208, 225, 242, .3); }
+[data-theme="dark"] .true-false__row.is-correct { border-color: rgba(208, 225, 242, .5); }
+[data-theme="dark"] .true-false__row.is-wrong { border-color: rgba(208, 225, 242, .3); }
+
+/* Đáp án đang chọn ở nền tối đảo ngược lại: nền trắng, chữ đen. */
+[data-theme="dark"] .option.is-selected {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--forest-deep);
+}
+
+[data-theme="dark"] .option.is-selected .option__letter {
+  background: rgba(14, 14, 18, .08);
+  border-color: transparent;
+  color: var(--forest-deep);
+}
 [data-theme="dark"] .review-row.is-correct { border-color: rgba(126, 226, 168, .32); }
 [data-theme="dark"] .review-row.is-wrong { border-color: rgba(255, 157, 177, .32); }
 

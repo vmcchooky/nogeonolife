@@ -12,6 +12,7 @@ type Props = {
   profile: Profile | null;
   onLogin: () => void;
   onLogout: () => void;
+  onAbout: () => void;
 };
 
 function formatDate(value: string) {
@@ -26,7 +27,7 @@ function dateParts(value: string) {
   };
 }
 
-export function ProfileView({ progress, stats, profile, onLogin, onLogout }: Props) {
+export function ProfileView({ progress, stats, profile, onLogin, onLogout, onAbout }: Props) {
   const achievements = achievementStatus(progress);
   const unlockedCount = achievements.filter((item) => item.unlocked).length;
   const recent = progress.attempts.slice(0, 6);
@@ -107,10 +108,10 @@ export function ProfileView({ progress, stats, profile, onLogin, onLogout }: Pro
 
           <section className="card snapshot-card">
             <div className="snapshot-card__rows">
-              <div><Icon name="pin" size={14} /><span>Bài đã ghi dấu</span><b>{progress.completedLessons.length}/21</b></div>
-              <div><Icon name="compass" size={14} /><span>Vùng hoàn thành</span><b>{stats.completedRegions}/8</b></div>
-              <div><Icon name="target" size={14} /><span>Độ chính xác</span><b>{stats.accuracy}%</b></div>
-              <div><Icon name="notebook" size={14} /><span>Ghi chú</span><b>{Object.values(progress.notes).filter(Boolean).length}</b></div>
+              <div><Icon name="pin" size={20} /><span>Bài đã ghi dấu</span><b>{progress.completedLessons.length}/21</b></div>
+              <div><Icon name="compass" size={20} /><span>Vùng hoàn thành</span><b>{stats.completedRegions}/8</b></div>
+              <div><Icon name="target" size={20} /><span>Độ chính xác</span><b>{stats.accuracy}%</b></div>
+              <div><Icon name="notebook" size={20} /><span>Ghi chú</span><b>{Object.values(progress.notes).filter(Boolean).length}</b></div>
             </div>
           </section>
         </div>
@@ -143,6 +144,15 @@ export function ProfileView({ progress, stats, profile, onLogin, onLogout }: Pro
           </div>
         )}
       </section>
+
+      <button className="about-link" type="button" onClick={onAbout}>
+        <span className="about-link__icon"><Icon name="compass" size={19} /></span>
+        <span className="about-link__copy">
+          <b>Về Nogeonolife</b>
+          <small>Câu chuyện và những người thực hiện</small>
+        </span>
+        <Icon name="arrow-right" size={16} />
+      </button>
     </div>
   );
 }

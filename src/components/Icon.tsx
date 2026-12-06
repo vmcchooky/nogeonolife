@@ -27,6 +27,7 @@ export type IconName =
   | "notebook"
   | "search"
   | "rotate"
+  | "face-x"
   | "sparkles"
   | "award"
   | "calendar"
@@ -130,6 +131,13 @@ const shapes: Record<IconName, ReactNode> = {
     <>
       <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
       <path d="M3 3v5h5" />
+    </>
+  ),
+  "face-x": (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M7.9 8.9l2.2 2.2M10.1 8.9l-2.2 2.2M13.9 8.9l2.2 2.2M16.1 8.9l-2.2 2.2" />
+      <path d="M8.6 14.4c1 1.2 2.1 1.8 3.4 1.8s2.4-.6 3.4-1.8" />
     </>
   ),
   sparkles: (
