@@ -342,7 +342,7 @@ body { font-size: var(--fs-body); }
 
 .regions-summary { grid-template-columns: 1fr; gap: 12px; padding: 16px 18px; }
 
-.regions-summary .text-link { justify-self: start; }
+.regions-summary .text-link { justify-self: center; }
 
 .map-stage { padding: 12px 12px 10px; }
 

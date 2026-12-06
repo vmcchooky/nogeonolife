@@ -98,9 +98,9 @@ export function HomeView({ progress, stats, nextLesson, onContinue, onOpenJourne
           </button>
         </section>
 
-        <section className="regions-summary" aria-label="Tiến độ tám chặng">
+        <section className="regions-summary" aria-label="Tiến độ các chặng">
           <div className="regions-summary__copy">
-            <span>Tám chặng khám phá</span>
+            <span>Chặng khám phá</span>
             <b>{stats.completedRegions}/{stats.totalRegions} chặng hoàn thành</b>
           </div>
           <span className="meter meter--thin"><i style={{ width: `${percent(stats.completedRegions, stats.totalRegions)}%` }} /></span>
