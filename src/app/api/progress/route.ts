@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { allowRequest } from "@/lib/rate-limit";
 import { createSupabaseServerClient, isCloudConfigured } from "@/lib/supabase/server";
 import { emptyProgress } from "@/lib/progress";
 import type { StudentProgress } from "@/lib/types";
@@ -33,6 +34,11 @@ export async function PUT(request: Request) {
   if (!supabase) return NextResponse.json({ error: "Tài khoản trực tuyến chưa được cấu hình." }, { status: 503 });
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Hãy đăng nhập để đồng bộ tiến độ." }, { status: 401 });
+  /* Tối đa 60 lần đồng bộ mỗi phút cho một tài khoản — app thật debounce
+     700 ms nên không bao giờ chạm ngưỡng này; chỉ bot mới chạm. */
+  if (!(await allowRequest("progress", user.id, 60, "1 m"))) {
+    return NextResponse.json({ error: "Đồng bộ quá nhanh. Hãy thử lại sau giây lát." }, { status: 429 });
+  }
   let body: { progress?: unknown };
   try { body = await request.json(); } catch { return NextResponse.json({ error: "Dữ liệu tiến độ chưa hợp lệ." }, { status: 400 }); }
   if (!validProgress(body.progress)) return NextResponse.json({ error: "Dữ liệu tiến độ chưa hợp lệ." }, { status: 400 });
