@@ -116,7 +116,7 @@
   border-radius: var(--radius-md);
   background: var(--lime);
   box-shadow: 0 10px 24px -16px rgba(0, 0, 0, .8);
-  transition: transform .38s var(--ease-glide), height .38s var(--ease-glide), opacity .2s ease;
+  transition: transform .38s var(--ease-glide), height .38s var(--ease-glide), opacity .2s var(--ease-glide);
   pointer-events: none;
 }
 
@@ -132,7 +132,7 @@
   font-size: var(--fs-body);
   font-weight: 500;
   color: rgba(255, 255, 255, .86);
-  transition: background .18s ease, color .25s ease, transform .18s ease;
+  transition: background .18s var(--ease-glide), color .25s var(--ease-glide), transform .18s var(--ease-glide);
 }
 
 .side-link svg { transition: transform .3s var(--ease-spring); }
@@ -209,7 +209,7 @@
   text-align: left;
   color: var(--ink-invert);
   border: 1px solid transparent;
-  transition: background .18s ease, border-color .18s ease;
+  transition: background .18s var(--ease-glide), border-color .18s var(--ease-glide);
 }
 
 .profile-mini:hover {
@@ -375,7 +375,7 @@
   background: var(--surface);
   border: 1px solid var(--line);
   color: var(--ink-2);
-  transition: color .16s ease, border-color .16s ease;
+  transition: color .16s var(--ease-glide), border-color .16s var(--ease-glide);
 }
 
 .theme-toggle:hover { color: var(--forest); border-color: var(--line-strong); }
@@ -404,7 +404,7 @@
   font-weight: 600;
   letter-spacing: .005em;
   white-space: nowrap;
-  transition: transform .16s ease, background .18s ease, color .18s ease, box-shadow .18s ease, border-color .18s ease;
+  transition: transform .16s var(--ease-glide), background .18s var(--ease-glide), color .18s var(--ease-glide), box-shadow .18s var(--ease-glide), border-color .18s var(--ease-glide);
 }
 
 .button--forest {
@@ -498,7 +498,7 @@
   border-radius: var(--radius-sm);
   color: var(--muted);
   border: 1px solid transparent;
-  transition: background .16s ease, color .16s ease;
+  transition: background .16s var(--ease-glide), color .16s var(--ease-glide);
 }
 
 .icon-button:hover { background: var(--surface-2); color: var(--ink); }
@@ -514,7 +514,7 @@
   font-weight: 500;
   color: var(--muted);
   padding: 6px 2px;
-  transition: color .16s ease;
+  transition: color .16s var(--ease-glide);
 }
 
 .icon-text:hover { color: var(--forest); }
@@ -686,7 +686,7 @@
   opacity: 0;
   transform: translate(-50%, 14px);
   pointer-events: none;
-  transition: opacity .24s ease, transform .24s ease;
+  transition: opacity .24s var(--ease-glide), transform .24s var(--ease-glide);
 }
 
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
@@ -769,7 +769,7 @@
   color: var(--faint);
   border: 1px dashed currentColor;
   transform: rotate(-8deg);
-  transition: color .3s ease, transform .3s ease;
+  transition: color .3s var(--ease-glide), transform .3s var(--ease-glide);
 }
 
 .stamp--sm { width: 42px; height: 42px; }
@@ -836,7 +836,7 @@
   background: var(--surface-2);
   color: var(--faint);
   border: 1px solid var(--line);
-  transition: background .3s ease, color .3s ease;
+  transition: background .3s var(--ease-glide), color .3s var(--ease-glide);
 }
 
 .seal--sm { width: 38px; height: 38px; }

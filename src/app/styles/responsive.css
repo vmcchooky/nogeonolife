@@ -75,7 +75,7 @@
     grid-template-columns: repeat(5, 1fr);
     padding: 5px;
     border-radius: 22px;
-    transition: transform .38s var(--ease-glide), opacity .3s ease;
+    transition: transform .38s var(--ease-glide), opacity .3s var(--ease-glide);
     background: rgba(237, 241, 251, .8);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
@@ -105,7 +105,7 @@
       0 1px 2px rgba(15, 23, 42, .06),
       0 4px 12px rgba(15, 23, 42, .08),
       0 0 0 1px rgba(15, 23, 42, .04);
-    transition: transform .38s var(--ease-glide), width .38s var(--ease-glide), opacity .2s ease;
+    transition: transform .38s var(--ease-glide), width .38s var(--ease-glide), opacity .2s var(--ease-glide);
     pointer-events: none;
   }
 
@@ -118,7 +118,7 @@
 
 /* Tự ẩn chrome khi nhàn rỗi (class do StudyApp gắn): header trượt
    lên, đảo menu trượt xuống, cùng nhịp glide; chỉ ở dạng mobile. */
-.topbar { transition: transform .38s var(--ease-glide), opacity .3s ease; }
+.topbar { transition: transform .38s var(--ease-glide), opacity .3s var(--ease-glide); }
 
 .app.is-chrome-hidden .topbar {
     transform: translateY(-110%);
@@ -144,18 +144,18 @@
     font-size: var(--fs-micro);
     font-weight: 500;
     color: var(--muted);
-    transition: color .25s ease;
+    transition: color .25s var(--ease-glide);
   }
 
 .mobile-nav button svg {
     width: 19px;
     height: 19px;
-    transition: transform .3s var(--ease-spring), color .25s ease;
+    transition: transform .3s var(--ease-spring), color .25s var(--ease-glide);
   }
 
 .mobile-nav button .fill-part {
     fill: transparent;
-    transition: fill .25s ease;
+    transition: fill .25s var(--ease-glide);
   }
 
 .mobile-nav button.is-active {
