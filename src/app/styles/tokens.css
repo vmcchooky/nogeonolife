@@ -18,6 +18,15 @@
 *::before,
 *::after { box-sizing: border-box; }
 
+/* Touch polish: the browser's default tap flash paints a grey rectangle
+   over the whole box — round icon or not. It is off everywhere; press
+   feedback comes from the :active states instead. Manipulation also drops
+   the double-tap zoom delay on controls (the atlas frame keeps its own
+   touch-action: none, which wins by specificity). */
+* { -webkit-tap-highlight-color: transparent; }
+
+button, a, [role="button"], summary, input, select, textarea, label { touch-action: manipulation; }
+
 :root {
   --paper: #F3F8FD;
   --paper-2: #E0ECF9;
@@ -269,7 +278,10 @@
    outline button's hover wash must not lift it to mid-grey behind pale
    text. */
 [data-theme="dark"] :focus-visible { outline-color: var(--lime); }
+@media (hover: hover) and (pointer: fine) {
 [data-theme="dark"] .button--outline:hover { background: rgba(255, 255, 255, .08); }
+}
+
 [data-theme="dark"] .meter { background: var(--line); }
 
 html {

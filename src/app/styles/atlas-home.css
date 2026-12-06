@@ -125,9 +125,12 @@
 
 /* Pin đang chọn / đang rê phải nổi trên các pin kề, để nhãn của nó không
    bị chấm pin khác đè lên chữ. */
+@media (hover: hover) and (pointer: fine) {
 .pin2.is-active,
 .pin2:hover,
 .pin2:focus-visible { z-index: 6; }
+}
+
 
 .pin2__dot {
   display: grid;
@@ -169,8 +172,11 @@
   inset: -9px;
   border-style: dashed;
 }
+@media (hover: hover) and (pointer: fine) {
 
 .pin2:hover { transform: scale(1.06); }
+}
+
 
 .pin2:focus-visible { outline-offset: 4px; }
 
@@ -215,6 +221,7 @@
 }
 
 .pin2__label b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (hover: hover) and (pointer: fine) {
 
 .pin2:hover .pin2__label,
 .pin2:focus-visible .pin2__label,
@@ -222,6 +229,8 @@
   opacity: 1;
   transform: translate(0, -50%);
 }
+}
+
 
 /* Nhãn xổ sang phải; pin ở nửa phải lật sang trái để không tràn khung. Việc
    quyết định lật do JS tính theo khung nhìn hiện tại, nên vẫn đúng khi zoom. */
@@ -271,6 +280,7 @@
   border-bottom: 0;
   border-top: 1px solid var(--atlas-frame-line);
 }
+@media (hover: hover) and (pointer: fine) {
 
 .pin2.is-flip-y:hover .pin2__label,
 .pin2.is-flip-y:focus-visible .pin2__label,
@@ -278,6 +288,8 @@
 .pin2.is-flip-down:hover .pin2__label,
 .pin2.is-flip-down:focus-visible .pin2__label,
 .pin2.is-flip-down.is-active .pin2__label { transform: translate(-50%, 0); }
+}
+
 
 /* Pin nằm ngoài khung nhìn khi zoom: ẩn khỏi mắt và khỏi thứ tự tab. */
 .pin2.is-offscreen { visibility: hidden; pointer-events: none; }
@@ -468,12 +480,15 @@
   cursor: pointer;
   transition: transform .2s var(--ease-glide), box-shadow .2s var(--ease-glide), border-color .2s var(--ease-glide);
 }
+@media (hover: hover) and (pointer: fine) {
 
 .next-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-lift);
   border-color: var(--line-strong);
 }
+}
+
 
 .next-card__copy {
   display: flex;
@@ -707,8 +722,11 @@
   color: var(--ink-2);
   transition: background .16s var(--ease-glide), transform .16s var(--ease-glide);
 }
+@media (hover: hover) and (pointer: fine) {
 
 .region-row:hover { background: var(--surface-2); }
+}
+
 
 /* Hàng đang chọn: nền bạc sáng, chữ đen — cùng ngôn ngữ với pill
    điều hướng đang chọn ở rail. Nền đen cũ chìm hẳn vào nền thẻ tối. */
