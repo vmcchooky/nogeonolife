@@ -92,7 +92,7 @@
 .atlas2__reveal {
   transform-box: fill-box;
   transform-origin: center;
-  animation: atlas-reveal .95s cubic-bezier(.2, .78, .2, 1) both;
+  animation: atlas-reveal .95s var(--ease-glide) both;
 }
 
 @keyframes atlas-reveal {
@@ -119,7 +119,7 @@
   margin: -13px 0 0 -13px;
   border-radius: 50%;
   pointer-events: auto;
-  transition: transform .18s ease;
+  transition: transform .18s var(--ease-glide);
 }
 
 /* Pin đang chọn / đang rê phải nổi trên các pin kề, để nhãn của nó không
@@ -141,7 +141,7 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: .02em;
-  transition: background .2s ease, color .2s ease, border-color .2s ease;
+  transition: background .2s var(--ease-glide), color .2s var(--ease-glide), border-color .2s var(--ease-glide);
 }
 
 /* Vòng "sóng" chỉ chạy khi vùng vừa mở khoá — dừng sau một nhịp để bản đồ
@@ -195,7 +195,7 @@
   opacity: 0;
   transform: translate(-4px, -50%);
   pointer-events: none;
-  transition: opacity .16s ease, transform .16s ease;
+  transition: opacity .16s var(--ease-glide), transform .16s var(--ease-glide);
 }
 
 /* Mũi nhọn: hình vuông xoay 45°, hai cạnh hướng về phía pin. */
@@ -354,7 +354,7 @@
 }
 
 .hero__copy > * {
-  animation: rise-in .68s cubic-bezier(.22, 1, .36, 1) both;
+  animation: rise-in .68s var(--ease-glide) both;
 }
 
 .hero__copy > *:nth-child(1) { animation-delay: .05s; }
@@ -424,7 +424,7 @@
 .hero__atlas {
   position: relative;
   z-index: 2;
-  animation: atlas-in .8s cubic-bezier(.22, 1, .36, 1) .18s both;
+  animation: atlas-in .8s var(--ease-glide) .18s both;
 }
 
 /* -------------------------------------------------------------- home split -- */
@@ -465,7 +465,7 @@
   font: inherit;
   color: inherit;
   cursor: pointer;
-  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  transition: transform .2s var(--ease-glide), box-shadow .2s var(--ease-glide), border-color .2s var(--ease-glide);
 }
 
 .next-card:hover {
@@ -704,7 +704,7 @@
   border-radius: var(--radius-md);
   text-align: left;
   color: var(--ink-2);
-  transition: background .16s ease, transform .16s ease;
+  transition: background .16s var(--ease-glide), transform .16s var(--ease-glide);
 }
 
 .region-row:hover { background: var(--surface-2); }
