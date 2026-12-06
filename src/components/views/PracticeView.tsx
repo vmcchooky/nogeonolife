@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Icon, type IconName } from "@/components/Icon";
 import { RegionIcon } from "@/components/RegionIcon";
 import { regions } from "@/lib/content";
@@ -107,7 +107,11 @@ export function PracticeView({ request, stats, onFinish, onGoHome, onOpenLesson 
   }, []);
 
   const question = session?.[index];
-  const bankSize = regions.reduce((sum, region) => sum + regionQuestionCount(region.id), 0);
+  /* Ngân hàng câu hỏi không đổi trong một phiên — tính một lần. */
+  const bankSize = useMemo(
+    () => regions.reduce((sum, region) => sum + regionQuestionCount(region.id), 0),
+    [],
+  );
 
   function selectOption(id: string) {
     if (checked || !question) return;

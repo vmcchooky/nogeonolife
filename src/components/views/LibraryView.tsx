@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/Icon";
 import { appendix, formulas, lessonById, lessons, regions } from "@/lib/content";
@@ -407,15 +407,21 @@ export function LibraryView(props: Props) {
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  const visibleRegions = regions
-    .map((item) => ({
-      region: item,
-      lessons: item.lessonIds
-        .map((id) => lessonById.get(id))
-        .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry))
-        .filter((entry) => !query || `${entry.name} ${entry.title} ${entry.group}`.toLocaleLowerCase("vi").includes(query)),
-    }))
-    .filter((group) => group.lessons.length > 0);
+  /* Chỉ tính lại khi từ khóa tìm kiếm đổi — trước đây chạy lại (kèm
+     lowercase toàn bộ tên bài) theo mọi lần render của cả app. */
+  const visibleRegions = useMemo(
+    () =>
+      regions
+        .map((item) => ({
+          region: item,
+          lessons: item.lessonIds
+            .map((id) => lessonById.get(id))
+            .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry))
+            .filter((entry) => !query || `${entry.name} ${entry.title} ${entry.group}`.toLocaleLowerCase("vi").includes(query)),
+        }))
+        .filter((group) => group.lessons.length > 0),
+    [query],
+  );
 
   const visibleCount = visibleRegions.reduce((sum, group) => sum + group.lessons.length, 0);
   const flatIndex = lessons.findIndex((entry) => entry.id === lesson.id);

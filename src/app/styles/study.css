@@ -2869,7 +2869,9 @@
   color: var(--faint);
 }
 
-.page-footer span:last-child { font-family: var(--serif); font-size: var(--fs-micro); font-style: italic; }
+/* Bỏ italic ở dòng footer này: chỉ vì nó mà trình duyệt tải thêm cả
+   subset italic của Fraunces (~59 KB) trên mọi trang. */
+.page-footer span:last-child { font-family: var(--serif); font-size: var(--fs-micro); }
 
 /* --------------------------------------------------------------- about -- */
 

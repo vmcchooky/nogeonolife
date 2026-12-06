@@ -1,18 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { Icon, type IconName } from "@/components/Icon";
 import LogoMark from "@/components/LogoMark";
 import { StatusGlyph } from "@/components/StatusGlyph";
-import { AuthDialog } from "@/components/AuthDialog";
 import { BoostGate } from "@/components/BoostGate";
-import { signInWithGoogle } from "@/lib/supabase/client";
 import { HomeView } from "@/components/views/HomeView";
-import { JourneyView } from "@/components/views/JourneyView";
-import { LibraryView } from "@/components/views/LibraryView";
-import { PracticeView, type PracticeRequest } from "@/components/views/PracticeView";
-import { ProfileView } from "@/components/views/ProfileView";
-import { AboutView } from "@/components/views/AboutView";
+import type { PracticeRequest } from "@/components/views/PracticeView";
 import { lessonById, lessons, regionById, regionByLesson, regions } from "@/lib/content";
 import { missionByLesson } from "@/lib/missions";
 import {
@@ -22,6 +17,28 @@ import {
   recordAttempt, updateHighlights, updateNote,
 } from "@/lib/progress";
 import type { Attempt, Mission, PracticeRecord, Profile, Region, StudentProgress } from "@/lib/types";
+
+/* Các màn hình ngoài trang chủ nạp theo yêu cầu: mở app chỉ tải trang
+   chủ, phần còn lại (thư viện kèm nội dung bài, phòng luyện kèm ngân
+   hàng câu hỏi, hồ sơ, giới thiệu, hộp thoại đăng nhập) vào mới tải. */
+function ViewLoading() {
+  return (
+    <div className="boot">
+      <span className="boot__mark"><LogoMark variant="dark" size={42} /></span>
+      <div>
+        <b>NOGEONOLIFE</b>
+        <span>Đang mở tập bản đồ…</span>
+      </div>
+    </div>
+  );
+}
+
+const JourneyView = dynamic(() => import("@/components/views/JourneyView").then((m) => m.JourneyView), { loading: ViewLoading });
+const LibraryView = dynamic(() => import("@/components/views/LibraryView").then((m) => m.LibraryView), { loading: ViewLoading });
+const PracticeView = dynamic(() => import("@/components/views/PracticeView").then((m) => m.PracticeView), { loading: ViewLoading });
+const ProfileView = dynamic(() => import("@/components/views/ProfileView").then((m) => m.ProfileView), { loading: ViewLoading });
+const AboutView = dynamic(() => import("@/components/views/AboutView").then((m) => m.AboutView), { loading: ViewLoading });
+const AuthDialog = dynamic(() => import("@/components/AuthDialog").then((m) => m.AuthDialog), { loading: () => null });
 
 type Page = "home" | "journey" | "library" | "practice" | "profile" | "about";
 type LibraryTab = "lessons" | "formulas";
@@ -282,7 +299,8 @@ export function StudyApp() {
     return () => window.removeEventListener("hashchange", applyHash);
   }, []);
 
-  /* hydrate: local copy first, then cloud when available */
+  /* hydrate: local copy first — the app opens on it immediately;
+     the cloud check runs in the background and merges in when it lands */
   useEffect(() => {
     let cancelled = false;
     async function hydrate() {
@@ -291,24 +309,6 @@ export function StudyApp() {
         const stored = localStorage.getItem(LOCAL_PROGRESS_KEY);
         if (stored) local = normalizeProgress(JSON.parse(stored));
       } catch { /* start a fresh journey when the browser copy is damaged */ }
-
-      try {
-        const response = await fetch("/api/auth/me", { cache: "no-store" });
-        const auth = await response.json();
-        if (cancelled) return;
-        setCloudConfigured(Boolean(auth.configured));
-        if (auth.profile) {
-          setProfile(auth.profile as Profile);
-          const saved = await fetch("/api/progress", { cache: "no-store" });
-          if (saved.ok) {
-            const cloud = await saved.json();
-            local = mergeProgress(local, normalizeProgress(cloud.progress));
-          }
-        }
-        if (auth.configured && !auth.profile && sessionStorage.getItem("ngnl-boost-skip") !== "1") {
-          setShowBoost(true);
-        }
-      } catch { /* offline: the local copy is the source of truth */ }
 
       if (cancelled) return;
       const withSeen = markAchievementsSeen(local, Object.keys(local.achievementUnlocks));
@@ -319,30 +319,72 @@ export function StudyApp() {
         setSelectedRegionId(regionByLesson.get(firstOpen.id)?.id ?? regions[0].id);
       }
       setReady(true);
+
+      try {
+        const response = await fetch("/api/auth/me", { cache: "no-store" });
+        const auth = await response.json();
+        if (cancelled) return;
+        setCloudConfigured(Boolean(auth.configured));
+        if (auth.profile) {
+          setProfile(auth.profile as Profile);
+          const saved = await fetch("/api/progress", { cache: "no-store" });
+          if (saved.ok && !cancelled) {
+            const cloud = await saved.json();
+            const cloudProgress = normalizeProgress(cloud.progress);
+            /* Merge against the LATEST local state, not the boot snapshot:
+               the student may already have studied during the round trip. */
+            setProgress((prev) => {
+              const merged = mergeProgress(prev, cloudProgress);
+              return markAchievementsSeen(merged, Object.keys(merged.achievementUnlocks));
+            });
+          }
+        }
+        if (auth.configured && !auth.profile && sessionStorage.getItem("ngnl-boost-skip") !== "1") {
+          setShowBoost(true);
+        }
+      } catch { /* offline: the local copy is the source of truth */ }
     }
     void hydrate();
     return () => { cancelled = true; };
   }, []);
 
-  /* persist */
+  /* persist: one debounced writer for both guests (localStorage) and
+     signed-in students (cloud PUT) — typing a note used to stringify
+     and write the whole progress object on every keystroke */
+  const progressRef = useRef(progress);
   useEffect(() => {
     if (!ready) return;
-    if (!profile) {
-      localStorage.setItem(LOCAL_PROGRESS_KEY, JSON.stringify(progress));
-      return;
-    }
-    const timer = window.setTimeout(async () => {
-      try {
-        const response = await fetch("/api/progress", {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ progress }),
-        });
-        setSyncError(!response.ok);
-      } catch { setSyncError(true); }
+    progressRef.current = progress;
+    const timer = window.setTimeout(() => {
+      if (!profile) {
+        try { localStorage.setItem(LOCAL_PROGRESS_KEY, JSON.stringify(progress)); } catch { /* storage full/blocked */ }
+        return;
+      }
+      void (async () => {
+        try {
+          const response = await fetch("/api/progress", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ progress }),
+          });
+          setSyncError(!response.ok);
+        } catch { setSyncError(true); }
+      })();
     }, 700);
     return () => window.clearTimeout(timer);
   }, [progress, profile, ready]);
+
+  /* flush the guest copy synchronously if the tab closes mid-debounce
+     (only once the app is ready — before that the ref still holds the
+     empty initial state and would wipe the stored copy) */
+  useEffect(() => {
+    if (!ready || profile) return;
+    const flush = () => {
+      try { localStorage.setItem(LOCAL_PROGRESS_KEY, JSON.stringify(progressRef.current)); } catch { /* ignore */ }
+    };
+    window.addEventListener("pagehide", flush);
+    return () => window.removeEventListener("pagehide", flush);
+  }, [ready, profile]);
 
   /* one-shot icon motion: calm at rest, one physical cycle per pointer entry */
   useEffect(() => {
@@ -515,6 +557,9 @@ export function StudyApp() {
     setBoostError("");
     setBoostGoogleBusy(true);
     try {
+      /* Supabase SDK chỉ nạp khi thật sự bấm đăng nhập Google —
+         khách học thường không bao giờ phải tải phần này. */
+      const { signInWithGoogle } = await import("@/lib/supabase/client");
       await signInWithGoogle();
     } catch (reason) {
       setBoostError(reason instanceof Error ? reason.message : "Chưa thể mở đăng nhập Google lúc này.");
