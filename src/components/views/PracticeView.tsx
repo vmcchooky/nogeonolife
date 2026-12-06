@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { Icon, type IconName } from "@/components/Icon";
+import { RegionIcon } from "@/components/RegionIcon";
 import { regions } from "@/lib/content";
 import {
   answerLabel, buildSession, difficultyLabels, evaluateResponse, regionQuestionCount,
@@ -9,6 +10,17 @@ import {
 } from "@/lib/questions";
 import type { PracticeRecord, QuestionResponse, QuizQuestion } from "@/lib/types";
 import { Kicker } from "@/components/ui";
+import { AccuracyGauge } from "@/components/AccuracyGauge";
+import { RingGauge } from "@/components/RingGauge";
+
+export type PracticeStats = {
+  accuracy: number;
+  correctAnswers: number;
+  totalAnswers: number;
+  completedPercent: number;
+  completedLessons: number;
+  totalLessons: number;
+};
 
 export type PracticeRequest = {
   focus: PracticeFocus;
@@ -19,6 +31,7 @@ export type PracticeRequest = {
 
 type Props = {
   request: PracticeRequest | null;
+  stats: PracticeStats;
   onFinish: (records: PracticeRecord[], focus: PracticeFocus) => void;
   onGoHome: () => void;
   onOpenLesson: (lessonId: number) => void;
@@ -50,7 +63,7 @@ function scoreLabel(correct: number, total: number) {
   return { title: "Một khởi đầu mới.", note: "Không sao cả. Mỗi lượt thử giúp bạn biết mình cần ôn gì." };
 }
 
-export function PracticeView({ request, onFinish, onGoHome, onOpenLesson }: Props) {
+export function PracticeView({ request, stats, onFinish, onGoHome, onOpenLesson }: Props) {
   /* A request mounts this view under a new key, so the session can be derived
      once in the state initialiser instead of starting it from an effect. */
   const [session, setSession] = useState<QuizQuestion[] | null>(() => (
@@ -238,10 +251,10 @@ export function PracticeView({ request, onFinish, onGoHome, onOpenLesson }: Prop
           <h1 className="quiz-card__prompt">{question.prompt}</h1>
 
           {isChoice && (
-            <div className="options">
+            <div className={`options ${checked ? "is-submitted" : ""}`}>
               {question.options?.map((option, optionIndex) => {
                 const isSelected = selected.includes(option.id);
-                const isRight = checked && question.correct?.includes(option.id);
+                const isRight = checked && isSelected && question.correct?.includes(option.id);
                 const isWrong = checked && isSelected && !question.correct?.includes(option.id);
                 return (
                   <button
@@ -254,6 +267,7 @@ export function PracticeView({ request, onFinish, onGoHome, onOpenLesson }: Prop
                     <span className="option__letter">{String.fromCharCode(65 + optionIndex)}</span>
                     <span>{option.text}</span>
                     {isRight && <Icon name="check" size={16} />}
+                    {isWrong && <Icon name="close" size={16} />}
                   </button>
                 );
               })}
@@ -293,7 +307,7 @@ export function PracticeView({ request, onFinish, onGoHome, onOpenLesson }: Prop
                     </div>
                     {checked && (
                       <span className="true-false__truth">
-                        {isRight ? <><Icon name="check" size={13} /> Chính xác</> : <>Đáp án: {statement.correct ? "Đúng" : "Sai"}</>}
+                        {isRight ? <><Icon name="check" size={13} /> Chính xác</> : <><Icon name="close" size={13} /> Chưa đúng</>}
                       </span>
                     )}
                   </div>
@@ -336,9 +350,12 @@ export function PracticeView({ request, onFinish, onGoHome, onOpenLesson }: Prop
 
           {checked && currentRecord && (
             <div className={`feedback ${currentRecord.correct ? "is-correct" : "is-wrong"}`}>
-              <b>{currentRecord.correct ? "Chính xác." : "Chưa đúng — nhưng đây là chỗ để học."}</b>
+              {currentRecord.correct ? (
+                <b>Chính xác.</b>
+              ) : (
+                <b className="feedback__title"><span className="feedback__face"><Icon name="face-x" size={25} /></span> Chưa đúng — nhưng đây là chỗ để học.</b>
+              )}
               <p>{question.explanation}</p>
-              {!currentRecord.correct && <span className="feedback__answer">Đáp án: <strong>{currentRecord.correctLabel}</strong></span>}
             </div>
           )}
 
@@ -362,6 +379,22 @@ export function PracticeView({ request, onFinish, onGoHome, onOpenLesson }: Prop
   /* ----------------------------- landing ----------------------------- */
   return (
     <div className="page page--practice">
+      <div className="practice-stats">
+        <div className="practice-stat">
+          <AccuracyGauge value={stats.accuracy} size={62} />
+          <span className="practice-stat__copy">
+            <b className="practice-stat__num">{stats.correctAnswers}/{stats.totalAnswers}</b>
+            <small>Chính xác</small>
+          </span>
+        </div>
+        <div className="practice-stat">
+          <RingGauge value={stats.completedPercent} />
+          <span className="practice-stat__copy">
+            <b className="practice-stat__num">{stats.completedLessons}/{stats.totalLessons}</b>
+            <small>Bài học</small>
+          </span>
+        </div>
+      </div>
       <div className="practice-modes">
         {modes.map(({ focus: modeFocus, title, icon: iconName }, index) => (
           <button
@@ -387,7 +420,7 @@ export function PracticeView({ request, onFinish, onGoHome, onOpenLesson }: Prop
           <span className="muted">{bankSize} câu</span>
         </div>
         <div className="region-practice__grid">
-          {regions.map((region, index) => {
+          {regions.map((region) => {
             const count = regionQuestionCount(region.id);
             return (
               <button
@@ -397,12 +430,12 @@ export function PracticeView({ request, onFinish, onGoHome, onOpenLesson }: Prop
                 disabled={count === 0}
                 onClick={() => start("region", region.id)}
               >
-                <span className="region-practice__num">{String(index + 1).padStart(2, "0")}</span>
+                <span className="region-practice__icon"><RegionIcon id={region.id} /></span>
                 <span className="region-practice__copy">
                   <b>{region.title}</b>
                   <small>{count ? `${count} câu` : "Đang biên soạn"}</small>
                 </span>
-                <Icon name="arrow-right" size={15} />
+                <Icon name="arrow-right" size={17} />
               </button>
             );
           })}

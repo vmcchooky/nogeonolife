@@ -1,7 +1,7 @@
 /**
  * Sơ đồ SVG tối giản cho các mục công thức dễ nhầm. Chuẩn chung: viewBox
  * 280x88, nét mảnh 1.5, một màu mực (currentColor) + một màu nhấn duy nhất
- * là xanh biển #0284C7 (class fd-a / fd-af, khai báo trong study.css) —
+ * là xanh biển #355982 (class fd-a / fd-af, khai báo trong study.css) —
  * ăn theo cả light và dark mode.
  */
 export type DiagramId =

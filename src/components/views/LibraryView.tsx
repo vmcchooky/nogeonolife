@@ -220,7 +220,7 @@ function formulaSecTitle(title?: string) {
 
 /** Icon nét mảnh cho 7 nhóm công thức A–G, vẽ theo đúng thứ tự nhóm. */
 /* Icon diễn giải nhỏ dưới tên thẻ: hai tông như bản mẫu anh gửi —
-   nét xám (--muted) và nét nhấn xanh #0284C7 (màu nhấn duy nhất của app,
+   nét xám (--muted) và nét nhấn xanh #355982 (màu nhấn duy nhất của app,
    nên vệt đỏ của nhiệt kế trong bản mẫu cũng về xanh). Nhãn hiện thành
    tooltip khi di chuột; trên cảm ứng, chạm vào thẻ là thấy các mục. */
 const GROUP_MINIS: { label: string; body: ReactNode }[][] = [
@@ -579,6 +579,7 @@ export function LibraryView(props: Props) {
                 submitted={missionSubmitted}
                 onChoose={props.onChooseMission}
                 onSubmit={props.onSubmitMission}
+                onContinue={nextLesson ? () => selectLesson(nextLesson.id) : undefined}
               />
             ) : (
               <div className="empty-state">
@@ -709,13 +710,14 @@ export function LibraryView(props: Props) {
   );
 }
 
-function MissionPanel({ mission, selected, submitted, onChoose, onSubmit }: {
+function MissionPanel({ mission, selected, submitted, onChoose, onSubmit, onContinue }: {
   mission: Mission;
   selected: number | null;
   submitted: boolean;
   attempts?: number;
   onChoose: (index: number) => void;
   onSubmit: () => void;
+  onContinue?: () => void;
 }) {
   const correct = selected === mission.answer;
   return (
@@ -723,21 +725,19 @@ function MissionPanel({ mission, selected, submitted, onChoose, onSubmit }: {
       <div className={`mission__visual mission__visual--${mission.kind}`}>
         <div className="mission__visual-head">
           <span><Icon name="pin" size={13} /> {mission.visualTitle}</span>
-          <span className="mission__compass">N</span>
         </div>
         <div className="mission__visual-body">
           {mission.visualItems.map((item, index) => (
             <span key={item} className="mission__chip" style={{ animationDelay: `${index * 80}ms` }}>{item}</span>
           ))}
         </div>
-        <div className="mission__visual-foot">NOGEONOLIFE <span>FIELD NOTES · 11</span></div>
       </div>
 
       <div className="mission__body">
         <h2>{mission.prompt}</h2>
-        <div className="mission__options">
+        <div className={`mission__options ${submitted ? "is-submitted" : ""}`}>
           {mission.options.map((option, index) => {
-            const isCorrect = submitted && index === mission.answer;
+            const isCorrect = submitted && index === selected && selected === mission.answer;
             const isWrong = submitted && index === selected && selected !== mission.answer;
             return (
               <button
@@ -751,6 +751,7 @@ function MissionPanel({ mission, selected, submitted, onChoose, onSubmit }: {
                 <span className="option__letter">{String.fromCharCode(65 + index)}</span>
                 <span>{option}</span>
                 {isCorrect && <Icon name="check-circle" size={17} />}
+                {isWrong && <Icon name="close" size={16} />}
               </button>
             );
           })}
@@ -758,19 +759,33 @@ function MissionPanel({ mission, selected, submitted, onChoose, onSubmit }: {
 
         {submitted ? (
           <div className={`feedback ${correct ? "is-correct" : "is-wrong"}`}>
-            <b>{correct ? "Chính xác." : "Cùng xem lại nhé."}</b>
+            {correct ? (
+              <b>Chính xác.</b>
+            ) : (
+              <b className="feedback__title"><span className="feedback__face"><Icon name="face-x" size={25} /></span> Cùng xem lại nhé.</b>
+            )}
             <p>{mission.explanation}</p>
             <div className="feedback__foot">
-              <span>{correct ? "+6 điểm khám phá" : "Thử lại để ghi điểm tốt hơn."}</span>
-              <button className="button button--small button--outline" type="button" onClick={() => onChoose(-1)}>
-                Thử lại <Icon name="arrow-right" size={13} />
-              </button>
+              {correct ? (
+                <>
+                  <span>+6 điểm khám phá</span>
+                  {onContinue && (
+                    <button className="feedback__next" type="button" onClick={onContinue} aria-label="Đi tiếp" title="Đi tiếp">
+                      <Icon name="arrow-right" size={16} />
+                    </button>
+                  )}
+                </>
+              ) : (
+                <button className="button button--small button--outline feedback__retry" type="button" onClick={() => onChoose(-1)} aria-label="Thử lại" title="Thử lại">
+                  <Icon name="rotate" size={15} />
+                </button>
+              )}
             </div>
           </div>
         ) : (
           <div className="mission__submit">
             <button className="button button--forest" type="button" disabled={selected == null} onClick={onSubmit}>
-              Kiểm tra đáp án <Icon name="arrow-right" size={15} />
+              Kiểm tra <Icon name="arrow-right" size={15} />
             </button>
           </div>
         )}

@@ -165,11 +165,11 @@
   }
 
 .mobile-nav button.is-active svg {
-    color: #0284C7;
+    color: #355982;
     transform: translateY(-1px);
   }
 
-.mobile-nav button.is-active .fill-part { fill: rgba(2, 132, 199, .15); }
+.mobile-nav button.is-active .fill-part { fill: rgba(53, 89, 130, .15); }
 
 .toast { bottom: 86px; }
 
