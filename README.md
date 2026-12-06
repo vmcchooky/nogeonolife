@@ -1,4 +1,4 @@
-<img alt="NOGEONOLIFE" src="public/logo-banner.svg" width="420">
+<img alt="NOGEONOLIFE" src="public/logo-banner.svg" width="100%">
 
 # NOGEONOLIFE — Hành trình Địa lí 11
 
