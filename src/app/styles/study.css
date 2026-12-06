@@ -2677,22 +2677,6 @@
   width: 100%;
 }
 
-.about-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  align-self: flex-start;
-  padding: 4px 0;
-  border: 0;
-  background: none;
-  color: var(--muted);
-  font: inherit;
-  font-size: var(--fs-small);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.about-back:hover { color: var(--ink); }
 
 .alp-hero {
   background: var(--forest);
@@ -2836,6 +2820,14 @@
 .alp-person h3 { font-size: var(--fs-lead); font-weight: 600; line-height: 1.3; }
 
 .alp-person p { margin-top: 2px; color: var(--muted); font-size: var(--fs-small); }
+
+.alp-avatar-link { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; display: block; }
+
+.alp-avatar-link img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.alp-pub-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 4px; }
+
+.alp-pub-links a { display: inline-flex; align-items: center; gap: 3px; color: var(--forest); font-size: var(--fs-small); font-weight: 600; text-decoration: none; }
 
 .alp-avatar {
   display: grid;
