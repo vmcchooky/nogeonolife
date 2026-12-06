@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="public/logo-dark.svg">
-  <img alt="NOGEONOLIFE" src="public/logo-light.svg" width="240">
-</picture>
+<img alt="NOGEONOLIFE" src="public/logo-banner.svg" width="420">
 
 # NOGEONOLIFE — Hành trình Địa lí 11
 
