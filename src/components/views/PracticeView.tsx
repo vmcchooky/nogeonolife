@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon, type IconName } from "@/components/Icon";
 import { RegionIcon } from "@/components/RegionIcon";
 import { regions } from "@/lib/content";
@@ -54,13 +54,6 @@ function initialResponse(question?: QuizQuestion): QuestionResponse {
   return question && (question.type === "multi" || question.type === "true-false") ? [] : "";
 }
 
-function visibleSource(question: QuizQuestion) {
-  const source = question.source?.trim();
-  // Editorial notes repeat the same lesson/type already visible in the card;
-  // retain genuine external references, but keep those notes out of the runner.
-  return source && !source.startsWith("Biên soạn mới") ? source : null;
-}
-
 function scoreLabel(correct: number, total: number) {
   const ratio = total ? correct / total : 0;
   if (ratio === 1) return { title: "Trọn vẹn một lượt.", note: "Bạn đã đọc đúng cả những chi tiết nhỏ nhất." };
@@ -88,6 +81,17 @@ export function PracticeView({ request, stats, onFinish, onGoHome, onOpenLesson 
     regionId: request?.regionId,
     lessonId: request?.lessonId,
   });
+  const feedbackRef = useRef<HTMLDivElement>(null);
+
+  /* Sau khi kiểm tra, trượt khung xuống để phần đánh giá hiện trọn trong
+     tầm mắt; thanh nút dính ở đáy tự về vị trí ngay dưới phần đánh giá. */
+  useEffect(() => {
+    if (!checked) return;
+    const node = feedbackRef.current;
+    if (!node) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    node.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "end" });
+  }, [checked]);
 
   const start = useCallback((nextFocus: PracticeFocus, regionId?: string, lessonId?: number) => {
     const pool = buildSession({ focus: nextFocus, regionId, lessonId, count: lessonId ? 5 : 10 });
@@ -136,6 +140,7 @@ export function PracticeView({ request, stats, onFinish, onGoHome, onOpenLesson 
       setIndex(index + 1);
       setResponse(initialResponse(nextQuestion));
       setChecked(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
     onFinish(records, focus);
@@ -234,7 +239,6 @@ export function PracticeView({ request, stats, onFinish, onGoHome, onOpenLesson 
   if (session && question) {
     const selected = Array.isArray(response) ? response : [String(response)];
     const currentRecord = records.length > index ? records[index] : undefined;
-    const source = visibleSource(question);
     const canCheck = question.type === "true-false"
       ? (question.statements ?? []).every((statement) => selected.some((value) => value.startsWith(`${statement.id}:`)))
       : Array.isArray(response) ? response.length > 0 : Boolean(String(response).trim());
@@ -380,18 +384,17 @@ export function PracticeView({ request, stats, onFinish, onGoHome, onOpenLesson 
           )}
 
           {checked && currentRecord && (
-            <div className={`feedback ${currentRecord.correct ? "is-correct" : "is-wrong"}`}>
+            <div ref={feedbackRef} className={`feedback ${currentRecord.correct ? "is-correct" : "is-wrong"}`}>
               {currentRecord.correct ? (
-                <b>Chính xác.</b>
+                <b className="feedback__title"><span className="feedback__face"><Icon name="face-wink" size={44} strokeWidth={2.6} /></span> Chính xác.</b>
               ) : (
-                <b className="feedback__title"><span className="feedback__face"><Icon name="face-x" size={25} /></span> Chưa đúng — nhưng đây là chỗ để học.</b>
+                <b className="feedback__title"><span className="feedback__face"><Icon name="face-x" size={44} strokeWidth={2.1} /></span> Chưa đúng — nhưng đây là chỗ để học.</b>
               )}
               <p>{question.explanation}</p>
             </div>
           )}
 
           <footer className="quiz-card__foot">
-            <span className="quiz-card__source">{source ? <><Icon name="book-open" size={13} /> {source}</> : <><Icon name="sparkles" size={13} /> Biên soạn theo bài học</>}</span>
             {checked ? (
               <button className="button button--forest" type="button" onClick={advance}>
                 {index === session.length - 1 ? "Xem kết quả" : "Câu tiếp"} <Icon name="arrow-right" size={15} />

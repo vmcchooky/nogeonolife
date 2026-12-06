@@ -760,9 +760,9 @@ function MissionPanel({ mission, selected, submitted, onChoose, onSubmit, onCont
         {submitted ? (
           <div className={`feedback ${correct ? "is-correct" : "is-wrong"}`}>
             {correct ? (
-              <b>Chính xác.</b>
+              <b className="feedback__title"><span className="feedback__face"><Icon name="face-wink" size={44} strokeWidth={2.6} /></span> Chính xác.</b>
             ) : (
-              <b className="feedback__title"><span className="feedback__face"><Icon name="face-x" size={25} /></span> Cùng xem lại nhé.</b>
+              <b className="feedback__title"><span className="feedback__face"><Icon name="face-x" size={44} strokeWidth={2.1} /></span> Cùng xem lại nhé.</b>
             )}
             <p>{mission.explanation}</p>
             <div className="feedback__foot">

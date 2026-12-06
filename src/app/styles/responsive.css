@@ -58,6 +58,11 @@
 @media (max-width: 960px) {
 .app { grid-template-columns: minmax(0, 1fr); }
 
+/* Thanh hành động của phòng luyện ghim trên menu mobile, luôn vừa tay bấm. */
+.quiz-card__foot { bottom: calc(86px + env(safe-area-inset-bottom)); }
+
+.feedback { scroll-margin-bottom: 168px; }
+
 /* The sidebar is desktop-only; phones navigate with the bottom bar.
      (It used to be an off-canvas drawer here, but nothing ever opened
      it — the state that toggled it had no caller.) */

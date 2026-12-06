@@ -804,6 +804,7 @@
   flex-direction: column;
   gap: 5px;
   padding: 14px 16px;
+  scroll-margin-bottom: 96px;
   border-radius: var(--radius-md);
   background: var(--surface-2);
   border: 1px solid var(--line);
@@ -830,12 +831,7 @@
 .feedback__face {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  flex: 0 0 42px;
-  border-radius: 50%;
-  border: 1.5px dashed var(--line-strong);
-  background: var(--surface);
+  flex: 0 0 auto;
   color: var(--ink);
 }
 
@@ -1940,22 +1936,19 @@
 .answer-input small { font-size: var(--fs-micro); color: var(--faint); }
 
 .quiz-card__foot {
+  position: sticky;
+  bottom: 14px;
+  z-index: 6;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: flex-end;
+  gap: 10px 16px;
   flex-wrap: wrap;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-}
-
-.quiz-card__source {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: var(--fs-micro);
-  color: var(--faint);
-  max-width: 46ch;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lift);
 }
 
 /* ---------------------------------------------------------------- results -- */
