@@ -235,8 +235,11 @@
   line-height: 1.35;
   transition: background .15s var(--ease-glide), color .15s var(--ease-glide), transform .16s var(--ease-glide), box-shadow .18s var(--ease-glide);
 }
+@media (hover: hover) and (pointer: fine) {
 
 .lesson-link:hover { background: var(--surface-2); }
+}
+
 
 /* Bài đang chọn: không khối nền, không bo góc — chỉ một vạch đứng
    mảnh bên trái và chữ đậm lên. */
@@ -508,8 +511,11 @@
 }
 
 .selection-bar .icon-button { color: rgba(255, 255, 255, .6); }
+@media (hover: hover) and (pointer: fine) {
 
 .selection-bar .icon-button:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+}
+
 
 /* ---------------------------------------------------------------- notes -- */
 
@@ -707,11 +713,14 @@
   color: var(--ink-2);
   transition: border-color .16s var(--ease-glide), background .16s var(--ease-glide), transform .16s var(--ease-glide);
 }
+@media (hover: hover) and (pointer: fine) {
 
 .option:hover:not(:disabled) {
   border-color: var(--forest);
   transform: translateX(2px);
 }
+}
+
 
 .option__letter {
   display: grid;
@@ -873,8 +882,11 @@
   cursor: pointer;
   transition: transform .2s var(--ease-glide), box-shadow .2s var(--ease-glide);
 }
+@media (hover: hover) and (pointer: fine) {
 
 .feedback__next:hover { transform: translateX(2px); }
+}
+
 
 .mission__submit {
   display: flex;
@@ -998,8 +1010,11 @@
   transition: opacity .15s var(--ease-glide);
   z-index: 5;
 }
+@media (hover: hover) and (pointer: fine) {
 
 .fhub-mini:hover .fhub-mini__tip { opacity: 1; }
+}
+
 
 .fhub-results {
   display: flex;
@@ -1414,14 +1429,20 @@
   text-align: left;
   transition: transform .2s var(--ease-glide), box-shadow .2s var(--ease-glide), border-color .2s var(--ease-glide);
 }
+@media (hover: hover) and (pointer: fine) {
 
 .practice-mode:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-lift);
   border-color: var(--line-strong);
 }
+}
+
+@media (hover: hover) and (pointer: fine) {
 
 [class*="practice-mode--forest"]:hover { border-color: var(--forest); }
+}
+
 
 .practice-mode--forest {
   background:
@@ -1497,11 +1518,14 @@
   text-align: left;
   transition: border-color .16s var(--ease-glide), background .16s var(--ease-glide), transform .16s var(--ease-glide);
 }
+@media (hover: hover) and (pointer: fine) {
 
 .region-practice__item:hover:not(:disabled) {
   border-color: var(--forest);
   transform: translateY(-1px);
 }
+}
+
 
 .region-practice__item.is-empty { opacity: .5; }
 
@@ -1793,11 +1817,14 @@
   color: var(--muted);
   transition: border-color .16s var(--ease-glide), background .16s var(--ease-glide), color .16s var(--ease-glide);
 }
+@media (hover: hover) and (pointer: fine) {
 
 .true-false__choice:hover:not(:disabled) {
   border-color: var(--forest);
   color: var(--forest);
 }
+}
+
 
 .true-false__choice.is-selected {
   background: var(--forest);
@@ -2621,8 +2648,11 @@
   border-radius: var(--radius-xs);
   color: var(--faint);
 }
+@media (hover: hover) and (pointer: fine) {
 
 .password-field button:hover { background: var(--surface-2); color: var(--ink); }
+}
+
 
 .form-error {
   padding: 9px 12px;
@@ -2676,7 +2706,6 @@
   margin-inline: auto;
   width: 100%;
 }
-
 
 .alp-hero {
   background: var(--forest);
@@ -2757,8 +2786,11 @@
   cursor: pointer;
   transition: transform var(--dur) var(--ease-glide);
 }
+@media (hover: hover) and (pointer: fine) {
 
 .alp-btn:hover { transform: translateY(-1px); }
+}
+
 
 .alp-block { padding-top: 36px; }
 
