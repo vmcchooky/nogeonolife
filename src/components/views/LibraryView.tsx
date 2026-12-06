@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/Icon";
 import { appendix, formulas, lessonById, lessons, regions } from "@/lib/content";
@@ -210,7 +210,8 @@ function lessonShortName(name: string) {
 }
 
 function formulaGroupName(name: string) {
-  return name.replace(/^[A-G] · /, "");
+  // Bỏ cả tiền tố "Địa lí" lặp ở 4/7 nhóm — đang ở trang Công thức nên thừa.
+  return name.replace(/^[A-G] · /, "").replace(/^Địa lí /, "").replace(/^./, (ch) => ch.toUpperCase());
 }
 
 function formulaSecTitle(title?: string) {
@@ -218,6 +219,74 @@ function formulaSecTitle(title?: string) {
 }
 
 /** Icon nét mảnh cho 7 nhóm công thức A–G, vẽ theo đúng thứ tự nhóm. */
+/* Icon diễn giải nhỏ dưới tên thẻ: hai tông như bản mẫu anh gửi —
+   nét xám (--muted) và nét nhấn xanh #0284C7 (màu nhấn duy nhất của app,
+   nên vệt đỏ của nhiệt kế trong bản mẫu cũng về xanh). Nhãn hiện thành
+   tooltip khi di chuột; trên cảm ứng, chạm vào thẻ là thấy các mục. */
+const GROUP_MINIS: { label: string; body: ReactNode }[][] = [
+  // A · Quy đổi đơn vị và lưu ý chung
+  [
+    { label: "Các bước làm bài tập tính toán", body: <Fragment><path d="M9 6h11M9 12h11M9 18h11" /><path className="fm-a" d="M3.5 6.5 5 8 7.5 5.5M3.5 12.5 5 14l2.5-2.5M3.5 18.5 5 20l2.5-2.5" /></Fragment> },
+    { label: "Đơn vị quy đổi", body: <Fragment><rect x="3" y="8" width="18" height="8" rx="2" /><path className="fm-a" d="M7 8v3M12 8v4M17 8v3" /></Fragment> },
+  ],
+  // B · Công thức chung
+  [
+    { label: "Tỉ lệ %, cơ cấu, tỉ trọng", body: <Fragment><path d="M21.21 15.89A10 10 0 1 1 8 2.83" /><path className="fm-a fm-fill" d="M22 12A10 10 0 0 0 12 2v10z" /></Fragment> },
+    { label: "Tốc độ tăng trưởng, tăng/giảm", body: <Fragment><path d="M3 20h18" /><path className="fm-a" d="M4 15l5-5 4 3 7-8" /><path className="fm-a" d="M16 5h4v4" /></Fragment> },
+  ],
+  // C · Địa lí trái đất và bản đồ
+  [
+    { label: "Múi giờ", body: <Fragment><circle cx="12" cy="12" r="9" /><path className="fm-a" d="M12 7v5l3 2" /></Fragment> },
+    { label: "Tỉ lệ bản đồ và khoảng cách", body: <Fragment><circle className="fm-a" cx="6" cy="18" r="2.5" /><circle className="fm-a" cx="18" cy="6" r="2.5" /><path strokeDasharray="2.5 2.5" d="M8 16l8-8" /></Fragment> },
+  ],
+  // D · Địa lí tự nhiên
+  [
+    { label: "Nhiệt độ", body: <Fragment><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" /><circle className="fm-a fm-fill-solid" cx="11.5" cy="17.5" r="2" /><path className="fm-a" d="M11.5 10v5.5" /></Fragment> },
+    { label: "Lượng mưa, cân bằng ẩm", body: <Fragment><path className="fm-a fm-fill" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" /></Fragment> },
+  ],
+  // E · Địa lí dân cư – xã hội
+  [
+    { label: "Dân số và mật độ dân số", body: <Fragment><circle className="fm-a" cx="9" cy="7" r="3" /><path className="fm-a" d="M3 19a6 6 0 0 1 12 0" /><circle cx="16.5" cy="8.5" r="2.25" /><path d="M16 14.5a4.5 4.5 0 0 1 5 4.5" /></Fragment> },
+    { label: "Sinh, tử và gia tăng tự nhiên", body: <Fragment><path className="fm-a" d="M8 19V5M4.5 8.5 8 5l3.5 3.5" /><path d="M16 5v14M12.5 15.5 16 19l3.5-3.5" /></Fragment> },
+  ],
+  // F · Địa lí kinh tế
+  [
+    { label: "Chỉ tiêu bình quân đầu người", body: <Fragment><circle cx="8" cy="7" r="3" /><path d="M3 19a5 5 0 0 1 10 0" /><path className="fm-a" d="M16 19v-5M20 19v-9" /></Fragment> },
+    { label: "Ngoại thương (xuất – nhập khẩu)", body: <Fragment><path className="fm-a" d="M4 9h16M16 5l4 4-4 4" /><path d="M20 15H4M8 11l-4 4 4 4" /></Fragment> },
+  ],
+  // G · Bảng tra nhanh — không có icon diễn giải
+  [],
+];
+
+/* Tên thẻ có dấu hai chấm (nhóm B) ngắt theo cụm: phần sau dấu ":"
+   xuống dòng riêng, không xé giữa cụm từ như "tỉ lệ". */
+function cardTitle(name: string): ReactNode {
+  const cut = name.indexOf(": ");
+  if (cut < 0) return name;
+  return (
+    <>
+      {name.slice(0, cut + 1)}
+      <span className="fhub-card__tail">{name.slice(cut + 2)}</span>
+    </>
+  );
+}
+
+function FormulaMinis({ index }: { index: number }) {
+  const minis = GROUP_MINIS[index] ?? [];
+  return (
+    <span className="fhub-minis" aria-hidden="true">
+      {minis.map((mini) => (
+        <span key={mini.label} className="fhub-mini">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+            {mini.body}
+          </svg>
+          <span className="fhub-mini__tip">{mini.label}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 function FormulaGroupIcon({ index }: { index: number }) {
   const paths = [
     // A · Quy đổi đơn vị — hai mũi tên đổi chiều
@@ -363,7 +432,8 @@ export function LibraryView(props: Props) {
   return (
     <div className="page page--library">
       <div className="library-head">
-        <div className="segmented" role="tablist" aria-label="Khu vực học">
+        <div className={`segmented${tab === "formulas" ? " is-second" : ""}`} role="tablist" aria-label="Khu vực học">
+          <span className="segmented__slider" aria-hidden="true" />
           <button
             role="tab"
             aria-selected={tab === "lessons"}
@@ -551,11 +621,8 @@ export function LibraryView(props: Props) {
                   <span className="fhub-card__icon">
                     <FormulaGroupIcon index={index} />
                   </span>
-                  <b>{formulaGroupName(item.name)}</b>
-                  <span className="fhub-card__sub">
-                    {item.secs.slice(0, 2).map((section) => formulaSecTitle(section.t)).filter(Boolean).join(" · ")}
-                  </span>
-                  <span className="fhub-card__count">{item.secs.length} phần</span>
+                  <b>{cardTitle(formulaGroupName(item.name))}</b>
+                  <FormulaMinis index={index} />
                 </button>
               ))}
             </div>

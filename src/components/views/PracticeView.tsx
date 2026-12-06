@@ -366,9 +366,6 @@ export function PracticeView({ progress, request, onFinish, onGoHome, onOpenLess
   return (
     <div className="page page--practice">
       <header className="page-head page-head--tight">
-        <div>
-          <h1>Luyện tập.</h1>
-        </div>
         <div className="practice-seal">
           <div className="practice-seal__ring">
             <strong>{accuracy}<small>%</small></strong>
