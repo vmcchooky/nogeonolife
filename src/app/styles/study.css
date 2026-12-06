@@ -2610,6 +2610,58 @@
   animation: rise-in .45s var(--ease-glide) both;
 }
 
+/* Vùng chơi la bàn: hitbox 120px quanh logo 96px cho ngón tay dễ chạm. */
+.boost__compass {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .35s var(--ease-spring);
+}
+
+.boost__compass:active { cursor: grabbing; transform: scale(.96); }
+
+.boost__compass:focus-visible { outline: 2px solid rgba(255, 255, 255, .65); outline-offset: 3px; }
+
+.boost__ring {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .25);
+  opacity: 0;
+  transform: scale(.92);
+  transition: transform .45s var(--ease-glide), opacity .45s var(--ease-glide);
+  pointer-events: none;
+}
+
+.boost__compass.is-interacting .boost__ring { opacity: 1; transform: scale(1.16); }
+
+/* Kim lắc từ trường rất nhẹ khi không ai chạm vào. */
+.boost .logomark-needle {
+  transform-origin: 32px 32px;
+  animation: boost-sway 5.5s ease-in-out infinite;
+}
+
+.boost__compass.is-controlled .logomark-needle { animation: none; will-change: transform; }
+
+@keyframes boost-sway {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(5deg); }
+  70% { transform: rotate(-4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boost .logomark-needle { animation: none; }
+  .boost__compass, .boost__ring { transition: none; }
+  .boost__compass:active { transform: none; }
+}
+
 .boost__word {
   margin-top: 26px;
   font-family: var(--serif);
