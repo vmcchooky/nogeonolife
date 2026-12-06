@@ -1,10 +1,15 @@
 import { NextResponse } from "next/server";
 import { internalAuthEmail, parseCredentials } from "@/lib/auth-input";
+import { allowRequest, clientIp } from "@/lib/rate-limit";
 import { isCloudConfigured, createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 export async function POST(request: Request) {
   if (!isCloudConfigured()) return NextResponse.json({ error: "Tài khoản trực tuyến chưa được cấu hình." }, { status: 503 });
+  /* Tối đa 5 lần tạo tài khoản mỗi giờ từ một IP — chặn tạo hàng loạt. */
+  if (!(await allowRequest("register", clientIp(request), 5, "1 h"))) {
+    return NextResponse.json({ error: "Bạn thao tác quá nhiều lần. Hãy thử lại sau ít phút." }, { status: 429 });
+  }
   let body: unknown;
   try { body = await request.json(); } catch { return NextResponse.json({ error: "Dữ liệu gửi lên chưa hợp lệ." }, { status: 400 }); }
   const credentials = parseCredentials(body);
