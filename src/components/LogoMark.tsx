@@ -8,8 +8,10 @@ export default function LogoMark({ variant = "dark", size = 36 }: { variant?: "d
   return (
     <svg viewBox="0 0 64 64" width={size} height={size} fill="none" aria-hidden="true">
       <circle cx="32" cy="32" r="24" stroke={ring} strokeWidth="4.5" />
-      <polygon points="45,19 36,36 28,28" fill="#355982" />
-      <polygon points="19,45 28,28 36,36" fill={tail} />
+      <g className="logomark-needle">
+        <polygon points="45,19 36,36 28,28" fill="#355982" />
+        <polygon points="19,45 28,28 36,36" fill={tail} />
+      </g>
       <circle cx="32" cy="32" r="2.8" fill={hub} />
     </svg>
   );

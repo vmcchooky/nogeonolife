@@ -9,7 +9,6 @@ import {
   responseLabel, trueFalseKey, typeLabels, type PracticeFocus,
 } from "@/lib/questions";
 import type { PracticeRecord, QuestionResponse, QuizQuestion } from "@/lib/types";
-import { Kicker } from "@/components/ui";
 import { AccuracyGauge } from "@/components/AccuracyGauge";
 import { RingGauge } from "@/components/RingGauge";
 
@@ -173,7 +172,6 @@ export function PracticeView({ request, stats, onFinish, onGoHome, onOpenLesson 
             <span className="result-hero__badge"><Icon name="trophy" size={14} /> Đã lưu</span>
           </div>
           <div className="result-hero__copy">
-            <Kicker>Kết quả</Kicker>
             <h1>{copy.title}</h1>
             <p>{copy.note}</p>
             <div className="result-hero__stats">

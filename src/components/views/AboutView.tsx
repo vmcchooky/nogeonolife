@@ -70,7 +70,7 @@ export function AboutView({
       </header>
 
       <section className="alp-block alp-block--center">
-        <h2>Vì sao chúng tôi làm app này</h2>
+        <h2>Vì sao dự án này ra đời?</h2>
         <div className="alp-prose">
           <p>
             Ôn Địa lí thường là đọc lại, ghi nhớ rồi quên. Chúng tôi muốn một
@@ -86,8 +86,7 @@ export function AboutView({
       </section>
 
       <section className="alp-block">
-        <h2>Trong ứng dụng có gì</h2>
-        <p className="alp-sub">Ba phần chính, dùng cùng nhau trong mỗi bài.</p>
+        <h2>Nogeonolife có gì?</h2>
         <div className="alp-features">
           {FEATURES.map((feature) => (
             <div className="alp-feature" key={feature.title}>
@@ -128,7 +127,7 @@ export function AboutView({
             </a>
             <div>
               <h3>Võ Mạnh Cường</h3>
-              <p>Cố vấn chuyên môn</p>
+              <p>Cố vấn dự án</p>
             </div>
           </article>
         </div>
