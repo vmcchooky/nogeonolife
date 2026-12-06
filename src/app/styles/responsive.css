@@ -221,9 +221,35 @@
 
 .lesson-index__toggle { display: flex; }
 
-.lesson-index__scroll { display: none; max-height: 300px; }
+/* Mục lục xổ xuống theo nhịp thanh menu: khung grid 0fr → 1fr trong
+   .38s glide, đệm và hai thanh chặn mờ dần theo — thay cho bật/tắt
+   display none/block cứng như trước. */
+.lesson-index__collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .38s var(--ease-glide);
+}
 
-.lesson-index.is-open .lesson-index__scroll { display: block; }
+.lesson-index.is-open .lesson-index__collapse { grid-template-rows: 1fr; }
+
+.lesson-index__scroll {
+  max-height: 300px;
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  visibility: hidden;
+  transition: padding .38s var(--ease-glide), border-color .3s ease, visibility 0s linear .38s;
+}
+
+.lesson-index.is-open .lesson-index__scroll {
+  padding: 8px 2px 6px;
+  border-top-color: var(--line-strong);
+  border-bottom-color: var(--line-strong);
+  visibility: visible;
+  transition: padding .38s var(--ease-glide), border-color .3s ease, visibility 0s;
+}
 
 .lesson-index.is-open { padding-bottom: 12px; }
 
@@ -525,8 +551,22 @@ body { font-size: var(--fs-body); }
 
 }
 
-/* press: the surface settles under the finger */
-.button:active { transform: translateY(1px) scale(.985); }
+/* Cảm giác nhấn: bề mặt lún NHANH dưới ngón tay (80ms) rồi nảy lại
+   theo nhịp spring .28s. Trước đây các thẻ/dòng chỉ co .994 — gần như
+   không nhìn thấy — và hầu hết không có transition transform nên giật
+   cục thay vì nảy; nút đáp án quiz thì chưa có phản hồi nhấn nào. */
+.next-card, .practice-mode, .region-practice__item, .lesson-link,
+.region-row, .side-link, .formula-link, .option, .fhub-card {
+  transition: transform .28s var(--ease-spring), box-shadow .25s ease,
+    background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.segmented button, .tabs button {
+  transition: color .25s var(--ease-glide), transform .25s var(--ease-spring),
+    background-color .2s ease, border-color .2s ease;
+}
+
+.button:active { transform: translateY(1px) scale(.97); transition-duration: .08s; }
 
 .next-card:active,
 .practice-mode:active,
@@ -535,9 +575,18 @@ body { font-size: var(--fs-body); }
 .region-row:active,
 .side-link:active,
 .formula-link:active {
-  transform: translateY(0) scale(.994);
+  transform: scale(.98);
   box-shadow: none;
+  transition-duration: .08s;
 }
+
+.option:active { transform: scale(.985); transition-duration: .08s; }
+
+.fhub-card:active { transition-duration: .08s; }
+
+.segmented button:active, .tabs button:active { transform: scale(.96); transition-duration: .08s; }
+
+.mobile-nav button:active { transform: scale(.9); transition-duration: .08s; }
 
 @media (prefers-reduced-motion: reduce) {
 *,
