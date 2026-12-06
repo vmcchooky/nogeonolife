@@ -6,6 +6,7 @@ import { Icon } from "@/components/Icon";
 import { appendix, formulas, lessonById, lessons, regions } from "@/lib/content";
 import type { Formula, Mission, Region, StudentProgress } from "@/lib/types";
 import { LessonBody } from "@/components/LessonBody";
+import { SpeechFab } from "@/components/SpeechFab";
 import { FormulaDiagram, type DiagramId } from "@/components/FormulaDiagram";
 
 /** Mục công thức nào có sơ đồ trực quan đi kèm (theo mã đầu tên mục). */
@@ -320,6 +321,7 @@ export function LibraryView(props: Props) {
   const [indexOpen, setIndexOpen] = useState(false);
   const [sheetIndex, setSheetIndex] = useState<number | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
+  const readerRef = useRef<HTMLElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const firedRef = useRef<number | null>(null);
   const completeRef = useRef(props.onReadToEnd);
@@ -520,7 +522,7 @@ export function LibraryView(props: Props) {
             </div>
           </aside>
 
-          <article className="card reader" key={lesson.id}>
+          <article className="card reader" key={lesson.id} ref={readerRef}>
             <div className="reader__title">
               <h1>{lessonShortName(lesson.name)}</h1>
             </div>
@@ -586,6 +588,17 @@ export function LibraryView(props: Props) {
                 <Icon name="help" size={22} />
                 <b>Bài phụ lục là tài liệu tra cứu</b>
               </div>
+            )}
+
+            {lessonMode === "read" && (
+              <SpeechFab
+                lessonId={lesson.id}
+                getText={() => {
+                  const rich = readerRef.current?.querySelector<HTMLElement>(".rich");
+                  const body = rich?.innerText ?? "";
+                  return `${lessonShortName(lesson.name)}. ${body}`;
+                }}
+              />
             )}
           </article>
         </div>
