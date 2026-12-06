@@ -586,8 +586,6 @@ body { font-size: var(--fs-body); }
 
 .segmented button:active, .tabs button:active { transform: scale(.96); transition-duration: .08s; }
 
-.mobile-nav button:active { transform: scale(.9); transition-duration: .08s; }
-
 @media (prefers-reduced-motion: reduce) {
 *,
   *::before,
