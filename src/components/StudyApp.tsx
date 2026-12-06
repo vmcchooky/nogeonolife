@@ -667,7 +667,12 @@ export function StudyApp() {
             />
           )}
 
-          {page === "about" && <AboutView onBack={() => navigate("profile")} />}
+          {page === "about" && (
+            <AboutView
+              onBack={() => navigate("profile")}
+              onStart={() => navigate("journey")}
+            />
+          )}
         </div>
 
         <footer className="page-footer">
