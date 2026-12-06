@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
+import { cleanLessonHtml } from "@/lib/sanitize";
 
 type Props = {
   html: string;
@@ -10,18 +11,6 @@ type Props = {
   onRemoveHighlight: (text: string) => void;
   onSelectionActiveChange?: (active: boolean) => void;
 };
-
-function cleanLessonHtml(html: string) {
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  doc.querySelectorAll("script, iframe, object, embed, form, input, button, style").forEach((node) => node.remove());
-  doc.body.querySelectorAll("*").forEach((element) => {
-    [...element.attributes].forEach((attribute) => {
-      if (attribute.name.toLowerCase().startsWith("on")) element.removeAttribute(attribute.name);
-      if ((attribute.name === "href" || attribute.name === "src") && /^\s*javascript:/i.test(attribute.value)) element.removeAttribute(attribute.name);
-    });
-  });
-  return doc.body.innerHTML;
-}
 
 function applyHighlights(root: HTMLElement, highlights: string[]) {
   for (const phrase of highlights) {
