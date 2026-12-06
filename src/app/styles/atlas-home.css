@@ -43,6 +43,7 @@
 /* Thu phóng bằng cử chỉ (hai ngón / bánh xe / kéo): trình duyệt không
    được chiếm cử chỉ cuộn dọc trang khi đã phóng to, và con trỏ báo kéo. */
 .atlas2--interactive .atlas2__stage { touch-action: none; cursor: grab; }
+.atlas2--interactive .atlas2__frame { touch-action: none; }
 .atlas2--interactive .atlas2__stage:active { cursor: grabbing; }
 
 .atlas2__svg {

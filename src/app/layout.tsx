@@ -36,6 +36,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  // Khóa phóng trang của trình duyệt: bản đồ có thu phóng riêng bằng cử
+  // chỉ, nếu để trình duyệt tự phóng khi hai ngón tay chạm lệch ra ngoài
+  // khung bản đồ thì cả UI thu nhỏ, lệch trái và menu mất đồng bộ.
+  maximumScale: 1,
+  userScalable: false,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#EDF1FB" },
     { media: "(prefers-color-scheme: dark)", color: "#0B0D14" },

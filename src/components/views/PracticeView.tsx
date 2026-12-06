@@ -7,7 +7,7 @@ import {
   answerLabel, buildSession, difficultyLabels, evaluateResponse, regionQuestionCount,
   responseLabel, trueFalseKey, typeLabels, type PracticeFocus,
 } from "@/lib/questions";
-import type { PracticeRecord, QuestionResponse, QuizQuestion, StudentProgress } from "@/lib/types";
+import type { PracticeRecord, QuestionResponse, QuizQuestion } from "@/lib/types";
 import { Kicker } from "@/components/ui";
 
 export type PracticeRequest = {
@@ -18,7 +18,6 @@ export type PracticeRequest = {
 };
 
 type Props = {
-  progress: StudentProgress;
   request: PracticeRequest | null;
   onFinish: (records: PracticeRecord[], focus: PracticeFocus) => void;
   onGoHome: () => void;
@@ -51,7 +50,7 @@ function scoreLabel(correct: number, total: number) {
   return { title: "Một khởi đầu mới.", note: "Không sao cả. Mỗi lượt thử giúp bạn biết mình cần ôn gì." };
 }
 
-export function PracticeView({ progress, request, onFinish, onGoHome, onOpenLesson }: Props) {
+export function PracticeView({ request, onFinish, onGoHome, onOpenLesson }: Props) {
   /* A request mounts this view under a new key, so the session can be derived
      once in the state initialiser instead of starting it from an effect. */
   const [session, setSession] = useState<QuizQuestion[] | null>(() => (
@@ -84,8 +83,6 @@ export function PracticeView({ progress, request, onFinish, onGoHome, onOpenLess
   }, []);
 
   const question = session?.[index];
-  const totalAnswers = progress.attempts.reduce((sum, attempt) => sum + attempt.total, 0);
-  const accuracy = totalAnswers ? Math.round((progress.attempts.reduce((sum, attempt) => sum + attempt.correct, 0) / totalAnswers) * 100) : 0;
   const bankSize = regions.reduce((sum, region) => sum + regionQuestionCount(region.id), 0);
 
   function selectOption(id: string) {
@@ -365,16 +362,6 @@ export function PracticeView({ progress, request, onFinish, onGoHome, onOpenLess
   /* ----------------------------- landing ----------------------------- */
   return (
     <div className="page page--practice">
-      <header className="page-head page-head--tight">
-        <div className="practice-seal">
-          <div className="practice-seal__ring">
-            <strong>{accuracy}<small>%</small></strong>
-            <span>chính xác</span>
-          </div>
-          <small>{totalAnswers} câu đã làm</small>
-        </div>
-      </header>
-
       <div className="practice-modes">
         {modes.map(({ focus: modeFocus, title, icon: iconName }, index) => (
           <button

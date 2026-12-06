@@ -320,6 +320,82 @@
   font-size: var(--fs-small);
 }
 
+/* Đồng hồ chính xác dạng chất lỏng trên header trang Luyện tập
+   (mẫu Chooky gửi): vòng nét đứt, sóng hai lớp, số % trắng khi ngập
+   nước. Chỉ còn số % — không nhãn chữ, không dòng số câu. */
+.accuracy-gauge {
+  display: inline-flex;
+  --g-card: #FFFFFF;
+  --g-dash: #94A3B8;
+  --g-bowl: #F8FAFC;
+  --g-inner: #E2E8F0;
+  --g-text: #0F172A;
+  --g-text2: #64748B;
+  --g-deep: #0369A1;
+  --g-wave-back: rgba(56, 189, 248, .42);
+  --g-crest: rgba(255, 255, 255, .55);
+  --g-glare: rgba(255, 255, 255, .7);
+}
+
+.accuracy-gauge svg {
+  width: 40px;
+  height: 40px;
+  overflow: visible;
+  display: block;
+}
+
+.accuracy-gauge .liq-top { stop-color: #38BDF8; }
+.accuracy-gauge .liq-mid { stop-color: #0284C7; }
+.accuracy-gauge .liq-deep { stop-color: var(--g-deep); }
+.accuracy-gauge .gauge-card { fill: var(--g-card); }
+.accuracy-gauge .gauge-dash { stroke: var(--g-dash); }
+.accuracy-gauge .gauge-bowl { fill: var(--g-bowl); stroke: var(--g-inner); }
+.accuracy-gauge .gauge-wave-back { fill: var(--g-wave-back); }
+.accuracy-gauge .gauge-crest { stroke: var(--g-crest); }
+.accuracy-gauge .gauge-glare { stroke: var(--g-glare); }
+
+.accuracy-gauge .gauge-num {
+  font-family: var(--serif);
+  font-size: 52px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.accuracy-gauge .gauge-pct {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.accuracy-gauge .gauge-num--base { fill: var(--g-text); }
+.accuracy-gauge .gauge-pct--base { fill: var(--g-text2); }
+
+.accuracy-gauge .gauge-bubble {
+  fill: rgba(255, 255, 255, .32);
+  animation: gauge-rise 4.8s ease-in-out infinite;
+}
+.accuracy-gauge .gauge-bubble.b2 { animation-duration: 6.2s; animation-delay: 1.5s; }
+.accuracy-gauge .gauge-bubble.b3 { animation-duration: 4.1s; animation-delay: 2.8s; }
+
+@keyframes gauge-rise {
+  0% { transform: translateY(15px) scale(.8); opacity: 0; }
+  35% { opacity: .65; }
+  100% { transform: translateY(-85px) scale(1.15); opacity: 0; }
+}
+
+[data-theme="dark"] .accuracy-gauge {
+  --g-card: #121620;
+  --g-dash: #475569;
+  --g-bowl: #0E121A;
+  --g-inner: #1E293B;
+  --g-text: #F8FAFC;
+  --g-text2: #94A3B8;
+  --g-deep: #075985;
+  --g-wave-back: rgba(14, 165, 233, .35);
+  --g-crest: rgba(186, 230, 253, .45);
+  --g-glare: rgba(255, 255, 255, .14);
+}
+
 .topbar__actions {
   display: flex;
   align-items: center;
