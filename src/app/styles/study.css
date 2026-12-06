@@ -2339,7 +2339,7 @@
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
-  gap: 14px 34px;
+  gap: 16px 42px;
   padding-top: 22px;
   border-top: 1px solid rgba(255, 255, 255, .14);
 }
@@ -2347,21 +2347,21 @@
 .profile-hero__stats > div {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
 }
 
-.profile-hero__stats svg { color: var(--lime); }
+.profile-hero__stats svg { color: var(--gold); }
 
 .profile-hero__stats b {
   font-family: var(--serif);
-  font-size: var(--fs-title);
+  font-size: 32px;
   font-weight: 600;
   color: var(--ink-invert);
 }
 
-.profile-hero__stats b small { font-family: var(--sans); font-size: var(--fs-micro); color: rgba(255, 255, 255, .5); font-weight: 500; }
+.profile-hero__stats b small { font-family: var(--sans); font-size: var(--fs-body); color: rgba(255, 255, 255, .65); font-weight: 500; }
 
-.profile-hero__stats span { font-size: var(--fs-micro); color: rgba(255, 255, 255, .55); }
+.profile-hero__stats span { font-size: var(--fs-body); color: rgba(255, 255, 255, .8); }
 
 .profile-grid {
   display: grid;

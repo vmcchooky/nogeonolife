@@ -50,8 +50,8 @@ export function ProfileView({ progress, stats, profile, onLogin, onLogout, onAbo
           </div>
         </div>
         <div className="profile-hero__stats">
-          <div><Icon name="flame" size={15} /><b>{stats.streak}</b><span>ngày liên tiếp</span></div>
-          <div><Icon name="trophy" size={15} /><b>{unlockedCount}<small>/6</small></b><span>thành tựu</span></div>
+          <div><Icon name="flame" size={36} /><b>{stats.streak}</b><span>ngày liên tiếp</span></div>
+          <div><Icon name="trophy" size={36} /><b>{unlockedCount}<small>/6</small></b><span>thành tựu</span></div>
         </div>
       </section>
 

@@ -493,7 +493,7 @@ body { font-size: var(--fs-body); }
 
 .profile-hero { grid-template-columns: 1fr; padding: 24px 18px; border-radius: var(--radius); }
 
-.profile-hero__identity { grid-column: 1; flex-direction: column; align-items: flex-start; gap: 12px; }
+.profile-hero__identity { grid-column: 1; align-items: center; gap: 14px; }
 
 .profile-hero__avatar { width: 54px; height: 54px; flex-basis: 54px; font-size: var(--fs-title); }
 
