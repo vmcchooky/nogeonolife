@@ -669,7 +669,6 @@ export function StudyApp() {
 
           {page === "about" && (
             <AboutView
-              onBack={() => navigate("profile")}
               onStart={() => navigate("journey")}
             />
           )}

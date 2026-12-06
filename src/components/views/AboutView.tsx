@@ -1,13 +1,17 @@
 "use client";
 
 import { Icon } from "@/components/Icon";
+import { RoleIcon, type RoleIconName } from "@/components/RoleIcon";
 
-const STUDENTS = [
-  { name: "Nguyễn Minh Anh", initial: "A" },
-  { name: "Trần Quốc Bảo", initial: "B" },
-  { name: "Lê Thanh Thảo", initial: "T" },
-  { name: "Phạm Gia Huy", initial: "H" },
-  { name: "Võ Ngọc Trâm", initial: "T" },
+const TEAM: { name: string; role: string; icon: RoleIconName }[] = [
+  { name: "Đoàn Như Huỳnh", role: "Điều phối dự án", icon: "coordinate" },
+  { name: "Trần Ngọc Khánh Linh", role: "Thiết kế giao diện", icon: "design" },
+  { name: "Trần Nguyễn Hồng Kim", role: "Thiết kế giao diện", icon: "design" },
+  { name: "Cao Nguyễn Khả Nhi", role: "Biên soạn nội dung", icon: "content" },
+  { name: "Nguyễn Ngọc Bảo Trân", role: "Biên soạn nội dung", icon: "content" },
+  { name: "Phạm Kim Son", role: "Biên soạn nội dung", icon: "content" },
+  { name: "Đặng Thị Huỳnh Như", role: "Đề xuất ý tưởng", icon: "idea" },
+  { name: "Nguyễn Ngọc Trúc Vy", role: "Đề xuất ý tưởng", icon: "idea" },
 ];
 
 const FEATURES = [
@@ -44,18 +48,12 @@ function CompassMark() {
 }
 
 export function AboutView({
-  onBack,
   onStart,
 }: {
-  onBack: () => void;
   onStart: () => void;
 }) {
   return (
     <>
-      <button type="button" className="about-back" onClick={onBack}>
-        <Icon name="arrow-left" size={15} /> Hồ sơ
-      </button>
-
       <header className="alp-hero">
         <div className="alp-lockup">
           <CompassMark />
@@ -63,9 +61,8 @@ export function AboutView({
         </div>
         <h1>Ôn Địa lí 11 bằng một chuyến đi qua thế giới.</h1>
         <p className="alp-lede">
-          Nogeonolife là ứng dụng ôn tập Địa lí lớp 11 do chúng tôi, học sinh
-          lớp 11AX Trường THPT Cái Bè, lên ý tưởng. 21 bài học được xếp thành
-          8 chặng trên bản đồ thế giới.
+          Nogeonolife là ứng dụng ôn tập Địa lí lớp 11. 21 bài học được xếp
+          thành 8 chặng trên bản đồ thế giới.
         </p>
         <button type="button" className="alp-btn" onClick={onStart}>
           Bắt đầu chặng đầu tiên
@@ -81,10 +78,9 @@ export function AboutView({
             trên bản đồ.
           </p>
           <p>
-            Chúng tôi lên ý tưởng và đặt yêu cầu cho ứng dụng. Trong suốt quá
-            trình dùng thử, đội ngũ của chúng tôi đã góp ý để ứng dụng phù
-            hợp hơn với học sinh, dễ tiếp cận hơn và hỗ trợ các bạn ôn tập
-            môn Địa lí tốt hơn.
+            Ứng dụng được xây dựng và cải tiến qua nhiều vòng dùng thử cùng
+            học sinh, để nội dung sát chương trình, dễ tiếp cận và hỗ trợ ôn
+            tập môn Địa lí tốt hơn.
           </p>
         </div>
       </section>
@@ -103,41 +99,44 @@ export function AboutView({
       </section>
 
       <section className="alp-block">
-        <h2>Chủ dự án</h2>
-        <p className="alp-sub">Chúng tôi là học sinh lớp 11AX, Trường THPT Cái Bè.</p>
+        <h2>Đội ngũ phát triển</h2>
+        <p className="alp-sub">Những người trực tiếp xây dựng Nogeonolife.</p>
         <div className="alp-people">
-          {STUDENTS.map((student) => (
-            <article className="alp-person" key={student.name}>
+          {TEAM.map((member) => (
+            <article className="alp-person" key={member.name}>
               <div className="alp-avatar" aria-hidden="true">
-                {student.initial}
+                <RoleIcon name={member.icon} />
               </div>
               <div>
-                <h3>{student.name}</h3>
-                <p>Lớp 11AX · Trường THPT Cái Bè</p>
+                <h3>{member.name}</h3>
+                <p>{member.role}</p>
               </div>
             </article>
           ))}
+
+          <article className="alp-person">
+            <a
+              className="alp-avatar-link"
+              href="https://www.facebook.com/chooky.vmc/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook của Võ Mạnh Cường"
+            >
+              <span className="alp-avatar" aria-hidden="true">
+                <RoleIcon name="advisor" />
+              </span>
+            </a>
+            <div>
+              <h3>Võ Mạnh Cường</h3>
+              <p>Cố vấn chuyên môn</p>
+            </div>
+          </article>
         </div>
       </section>
 
       <section className="alp-block">
-        <h2>Đơn vị phát triển</h2>
+        <h2>Đơn vị phát hành</h2>
         <div className="alp-people">
-          <article className="alp-person">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              className="alp-avatar alp-avatar--img"
-              src="https://quorix.io.vn/images/brand/mascot/gopher.webp"
-              alt="Avatar Võ Mạnh Cường"
-              width={112}
-              height={112}
-            />
-            <div>
-              <h3>Võ Mạnh Cường</h3>
-              <p>Thiết kế &amp; phát triển</p>
-            </div>
-          </article>
-
           <article className="alp-person">
             <div className="alp-logo" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -145,7 +144,14 @@ export function AboutView({
             </div>
             <div>
               <h3>Quorix Việt Nam</h3>
-              <p>quorix.io.vn</p>
+              <div className="alp-pub-links">
+                <a href="https://quorix.io.vn" target="_blank" rel="noreferrer">
+                  Website <Icon name="arrow-up-right" size={12} />
+                </a>
+                <a href="https://www.facebook.com/quorixvietnam" target="_blank" rel="noreferrer">
+                  Fanpage <Icon name="arrow-up-right" size={12} />
+                </a>
+              </div>
             </div>
           </article>
         </div>
@@ -153,7 +159,7 @@ export function AboutView({
 
       <footer className="alp-foot">
         <p>Tiến độ học được lưu ngay trên thiết bị của bạn.</p>
-        <p>© 2026 Nhóm học sinh lớp 11AX · Trường THPT Cái Bè · <span className="alp-foot__pub">Phát hành bởi Quorix Việt Nam</span></p>
+        <p>© 2026 Nogeonolife · <span className="alp-foot__pub">Phát hành bởi Quorix Việt Nam</span></p>
       </footer>
     </>
   );
