@@ -151,9 +151,9 @@
   justify-content: space-between;
   gap: 10px;
   width: 100%;
-  padding: 12px 4px;
-  font-size: var(--fs-small);
-  font-weight: 600;
+  padding: 15px 4px;
+  font-size: var(--fs-lead);
+  font-weight: 700;
   color: var(--ink);
   text-align: left;
 }

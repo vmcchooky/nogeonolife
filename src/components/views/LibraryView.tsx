@@ -404,7 +404,7 @@ export function LibraryView(props: Props) {
               onClick={() => setIndexOpen((value) => !value)}
             >
               <span>Mục lục · {visibleCount} bài</span>
-              <Icon name="chevron-down" size={16} />
+              <Icon name="chevron-down" size={20} />
             </button>
             <div className="lesson-index__scroll" ref={scrollRef}>
               {visibleRegions.map(({ region: item, lessons: groupLessons }) => {
