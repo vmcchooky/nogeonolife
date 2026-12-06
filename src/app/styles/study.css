@@ -2922,3 +2922,19 @@
   color: var(--muted);
   font-size: var(--fs-small);
 }
+
+/* Privacy policy: standalone legal page, quiet document styling */
+.privacy-page { min-height: 100dvh; background: var(--paper); color: var(--ink); }
+.privacy-inner { max-width: 720px; margin: 0 auto; padding: 28px 20px 56px; }
+.privacy-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 36px; }
+.privacy-brand { display: inline-flex; align-items: center; gap: 10px; }
+.privacy-brand strong { font-size: var(--fs-lead); letter-spacing: .14em; }
+.privacy-back { color: var(--forest); font-size: var(--fs-small); font-weight: 600; text-decoration: none; }
+.privacy-page h1 { font-family: var(--serif); font-size: var(--fs-display); font-weight: 600; margin-bottom: 8px; }
+.privacy-meta { color: var(--ink-2); font-size: var(--fs-small); margin-bottom: 20px; }
+.privacy-lead { font-size: var(--fs-lead); line-height: 1.65; margin-bottom: 28px; }
+.privacy-page h2 { font-size: var(--fs-title); font-weight: 700; margin: 28px 0 10px; }
+.privacy-page p, .privacy-page li { font-size: var(--fs-body); line-height: 1.7; }
+.privacy-page ul { padding-left: 20px; display: grid; gap: 8px; }
+.privacy-page a { color: var(--forest); }
+.privacy-foot { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: var(--fs-small); line-height: 1.6; }
