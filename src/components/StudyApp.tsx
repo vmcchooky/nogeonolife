@@ -5,6 +5,7 @@ import { Icon, type IconName } from "@/components/Icon";
 import LogoMark from "@/components/LogoMark";
 import { StatusGlyph } from "@/components/StatusGlyph";
 import { AuthDialog } from "@/components/AuthDialog";
+import { AccuracyGauge } from "@/components/AccuracyGauge";
 import { HomeView } from "@/components/views/HomeView";
 import { JourneyView } from "@/components/views/JourneyView";
 import { LibraryView } from "@/components/views/LibraryView";
@@ -209,6 +210,9 @@ export function StudyApp() {
   const [practiceRequest, setPracticeRequest] = useState<PracticeRequest | null>(null);
 
   const stats = useMemo(() => (ready ? getStudyStats(progress) : null), [ready, progress]);
+  // Con dấu chính xác của trang Luyện tập, nay nằm trên thanh header.
+  const practiceTotal = progress.attempts.reduce((sum, attempt) => sum + attempt.total, 0);
+  const practiceAccuracy = practiceTotal ? Math.round((progress.attempts.reduce((sum, attempt) => sum + attempt.correct, 0) / practiceTotal) * 100) : 0;
   const currentLesson = lessonById.get(selectedLessonId) ?? lessons[0];
   const currentRegion = regionByLesson.get(selectedLessonId) ?? regionById.get(selectedRegionId) ?? regions[0];
   const currentMission = missionByLesson.get(selectedLessonId);
@@ -548,9 +552,15 @@ export function StudyApp() {
       <main className="main">
         <header className="topbar">
           <div className="topbar__crumb">
-            <span>NOGEONOLIFE</span>
-            <Icon name="chevron-right" size={12} />
-            <b>{pageInfo.title}</b>
+            {page === "practice" ? (
+              <AccuracyGauge value={practiceAccuracy} />
+            ) : (
+              <>
+                <span>NOGEONOLIFE</span>
+                <Icon name="chevron-right" size={12} />
+                <b>{pageInfo.title}</b>
+              </>
+            )}
           </div>
           <div className="topbar__actions">
             <span className="xp-pill"><Icon name="star" size={13} filled /> <b>{stats.xp}</b> XP</span>

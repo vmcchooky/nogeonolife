@@ -283,6 +283,11 @@ body { font-size: var(--fs-body); }
 .topbar__crumb span,
   .topbar__crumb svg { display: none; }
 
+/* Nhưng đồng hồ chính xác ở trang Luyện tập phải hiện cả trên mobile —
+   nó thay đúng vị trí chữ tiêu đề vừa bị quy tắc trên ẩn. */
+.topbar__crumb .accuracy-gauge { display: inline-flex; }
+.topbar__crumb .accuracy-gauge svg { display: block; }
+
 .topbar__crumb b { font-size: var(--fs-small); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .topbar__actions { gap: 7px; flex: 0 0 auto; }

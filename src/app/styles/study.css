@@ -48,9 +48,10 @@
   min-height: 44px;
   padding: 8px 15px;
   border-radius: var(--radius-pill);
-  font-size: var(--fs-body);
+  font-size: var(--fs-small);
   font-weight: 500;
   color: var(--muted);
+  white-space: nowrap;
   transition: color .25s var(--ease-glide);
 }
 
@@ -1299,50 +1300,6 @@
 }
 
 /* --------------------------------------------------------------- practice -- */
-
-/* Trang Luyện tập không còn tiêu đề chữ — đầu trang chỉ còn con dấu
-   chính xác, giữ nó ở phía phải như bố cục cũ. */
-.page--practice > .page-head { justify-content: flex-end; }
-
-.practice-seal {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  flex: 0 0 auto;
-}
-
-.practice-seal__ring {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 92px;
-  height: 92px;
-  border-radius: 50%;
-  border: 1px dashed var(--line-strong);
-  background: var(--surface);
-  box-shadow: inset 0 0 0 5px var(--surface), inset 0 0 0 6px var(--line);
-}
-
-.practice-seal__ring strong {
-  font-family: var(--serif);
-  font-size: var(--fs-display);
-  font-weight: 500;
-  line-height: 1;
-}
-
-.practice-seal__ring strong small { font-size: var(--fs-small); color: var(--faint); }
-
-.practice-seal__ring span {
-  margin-top: 3px;
-  font-size: var(--fs-graphic-s);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--faint);
-}
-
-.practice-seal > small { font-size: var(--fs-graphic); color: var(--faint); }
 
 .practice-modes {
   display: grid;

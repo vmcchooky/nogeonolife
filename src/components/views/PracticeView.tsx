@@ -84,8 +84,6 @@ export function PracticeView({ progress, request, onFinish, onGoHome, onOpenLess
   }, []);
 
   const question = session?.[index];
-  const totalAnswers = progress.attempts.reduce((sum, attempt) => sum + attempt.total, 0);
-  const accuracy = totalAnswers ? Math.round((progress.attempts.reduce((sum, attempt) => sum + attempt.correct, 0) / totalAnswers) * 100) : 0;
   const bankSize = regions.reduce((sum, region) => sum + regionQuestionCount(region.id), 0);
 
   function selectOption(id: string) {
@@ -365,16 +363,6 @@ export function PracticeView({ progress, request, onFinish, onGoHome, onOpenLess
   /* ----------------------------- landing ----------------------------- */
   return (
     <div className="page page--practice">
-      <header className="page-head page-head--tight">
-        <div className="practice-seal">
-          <div className="practice-seal__ring">
-            <strong>{accuracy}<small>%</small></strong>
-            <span>chính xác</span>
-          </div>
-          <small>{totalAnswers} câu đã làm</small>
-        </div>
-      </header>
-
       <div className="practice-modes">
         {modes.map(({ focus: modeFocus, title, icon: iconName }, index) => (
           <button
