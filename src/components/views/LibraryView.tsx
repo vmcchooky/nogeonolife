@@ -320,6 +320,7 @@ export function LibraryView(props: Props) {
 
   const [indexOpen, setIndexOpen] = useState(false);
   const [sheetIndex, setSheetIndex] = useState<number | null>(null);
+  const [selectionActive, setSelectionActive] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
   const readerRef = useRef<HTMLElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -478,6 +479,7 @@ export function LibraryView(props: Props) {
               <span>Mục lục · {visibleCount} bài</span>
               <Icon name="chevron-down" size={20} />
             </button>
+            <div className="lesson-index__collapse">
             <div className="lesson-index__scroll" ref={scrollRef}>
               {visibleRegions.map(({ region: item, lessons: groupLessons }) => {
                 const groupDone = item.lessonIds.filter((id) => progress.completedLessons.includes(id)).length;
@@ -520,6 +522,7 @@ export function LibraryView(props: Props) {
                 </div>
               )}
             </div>
+            </div>
           </aside>
 
           <article className="card reader" key={lesson.id} ref={readerRef}>
@@ -548,6 +551,7 @@ export function LibraryView(props: Props) {
                   highlights={highlights}
                   onAddHighlight={props.onAddHighlight}
                   onRemoveHighlight={props.onRemoveHighlight}
+                  onSelectionActiveChange={setSelectionActive}
                 />
 
                 <section className="note-card">
@@ -593,6 +597,7 @@ export function LibraryView(props: Props) {
             {lessonMode === "read" && (
               <SpeechFab
                 lessonId={lesson.id}
+                suppressed={selectionActive}
                 getText={() => {
                   const rich = readerRef.current?.querySelector<HTMLElement>(".rich");
                   const body = rich?.innerText ?? "";

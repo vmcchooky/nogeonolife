@@ -715,9 +715,12 @@ export function StudyApp() {
           )}
         </div>
 
-        <footer className="page-footer">
-          <span>NOGEONOLIFE · Địa lí 11 · Kết nối tri thức</span>
-        </footer>
+        {/* Trang About đã có footer riêng trong nội dung của nó. */}
+        {page !== "about" && (
+          <footer className="page-footer">
+            <span>NOGEONOLIFE · Địa lí 11 · Kết nối tri thức</span>
+          </footer>
+        )}
       </main>
 
       <nav className="mobile-nav" aria-label="Điều hướng trên điện thoại" ref={mobileNavRef}>

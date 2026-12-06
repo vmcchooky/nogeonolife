@@ -8,6 +8,7 @@ type Props = {
   highlights: string[];
   onAddHighlight: (text: string) => void;
   onRemoveHighlight: (text: string) => void;
+  onSelectionActiveChange?: (active: boolean) => void;
 };
 
 function cleanLessonHtml(html: string) {
@@ -44,9 +45,15 @@ function applyHighlights(root: HTMLElement, highlights: string[]) {
   }
 }
 
-export function LessonBody({ html, highlights, onAddHighlight, onRemoveHighlight }: Props) {
+export function LessonBody({ html, highlights, onAddHighlight, onRemoveHighlight, onSelectionActiveChange }: Props) {
   const contentRef = useRef<HTMLDivElement>(null);
   const [selection, setSelection] = useState("");
+
+  /* Báo ra ngoài khi thanh Lưu highlight đang hiện, để nút nghe đọc
+     bài tự ẩn đi — hai nút cùng neo góc phải dưới sẽ đè lên nhau. */
+  useEffect(() => {
+    onSelectionActiveChange?.(selection !== "");
+  }, [selection, onSelectionActiveChange]);
 
   useEffect(() => {
     if (!contentRef.current) return;

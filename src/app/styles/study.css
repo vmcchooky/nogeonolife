@@ -200,6 +200,11 @@
 
 .lesson-index__scroll::-webkit-scrollbar { display: none; }
 
+/* Khung bọc vùng trượt của mục lục: trên desktop tan vào bố cục
+   (display: contents); ở mobile nó là khung grid 0fr → 1fr để mục lục
+   xổ xuống có nhịp thay vì bật/tắt cứng (xem responsive.css). */
+.lesson-index__collapse { display: contents; }
+
 .lesson-group { padding: 10px 0 4px; }
 
 .lesson-group header {
@@ -331,11 +336,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  /* Bấm giữ để nghe lại từ đầu: chặn menu ngữ cảnh, bôi chọn và cuộn trang. */
+  -webkit-touch-callout: none;
+  user-select: none;
+  touch-action: none;
   transition: transform .38s var(--ease-glide), opacity .3s ease, background-color .25s ease, box-shadow .25s ease;
 }
 
 /* Nhàn rỗi: trượt ẩn hẳn sang phải, khỏi che chữ khi đọc. */
 .tts-fab.is-hidden { transform: translateX(calc(100% + 26px)); opacity: 0; pointer-events: none; }
+
+/* Đang bấm giữ (chưa tới mốc nghe lại): vòng vàng báo đang giữ. */
+.tts-fab.is-holding { box-shadow: 0 0 0 5px var(--gold), 0 4px 14px rgba(53, 89, 130, .42); }
+.tts-fab.is-holding .tts-fab__icon-box { transform: scale(1.18); }
 
 .tts-fab:active { transform: scale(.93); }
 
@@ -351,7 +364,7 @@
   .tts-fab:hover { transform: translateY(-1.5px); }
 }
 
-.tts-fab__icon-box { width: 22px; height: 22px; position: relative; display: flex; align-items: center; justify-content: center; }
+.tts-fab__icon-box { width: 22px; height: 22px; position: relative; display: flex; align-items: center; justify-content: center; transition: transform .25s var(--ease-spring); }
 
 .tts-fab__icon { position: absolute; width: 100%; height: 100%; transition: opacity .2s ease, transform .28s var(--ease-spring); }
 

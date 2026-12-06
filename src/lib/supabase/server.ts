@@ -8,7 +8,7 @@ export function getSupabaseConfig() {
 }
 
 export function isCloudConfigured() {
-  return Boolean(getSupabaseConfig() && process.env.SUPABASE_SERVICE_ROLE_KEY);
+  return Boolean(getSupabaseConfig() && (process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY));
 }
 
 export async function createSupabaseServerClient() {
