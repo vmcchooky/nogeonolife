@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { Icon } from "@/components/Icon";
 
 const STUDENTS = [
@@ -27,20 +26,20 @@ const FEATURES = [
 ];
 
 function CompassMark() {
+  // Code SVG logo la bàn chính xác của app (LogoMark): vòng mảnh, kim
+  // Đông-Bắc #355982, nửa còn lại và vòng đen trên nền sáng. Nhóm kim
+  // (hai polygon) xoay tròn quanh tâm nhờ class alp-needle-spin.
   return (
-    <svg className="alp-compass" viewBox="0 0 100 100" role="img" aria-label="Logo la bàn Nogeonolife">
-      <circle cx="50" cy="50" r="48" className="alp-compass__disc" />
-      <circle cx="50" cy="50" r="38" className="alp-compass__inner" />
-      <g transform="rotate(45 50 50)">
-        <g className="alp-needle">
-          <polygon points="50,12 56,50 50,50" className="alp-needle__a" />
-          <polygon points="50,12 44,50 50,50" className="alp-needle__b" />
-          <polygon points="50,88 56,50 50,50" className="alp-needle__c" />
-          <polygon points="50,88 44,50 50,50" className="alp-needle__d" />
+    <div className="alp-badge">
+      <svg viewBox="0 0 64 64" width="84" height="84" fill="none" role="img" aria-label="Logo la bàn Nogeonolife">
+        <circle cx="32" cy="32" r="24" stroke="#09090B" strokeWidth="4.5" />
+        <g className="alp-needle-spin">
+          <polygon points="45,19 36,36 28,28" fill="#355982" />
+          <polygon points="19,45 28,28 36,36" fill="#09090B" />
         </g>
-      </g>
-      <circle cx="50" cy="50" r="3" className="alp-compass__hub" />
-    </svg>
+        <circle cx="32" cy="32" r="2.8" fill="#FFFFFF" />
+      </svg>
+    </div>
   );
 }
 
@@ -73,7 +72,7 @@ export function AboutView({
         </button>
       </header>
 
-      <section className="alp-block">
+      <section className="alp-block alp-block--center">
         <h2>Vì sao chúng tôi làm app này</h2>
         <div className="alp-prose">
           <p>
@@ -122,7 +121,7 @@ export function AboutView({
       </section>
 
       <section className="alp-block">
-        <h2>Đơn vị phát triển theo ủy thác</h2>
+        <h2>Đơn vị phát triển</h2>
         <div className="alp-people">
           <article className="alp-person">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -141,7 +140,8 @@ export function AboutView({
 
           <article className="alp-person">
             <div className="alp-logo" aria-hidden="true">
-              <Image src="/quorix-logo.svg" alt="" width={88} height={88} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="https://quorix.io.vn/images/brand/quorixAVT.jpg" alt="" width={112} height={112} />
             </div>
             <div>
               <h3>Quorix Việt Nam</h3>
