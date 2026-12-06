@@ -5,6 +5,8 @@ import { Icon, type IconName } from "@/components/Icon";
 import LogoMark from "@/components/LogoMark";
 import { StatusGlyph } from "@/components/StatusGlyph";
 import { AuthDialog } from "@/components/AuthDialog";
+import { BoostGate } from "@/components/BoostGate";
+import { signInWithGoogle } from "@/lib/supabase/client";
 import { HomeView } from "@/components/views/HomeView";
 import { JourneyView } from "@/components/views/JourneyView";
 import { LibraryView } from "@/components/views/LibraryView";
@@ -15,7 +17,7 @@ import { lessonById, lessons, regionById, regionByLesson, regions } from "@/lib/
 import { missionByLesson } from "@/lib/missions";
 import {
   achievementDefinitions, completeLesson, emptyProgress, getStudyStats,
-  LOCAL_PROGRESS_KEY, logActivity, markAchievementsSeen, markLessonRead, markMissionDone,
+  LOCAL_PROGRESS_KEY, logActivity, mergeProgress, markAchievementsSeen, markLessonRead, markMissionDone,
   newestUnlocks, normalizeProgress,
   recordAttempt, updateHighlights, updateNote,
 } from "@/lib/progress";
@@ -115,6 +117,9 @@ export function StudyApp() {
   const [cloudConfigured, setCloudConfigured] = useState(false);
   const [ready, setReady] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
+  const [showBoost, setShowBoost] = useState(false);
+  const [boostGoogleBusy, setBoostGoogleBusy] = useState(false);
+  const [boostError, setBoostError] = useState("");
   const [selectedRegionId, setSelectedRegionId] = useState(regions[0].id);
   const [selectedLessonId, setSelectedLessonId] = useState(lessons[0].id);
   const [libraryTab, setLibraryTab] = useState<LibraryTab>("lessons");
@@ -297,8 +302,11 @@ export function StudyApp() {
           const saved = await fetch("/api/progress", { cache: "no-store" });
           if (saved.ok) {
             const cloud = await saved.json();
-            local = normalizeProgress(cloud.progress);
+            local = mergeProgress(local, normalizeProgress(cloud.progress));
           }
+        }
+        if (auth.configured && !auth.profile && sessionStorage.getItem("ngnl-boost-skip") !== "1") {
+          setShowBoost(true);
         }
       } catch { /* offline: the local copy is the source of truth */ }
 
@@ -458,17 +466,15 @@ export function StudyApp() {
   }
 
   async function handleAuthSuccess(nextProfile: Profile) {
+    setShowBoost(false);
     setCloudConfigured(true);
     setSyncError(false);
     try {
       const response = await fetch("/api/progress", { cache: "no-store" });
       if (response.ok) {
         const body = await response.json();
-        const cloudProgress = normalizeProgress(body.progress);
-        const cloudHasData = cloudProgress.completedLessons.length || cloudProgress.attempts.length;
-        const localHasData = progress.completedLessons.length || progress.attempts.length;
-        if (cloudHasData) setProgress(markAchievementsSeen(cloudProgress, Object.keys(cloudProgress.achievementUnlocks)));
-        else if (localHasData) setProgress(progress);
+        const merged = mergeProgress(progress, normalizeProgress(body.progress));
+        setProgress(markAchievementsSeen(merged, Object.keys(merged.achievementUnlocks)));
       }
     } catch { setSyncError(true); }
     setProfile(nextProfile);
@@ -478,6 +484,10 @@ export function StudyApp() {
   async function logOut() {
     await fetch("/api/auth/logout", { method: "POST" }).catch(() => undefined);
     setProfile(null);
+    if (cloudConfigured) {
+      sessionStorage.removeItem("ngnl-boost-skip");
+      setShowBoost(true);
+    }
     setProgress(emptyProgress());
     localStorage.removeItem(LOCAL_PROGRESS_KEY);
     setPage("home");
@@ -498,6 +508,37 @@ export function StudyApp() {
           <span>Đang mở tập bản đồ…</span>
         </div>
       </div>
+    );
+  }
+
+  async function boostGoogle() {
+    setBoostError("");
+    setBoostGoogleBusy(true);
+    try {
+      await signInWithGoogle();
+    } catch (reason) {
+      setBoostError(reason instanceof Error ? reason.message : "Chưa thể mở đăng nhập Google lúc này.");
+      setBoostGoogleBusy(false);
+    }
+  }
+
+  function boostGuest() {
+    sessionStorage.setItem("ngnl-boost-skip", "1");
+    setShowBoost(false);
+  }
+
+  if (showBoost && !profile) {
+    return (
+      <>
+        <BoostGate
+          googleBusy={boostGoogleBusy}
+          error={boostError}
+          onGoogle={boostGoogle}
+          onUsername={() => setAuthOpen(true)}
+          onGuest={boostGuest}
+        />
+        <AuthDialog open={authOpen} configured={cloudConfigured} onClose={() => setAuthOpen(false)} onSuccess={handleAuthSuccess} />
+      </>
     );
   }
 
@@ -536,7 +577,7 @@ export function StudyApp() {
 
         <div className="sidebar__bottom">
           <button className="profile-mini" type="button" onClick={() => navigate("profile")}>
-            <span className="avatar">{(profile?.displayName ?? "N").slice(0, 1).toLocaleUpperCase("vi")}</span>
+            <span className="avatar">{profile?.avatarUrl ? <img src={profile.avatarUrl} alt="" /> : (profile?.displayName ?? "N").slice(0, 1).toLocaleUpperCase("vi")}</span>
             <span className="profile-mini__copy">
               <b>{profile?.displayName ?? "Nhà thám hiểm"}</b>
               {profile && <small>@{profile.username}</small>}
@@ -568,7 +609,7 @@ export function StudyApp() {
               <Icon name={theme === "dark" ? "sun" : "moon"} size={15} />
             </button>
             <button className="top-avatar" type="button" onClick={() => navigate("profile")} aria-label="Mở hồ sơ">
-              {(profile?.displayName ?? "N").slice(0, 1).toLocaleUpperCase("vi")}
+              {profile?.avatarUrl ? <img src={profile.avatarUrl} alt="" /> : (profile?.displayName ?? "N").slice(0, 1).toLocaleUpperCase("vi")}
             </button>
           </div>
         </header>

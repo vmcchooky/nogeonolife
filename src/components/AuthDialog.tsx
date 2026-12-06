@@ -2,6 +2,8 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { Icon } from "@/components/Icon";
+import { GoogleMark } from "@/components/GoogleMark";
+import { signInWithGoogle } from "@/lib/supabase/client";
 import type { Profile } from "@/lib/types";
 
 type Props = {
@@ -19,6 +21,18 @@ export function AuthDialog({ open, configured, onClose, onSuccess }: Props) {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [googleBusy, setGoogleBusy] = useState(false);
+
+  async function google() {
+    setError("");
+    setGoogleBusy(true);
+    try {
+      await signInWithGoogle();
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Chưa thể mở đăng nhập Google lúc này.");
+      setGoogleBusy(false);
+    }
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -54,7 +68,6 @@ export function AuthDialog({ open, configured, onClose, onSuccess }: Props) {
     <div className="dialog-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <section className="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-heading">
         <button className="dialog-close icon-button" type="button" onClick={onClose} aria-label="Đóng"><Icon name="close" size={18} /></button>
-        <div className="auth-mark"><Icon name="lock" size={19} /></div>
         <p className="eyebrow">HỒ SƠ NHÀ THÁM HIỂM</p>
         <h2 id="auth-heading">{registerMode ? "Bắt đầu hành trình" : "Chào mừng trở lại"}</h2>
         {!configured ? (
@@ -62,6 +75,12 @@ export function AuthDialog({ open, configured, onClose, onSuccess }: Props) {
             <b>Bản xem thử đang hoạt động</b>
           </div>
         ) : (
+          <>
+          <button className="auth-google" type="button" onClick={google} disabled={googleBusy}>
+            <GoogleMark size={18} />
+            {googleBusy ? "Đang mở Google…" : "Tiếp tục với Google"}
+          </button>
+          <p className="auth-divider"><span>hoặc bằng tên tài khoản</span></p>
           <form className="auth-form" onSubmit={submit}>
             {registerMode && <label>Tên hiển thị<input autoComplete="nickname" maxLength={32} value={displayName} onChange={(event) => setDisplayName(event.target.value)} placeholder="Ví dụ: Minh Anh" /></label>}
             <label>Tên tài khoản<input autoComplete="username" required minLength={3} maxLength={20} pattern="[A-Za-z0-9_]{3,20}" value={username} onChange={(event) => setUsername(event.target.value)} placeholder="3–20 ký tự, chữ không dấu hoặc _" /></label>
@@ -70,6 +89,7 @@ export function AuthDialog({ open, configured, onClose, onSuccess }: Props) {
             <button className="button button--primary button--full" disabled={busy} type="submit">{busy ? "Đang kết nối…" : registerMode ? "Tạo tài khoản" : "Đăng nhập"}<Icon name="arrow-right" size={17} /></button>
             <p className="auth-switch">{registerMode ? "Đã có tài khoản?" : "Chưa có tài khoản?"} <button type="button" onClick={() => { setRegisterMode((value) => !value); setError(""); }}>{registerMode ? "Đăng nhập" : "Tạo tài khoản"}</button></p>
           </form>
+          </>
         )}
       </section>
     </div>

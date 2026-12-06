@@ -90,6 +90,7 @@ export type StudentProgress = {
 export type Profile = {
   username: string;
   displayName: string;
+  avatarUrl?: string;
 };
 
 /* ------------------------------------------------------------------ */
