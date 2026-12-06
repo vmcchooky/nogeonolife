@@ -153,7 +153,7 @@ export function AboutView({
 
       <footer className="alp-foot">
         <p>Tiến độ học được lưu ngay trên thiết bị của bạn.</p>
-        <p>© 2026 Nhóm học sinh lớp 11AX · Trường THPT Cái Bè · Phát triển theo ủy thác bởi Quorix Việt Nam</p>
+        <p>© 2026 Nhóm học sinh lớp 11AX · Trường THPT Cái Bè · <span className="alp-foot__pub">Phát hành bởi Quorix Việt Nam</span></p>
       </footer>
     </>
   );
