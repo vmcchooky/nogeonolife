@@ -58,6 +58,9 @@
 @media (max-width: 960px) {
 .app { grid-template-columns: minmax(0, 1fr); }
 
+/* Nút nghe đọc bài học nổi trên menu mobile. */
+.tts-fab { right: 16px; bottom: calc(88px + env(safe-area-inset-bottom)); }
+
 /* Thanh hành động của phòng luyện ghim trên menu mobile, luôn vừa tay bấm. */
 .quiz-card__foot { bottom: calc(86px + env(safe-area-inset-bottom)); }
 
