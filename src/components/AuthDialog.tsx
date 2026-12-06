@@ -3,7 +3,6 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { GoogleMark } from "@/components/GoogleMark";
-import { signInWithGoogle } from "@/lib/supabase/client";
 import type { Profile } from "@/lib/types";
 
 type Props = {
@@ -27,6 +26,7 @@ export function AuthDialog({ open, configured, onClose, onSuccess }: Props) {
     setError("");
     setGoogleBusy(true);
     try {
+      const { signInWithGoogle } = await import("@/lib/supabase/client");
       await signInWithGoogle();
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Chưa thể mở đăng nhập Google lúc này.");
