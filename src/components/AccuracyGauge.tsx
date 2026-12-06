@@ -17,7 +17,10 @@ export function AccuracyGauge({ value }: { value: number }) {
   const numBaseRef = useRef<SVGTSpanElement>(null);
   const numWaveRef = useRef<SVGTSpanElement>(null);
   const targetRef = useRef(value);
-  targetRef.current = value;
+
+  useEffect(() => {
+    targetRef.current = value;
+  }, [value]);
 
   useEffect(() => {
     const START_X = 24;

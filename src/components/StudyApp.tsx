@@ -646,7 +646,6 @@ export function StudyApp() {
           {page === "practice" && (
             <PracticeView
               key={practiceRequest?.nonce ?? "practice"}
-              progress={progress}
               request={practiceRequest}
               onFinish={finishPractice}
               onGoHome={() => navigate("home")}

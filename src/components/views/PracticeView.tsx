@@ -7,7 +7,7 @@ import {
   answerLabel, buildSession, difficultyLabels, evaluateResponse, regionQuestionCount,
   responseLabel, trueFalseKey, typeLabels, type PracticeFocus,
 } from "@/lib/questions";
-import type { PracticeRecord, QuestionResponse, QuizQuestion, StudentProgress } from "@/lib/types";
+import type { PracticeRecord, QuestionResponse, QuizQuestion } from "@/lib/types";
 import { Kicker } from "@/components/ui";
 
 export type PracticeRequest = {
@@ -18,7 +18,6 @@ export type PracticeRequest = {
 };
 
 type Props = {
-  progress: StudentProgress;
   request: PracticeRequest | null;
   onFinish: (records: PracticeRecord[], focus: PracticeFocus) => void;
   onGoHome: () => void;
@@ -51,7 +50,7 @@ function scoreLabel(correct: number, total: number) {
   return { title: "Một khởi đầu mới.", note: "Không sao cả. Mỗi lượt thử giúp bạn biết mình cần ôn gì." };
 }
 
-export function PracticeView({ progress, request, onFinish, onGoHome, onOpenLesson }: Props) {
+export function PracticeView({ request, onFinish, onGoHome, onOpenLesson }: Props) {
   /* A request mounts this view under a new key, so the session can be derived
      once in the state initialiser instead of starting it from an effect. */
   const [session, setSession] = useState<QuizQuestion[] | null>(() => (
