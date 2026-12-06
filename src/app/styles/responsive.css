@@ -542,3 +542,11 @@ body { font-size: var(--fs-body); }
   }
 
 }
+
+@media (max-width: 720px) {
+  .review-row { gap: 8px; padding: 12px; }
+
+  .review-row__details summary { flex-direction: column; gap: 6px; }
+
+  .review-row__toggle { align-self: flex-end; }
+}

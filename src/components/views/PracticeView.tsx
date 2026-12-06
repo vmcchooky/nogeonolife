@@ -44,14 +44,21 @@ const focusCopy: Record<PracticeFocus, { title: string }> = {
   region: { title: "Ôn theo chặng" },
 };
 
-const modes: { focus: PracticeFocus; title: string; icon: IconName }[] = [
-  { focus: "mixed", title: "Lượt tổng hợp", icon: "sparkles" },
-  { focus: "skills", title: "Tính toán địa lí", icon: "target" },
-  { focus: "data", title: "Đọc dữ liệu", icon: "map" },
+const modes: { focus: PracticeFocus; title: string; detail: string; icon: IconName }[] = [
+  { focus: "mixed", title: "Lượt tổng hợp", detail: "10 câu · Nhiều dạng câu hỏi", icon: "sparkles" },
+  { focus: "skills", title: "Tính toán địa lí", detail: "10 câu · Số liệu và công thức", icon: "target" },
+  { focus: "data", title: "Đọc dữ liệu", detail: "10 câu · Bảng, bản đồ, tình huống", icon: "map" },
 ];
 
 function initialResponse(question?: QuizQuestion): QuestionResponse {
   return question && (question.type === "multi" || question.type === "true-false") ? [] : "";
+}
+
+function visibleSource(question: QuizQuestion) {
+  const source = question.source?.trim();
+  // Editorial notes repeat the same lesson/type already visible in the card;
+  // retain genuine external references, but keep those notes out of the runner.
+  return source && !source.startsWith("Biên soạn mới") ? source : null;
 }
 
 function scoreLabel(correct: number, total: number) {
@@ -187,20 +194,34 @@ export function PracticeView({ request, stats, onFinish, onGoHome, onOpenLesson 
           <div className="review__list">
             {records.map((record, recordIndex) => (
               <article className={`review-row ${record.correct ? "is-correct" : "is-wrong"}`} key={`${record.question.id}-${recordIndex}`} style={{ animationDelay: `${Math.min(recordIndex, 8) * 45}ms` }}>
-                <span className="review-row__icon">{record.correct ? <Icon name="check" size={13} /> : <Icon name="close" size={13} />}</span>
-                <div>
-                  <b>{recordIndex + 1}. {record.question.prompt}</b>
-                  <p>
-                    Bạn chọn: <strong>{record.chosenLabel || "Chưa nhập"}</strong>
-                    {!record.correct && <> · Đáp án: <strong>{record.correctLabel}</strong></>}
-                  </p>
-                  <small>{record.question.explanation}</small>
-                  {record.question.lessonId && (
-                    <button className="text-link review-row__link" type="button" onClick={() => onOpenLesson(record.question.lessonId!)}>
-                      <Icon name="book-open" size={13} /> Mở bài liên quan
-                    </button>
-                  )}
-                </div>
+                <span className="review-row__icon" aria-hidden="true">{record.correct ? <Icon name="check" size={13} /> : <Icon name="close" size={13} />}</span>
+                <details className="review-row__details" open={!record.correct}>
+                  <summary>
+                    <b>{recordIndex + 1}. {record.question.prompt}</b>
+                    <span className="review-row__toggle">
+                      <span className="review-row__toggle-open">Ẩn lời giải</span>
+                      <span className="review-row__toggle-closed">Xem lời giải</span>
+                      <Icon name="chevron-down" size={15} aria-hidden="true" />
+                    </span>
+                  </summary>
+                  <div className="review-row__body">
+                    {record.question.situation && (
+                      <p className="review-row__context"><strong>Tình huống:</strong> {record.question.situation}</p>
+                    )}
+                    {record.question.table && <DataTable table={record.question.table} />}
+                    {record.question.map && <SchematicMap map={record.question.map} />}
+                    <p>
+                      Bạn chọn: <strong>{record.chosenLabel || "Chưa nhập"}</strong>
+                      {!record.correct && <> · Đáp án: <strong>{record.correctLabel}</strong></>}
+                    </p>
+                    <small>{record.question.explanation}</small>
+                    {record.question.lessonId && (
+                      <button className="text-link review-row__link" type="button" onClick={() => onOpenLesson(record.question.lessonId!)}>
+                        <Icon name="book-open" size={13} /> Mở bài liên quan
+                      </button>
+                    )}
+                  </div>
+                </details>
               </article>
             ))}
           </div>
@@ -213,6 +234,7 @@ export function PracticeView({ request, stats, onFinish, onGoHome, onOpenLesson 
   if (session && question) {
     const selected = Array.isArray(response) ? response : [String(response)];
     const currentRecord = records.length > index ? records[index] : undefined;
+    const source = visibleSource(question);
     const canCheck = question.type === "true-false"
       ? (question.statements ?? []).every((statement) => selected.some((value) => value.startsWith(`${statement.id}:`)))
       : Array.isArray(response) ? response.length > 0 : Boolean(String(response).trim());
@@ -226,7 +248,15 @@ export function PracticeView({ request, stats, onFinish, onGoHome, onOpenLesson 
           <span className="quiz-top__topic"><Icon name="compass" size={13} /> {focusCopy[focus].title}</span>
           <span className="quiz-top__count"><b>{String(index + 1).padStart(2, "0")}</b> / {String(session.length).padStart(2, "0")}</span>
         </header>
-        <div className="quiz-progress" aria-hidden="true">
+        <div
+          className="quiz-progress"
+          role="progressbar"
+          aria-label="Tiến độ lượt luyện tập"
+          aria-valuemin={0}
+          aria-valuemax={session.length}
+          aria-valuenow={index + 1}
+          aria-valuetext={`Câu ${index + 1} trên ${session.length}`}
+        >
           {session.map((item, itemIndex) => (
             <span key={item.id} className={itemIndex < index ? "is-done" : itemIndex === index ? "is-now" : ""} />
           ))}
@@ -245,10 +275,10 @@ export function PracticeView({ request, stats, onFinish, onGoHome, onOpenLesson 
               <p>{question.situation}</p>
             </div>
           )}
+          <h1 className="quiz-card__prompt">{question.prompt}</h1>
+
           {question.table && <DataTable table={question.table} />}
           {question.map && <SchematicMap map={question.map} />}
-
-          <h1 className="quiz-card__prompt">{question.prompt}</h1>
 
           {isChoice && (
             <div className={`options ${checked ? "is-submitted" : ""}`}>
@@ -261,6 +291,7 @@ export function PracticeView({ request, stats, onFinish, onGoHome, onOpenLesson 
                     key={option.id}
                     className={`option ${isSelected ? "is-selected" : ""} ${isRight ? "is-correct" : ""} ${isWrong ? "is-wrong" : ""}`}
                     type="button"
+                    aria-pressed={isSelected}
                     disabled={checked}
                     onClick={() => selectOption(option.id)}
                   >
@@ -360,7 +391,7 @@ export function PracticeView({ request, stats, onFinish, onGoHome, onOpenLesson 
           )}
 
           <footer className="quiz-card__foot">
-            <span className="quiz-card__source">{question.source ? <><Icon name="book-open" size={13} /> {question.source}</> : <><Icon name="sparkles" size={13} /> Biên soạn theo bài học</>}</span>
+            <span className="quiz-card__source">{source ? <><Icon name="book-open" size={13} /> {source}</> : <><Icon name="sparkles" size={13} /> Biên soạn theo bài học</>}</span>
             {checked ? (
               <button className="button button--forest" type="button" onClick={advance}>
                 {index === session.length - 1 ? "Xem kết quả" : "Câu tiếp"} <Icon name="arrow-right" size={15} />
@@ -396,7 +427,7 @@ export function PracticeView({ request, stats, onFinish, onGoHome, onOpenLesson 
         </div>
       </div>
       <div className="practice-modes">
-        {modes.map(({ focus: modeFocus, title, icon: iconName }, index) => (
+        {modes.map(({ focus: modeFocus, title, detail, icon: iconName }, index) => (
           <button
             key={modeFocus}
             className={`practice-mode ${index === 0 ? "practice-mode--forest" : ""}`}
@@ -408,6 +439,7 @@ export function PracticeView({ request, stats, onFinish, onGoHome, onOpenLesson 
             </span>
             <span className="practice-mode__copy">
               <b>{title}</b>
+              <small>{detail}</small>
             </span>
             <Icon name="arrow-right" className="practice-mode__arrow" size={16} />
           </button>
