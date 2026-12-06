@@ -125,9 +125,10 @@ export function AboutView({
         <h2>Đơn vị phát triển theo ủy thác</h2>
         <div className="alp-people">
           <article className="alp-person">
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               className="alp-avatar alp-avatar--img"
-              src="/avatar-cuong.webp"
+              src="https://quorix.io.vn/images/brand/mascot/gopher.webp"
               alt="Avatar Võ Mạnh Cường"
               width={112}
               height={112}
