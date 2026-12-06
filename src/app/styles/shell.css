@@ -760,32 +760,95 @@
 
 .boot {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 24px;
   min-height: 100vh;
   min-height: 100dvh;
   background: var(--forest);
   color: var(--ink-invert);
+  padding: 24px;
+  user-select: none;
 }
 
-.boot__mark {
+.boot__compass {
+  position: relative;
+  width: 96px;
+  height: 96px;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  animation: breathe 2.4s ease-in-out infinite;
 }
 
-.boot div { display: flex; flex-direction: column; line-height: 1.4; }
+.boot__pulse {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .35);
+  animation: boot-pulse 2.4s var(--ease-glide) infinite;
+  pointer-events: none;
+}
 
-.boot b { font-size: var(--fs-small); letter-spacing: .18em; }
+.boot .logomark-needle {
+  transform-origin: 32px 32px;
+  animation: boot-needle 2.4s cubic-bezier(.45, .05, .55, .95) infinite;
+}
 
-.boot span:last-child { font-size: var(--fs-micro); color: rgba(255, 255, 255, .55); }
+.boot__text { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; line-height: 1.4; }
 
-@keyframes breathe {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.08); }
+.boot b { font-size: var(--fs-lead); letter-spacing: .22em; text-indent: .22em; }
+
+.boot__status { font-size: var(--fs-body); color: rgba(255, 255, 255, .72); animation: boot-breathe 2.4s ease-in-out infinite; }
+
+.boot__track {
+  width: 120px;
+  height: 2px;
+  margin-top: 4px;
+  background: rgba(255, 255, 255, .16);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.boot__bar {
+  display: block;
+  width: 45%;
+  height: 100%;
+  background: #fff;
+  border-radius: 999px;
+  animation: boot-slide 1.6s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+
+@keyframes boot-needle {
+  0% { transform: rotate(0deg); }
+  22% { transform: rotate(-32deg); }
+  55% { transform: rotate(385deg); }
+  78% { transform: rotate(352deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes boot-pulse {
+  0% { transform: scale(.92); opacity: .5; }
+  70% { transform: scale(1.48); opacity: 0; }
+  100% { transform: scale(1.48); opacity: 0; }
+}
+
+@keyframes boot-breathe {
+  0%, 100% { opacity: .68; }
+  50% { opacity: 1; }
+}
+
+@keyframes boot-slide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(250%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot .logomark-needle,
+  .boot__pulse,
+  .boot__status,
+  .boot__bar { animation: none; }
+  .boot__bar { width: 100%; opacity: .4; }
 }
 
 /* ----------------------------------------------------------------- toast -- */

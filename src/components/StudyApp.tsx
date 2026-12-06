@@ -21,16 +21,24 @@ import type { Attempt, Mission, PracticeRecord, Profile, Region, StudentProgress
 /* Các màn hình ngoài trang chủ nạp theo yêu cầu: mở app chỉ tải trang
    chủ, phần còn lại (thư viện kèm nội dung bài, phòng luyện kèm ngân
    hàng câu hỏi, hồ sơ, giới thiệu, hộp thoại đăng nhập) vào mới tải. */
-function ViewLoading() {
+function BootSplash() {
   return (
-    <div className="boot">
-      <span className="boot__mark"><LogoMark variant="dark" size={42} /></span>
-      <div>
+    <div className="boot" role="status" aria-label="Đang mở tập bản đồ">
+      <span className="boot__compass">
+        <span className="boot__pulse" aria-hidden="true" />
+        <LogoMark variant="dark" size={64} />
+      </span>
+      <div className="boot__text">
         <b>NOGEONOLIFE</b>
-        <span>Đang mở tập bản đồ…</span>
+        <span className="boot__status">Đang mở tập bản đồ…</span>
+        <span className="boot__track" aria-hidden="true"><span className="boot__bar" /></span>
       </div>
     </div>
   );
+}
+
+function ViewLoading() {
+  return <BootSplash />;
 }
 
 const JourneyView = dynamic(() => import("@/components/views/JourneyView").then((m) => m.JourneyView), { loading: ViewLoading });
@@ -566,15 +574,7 @@ export function StudyApp() {
   }, [progress.completedLessons]);
 
   if (!ready || !stats) {
-    return (
-      <div className="boot">
-        <span className="boot__mark"><LogoMark variant="dark" size={42} /></span>
-        <div>
-          <b>NOGEONOLIFE</b>
-          <span>Đang mở tập bản đồ…</span>
-        </div>
-      </div>
-    );
+    return <BootSplash />;
   }
 
   async function boostGoogle() {
