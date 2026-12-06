@@ -558,3 +558,8 @@ body { font-size: var(--fs-body); }
 
   .review-row__toggle { align-self: flex-end; }
 }
+
+@media (max-width: 720px) {
+  /* Keep "một chuyến đi qua thế giới." on one line under the break. */
+  .boost h1 { font-size: 26px; }
+}

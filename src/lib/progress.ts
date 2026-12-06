@@ -70,6 +70,39 @@ export function normalizeProgress(value: unknown): StudentProgress {
   };
 }
 
+/* Union-merge two copies of a journey (device + cloud) so signing in
+   never throws away work done as a guest or on another device. Local
+   wins for hand-written content (notes); tallies take the max so the
+   same day synced twice is not counted twice. */
+export function mergeProgress(local: StudentProgress, cloud: StudentProgress): StudentProgress {
+  const unionNumbers = (a: number[], b: number[]) => [...new Set([...a, ...b])].sort((x, y) => x - y);
+  const unionStrings = (a: string[], b: string[]) => [...new Set([...a, ...b])].sort();
+  const attemptsById = new Map<string, StudentProgress["attempts"][number]>();
+  for (const attempt of [...cloud.attempts, ...local.attempts]) attemptsById.set(attempt.id, attempt);
+  const highlights: Record<string, string[]> = { ...cloud.highlights };
+  for (const [key, value] of Object.entries(local.highlights)) {
+    highlights[key] = [...new Set([...(highlights[key] ?? []), ...value])];
+  }
+  const dailyLog: Record<string, number> = { ...cloud.dailyLog };
+  for (const [day, steps] of Object.entries(local.dailyLog ?? {})) {
+    dailyLog[day] = Math.max(dailyLog[day] ?? 0, steps);
+  }
+  return {
+    version: 1,
+    completedLessons: unionNumbers(local.completedLessons, cloud.completedLessons),
+    readLessons: unionNumbers(local.readLessons, cloud.readLessons),
+    missionsDone: unionNumbers(local.missionsDone, cloud.missionsDone),
+    attempts: [...attemptsById.values()].slice(-500),
+    notes: { ...cloud.notes, ...local.notes },
+    highlights,
+    studyDays: unionStrings(local.studyDays, cloud.studyDays),
+    achievementUnlocks: { ...cloud.achievementUnlocks, ...local.achievementUnlocks },
+    dailyLog,
+    dailyGoal: local.dailyGoal ?? cloud.dailyGoal,
+    seenAchievements: unionStrings(local.seenAchievements ?? [], cloud.seenAchievements ?? []),
+  };
+}
+
 export function todayKey(date = new Date()): string {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Ho_Chi_Minh",

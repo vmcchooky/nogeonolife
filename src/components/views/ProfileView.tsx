@@ -36,7 +36,7 @@ export function ProfileView({ progress, stats, profile, onLogin, onLogout, onAbo
     <div className="page page--profile">
       <section className="profile-hero">
         <div className="profile-hero__identity">
-          <span className="profile-hero__avatar">{(profile?.displayName ?? "N").slice(0, 1).toLocaleUpperCase("vi")}</span>
+          <span className="profile-hero__avatar">{profile?.avatarUrl ? <img src={profile.avatarUrl} alt="" /> : (profile?.displayName ?? "N").slice(0, 1).toLocaleUpperCase("vi")}</span>
           <div>
             <h1>{profile?.displayName ?? "Nhà thám hiểm"}</h1>
             {profile ? <p>@{profile.username}</p> : null}
