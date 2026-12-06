@@ -74,13 +74,12 @@
   --radius-xl: 26px;
   --radius-lg: 32px;
   --radius-pill: 999px;
-  /* Type scale: 6 UI steps with an 11px floor for real text, plus 2 sizes
-     reserved for lettering inside graphics (stamps, map labels, pins).
-     Every font-size in the component sheets resolves to one of these. */
+  /* UI text does not fall below 12px. Smaller sizes are reserved for
+     numbers and lettering drawn inside decorative map marks and stamps. */
   --fs-graphic-s: 8px;
   --fs-graphic: 9.5px;
-  --fs-micro: 11px;
-  --fs-small: 12.5px;
+  --fs-micro: 12px;
+  --fs-small: 13px;
   --fs-body: 14px;
   --fs-lead: 16px;
   --fs-title: 20px;
@@ -104,10 +103,10 @@
   --land-stroke-base: #7FA3C8;
   --land-stroke-lit: #4D79A8;
   --atlas-vignette: #A9C4E2;
-  --sans: var(--font-sn), "SN Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "SN Pro Variable", "SN Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Display headings are Fraunces; the --serif name stays so component
-     sheets need no churn. Body/UI text stays SN Pro via --sans. */
-  --serif: var(--font-display), "Fraunces", Georgia, "Times New Roman", serif;
+     sheets need no churn. Both families are bundled locally with Vietnamese glyphs. */
+  --serif: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
 
   /* Tập bản đồ: hệ màu riêng để "vùng đã mở" đọc được ở cả hai theme.
      Trước đây bản đồ dùng chung --lime (bạc #C9CED6 = 1,3:1 trên nền sáng),

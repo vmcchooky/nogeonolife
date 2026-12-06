@@ -1,6 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Fraunces, SN_Pro } from "next/font/google";
+/* Fonts are bundled locally: builds and first paint do not depend on
+   Google Fonts being reachable, and Vietnamese glyphs stay in the subset. */
+import "@fontsource-variable/sn-pro/wght.css";
+import "@fontsource-variable/sn-pro/wght-italic.css";
+import "@fontsource-variable/fraunces/wght.css";
+import "@fontsource-variable/fraunces/wght-italic.css";
 /* Styles are split by layer; import order IS the cascade order — tokens
    first (all colour decisions live there), responsive overrides last. */
 import "./styles/tokens.css";
@@ -8,25 +13,6 @@ import "./styles/shell.css";
 import "./styles/atlas-home.css";
 import "./styles/study.css";
 import "./styles/responsive.css";
-
-/* Two voices: SN Pro (Supernotes, OFL) carries body/UI text — a rounded
-   humanist sans with a dedicated Vietnamese subset — while Fraunces
-   (OFL) takes the big display headings via --serif in tokens.css. */
-const appFont = SN_Pro({
-  subsets: ["latin", "vietnamese"],
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-sn",
-  display: "swap",
-});
-
-const displayFont = Fraunces({
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "NOGEONOLIFE — Hành trình Địa lí 11",
@@ -55,7 +41,7 @@ const themeInit = `(function(){try{var t=localStorage.getItem("ngnl-theme");if(t
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="vi" className={`${appFont.variable} ${displayFont.variable}`} suppressHydrationWarning>
+    <html lang="vi" suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         {children}

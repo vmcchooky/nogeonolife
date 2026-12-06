@@ -452,7 +452,7 @@ body { font-size: var(--fs-body); }
 
 .option { font-size: var(--fs-body); }
 
-.data-table th, .data-table td { padding: 7px 10px; font-size: var(--fs-micro); }
+.data-table th, .data-table td { padding: 9px 10px; font-size: var(--fs-small); }
 
 .result-hero { padding: 26px 18px; }
 
@@ -476,6 +476,12 @@ body { font-size: var(--fs-body); }
 .result-hero__actions .button { width: 100%; }
 
 .review { padding: 20px 16px; }
+
+.review-row { gap: 8px; padding: 12px; }
+
+.review-row__details summary { flex-direction: column; gap: 6px; }
+
+.review-row__toggle { align-self: flex-end; }
 
 .practice-seal { display: none; }
 

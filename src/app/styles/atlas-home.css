@@ -903,17 +903,6 @@
 
 .region-stage__foot > .button { flex: 0 0 auto; margin-left: auto; }
 
-.region-reward {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 11.5px;
-  color: var(--muted);
-}
-
-.region-reward svg { color: var(--gold); flex: 0 0 auto; }
-.region-reward b { color: var(--ink); }
-
 /* -------------------------------------------------------- region atlas card --
    Thẻ bổ trợ dưới bản đồ: toạ độ thật + đặc điểm địa lí của vùng đang chọn. */
 
@@ -937,7 +926,7 @@
   border-radius: 999px;
   background: var(--atlas-accent);
   color: var(--surface);
-  font-size: 10.5px;
+  font-size: var(--fs-micro);
   font-weight: 600;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -948,7 +937,7 @@
 .region-atlas dl > div { display: flex; align-items: baseline; gap: 6px; }
 
 .region-atlas dt {
-  font-size: 10px;
+  font-size: var(--fs-micro);
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--faint);
