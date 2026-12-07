@@ -1797,10 +1797,14 @@
   color: var(--muted);
 }
 
-.schematic svg {
+.schematic > svg {
   width: 100%;
   height: auto;
   border-radius: var(--radius-sm);
+}
+
+.schematic__title svg {
+  flex: none;
 }
 
 .schematic__note {

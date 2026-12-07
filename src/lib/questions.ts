@@ -28,7 +28,7 @@ type RawLessonQuestion = {
   unit?: string;
   situation?: string;
   table?: { caption: string; columns: string[]; rows: string[][] };
-  map?: { title: string; note: string; places: { name: string; x: number; y: number }[] };
+  map?: { title: string; note: string; variant?: "us-profile" | "malacca" | "urals" | "hormuz" | "suez" | "china-profile" | "us-oceans" | "asean-parts" | "andes" | "china-eastwest" | "russia-density" | "cape-ports" | "japan-plates"; places: { name: string; x: number; y: number }[] };
 };
 
 const typeMap: Record<RawLessonQuestion["type"], QuestionType> = {

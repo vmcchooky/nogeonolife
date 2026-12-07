@@ -121,6 +121,7 @@ export type DataTable = {
 export type SchematicMap = {
   title: string;
   note: string;
+  variant?: "us-profile" | "malacca" | "urals" | "hormuz" | "suez" | "china-profile" | "us-oceans" | "asean-parts" | "andes" | "china-eastwest" | "russia-density" | "cape-ports" | "japan-plates";
   places: { name: string; x: number; y: number }[];
 };
 
