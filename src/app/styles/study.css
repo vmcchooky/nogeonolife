@@ -3040,7 +3040,9 @@
 
 .alp-sub { margin-bottom: 20px; color: var(--muted); }
 
-.alp-prose p { max-width: 62ch; color: var(--ink-2); line-height: 1.65; }
+.alp-prose p { max-width: 62ch; color: var(--ink-2); line-height: 1.65; text-wrap: pretty; }
+
+.alp-block--center .alp-prose p { text-wrap: balance; }
 
 .alp-prose p + p { margin-top: 12px; }
 
@@ -3059,7 +3061,7 @@
   font-weight: 600;
 }
 
-.alp-feature p { color: var(--ink-2); line-height: 1.6; }
+.alp-feature p { color: var(--ink-2); line-height: 1.6; text-wrap: pretty; }
 
 @media (min-width: 560px) {
   .alp-feature { grid-template-columns: 1fr 2fr; gap: 22px; align-items: baseline; }
