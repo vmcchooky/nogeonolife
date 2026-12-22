@@ -25,7 +25,7 @@ function anonymousName(id: string) {
   let hash = 0;
   for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
   const name = ANONYMOUS_NAMES[hash % ANONYMOUS_NAMES.length];
-  const number = String((hash >> 8) % 90 + 10);
+  const number = String((hash >>> 8) % 90 + 10);
   return `${name} ${number}`;
 }
 
