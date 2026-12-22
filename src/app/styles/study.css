@@ -3315,3 +3315,41 @@
 @media (max-width: 640px) {
   .leaderboard__detail { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-left: 12px; }
 }
+
+/* Mở tiến độ theo đúng nhịp mục lục bài học và thanh menu:
+   khung grid 0fr → 1fr trong .38s glide, số liệu mờ và trượt lên
+   so le từng ô. */
+.leaderboard__collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .38s var(--ease-glide);
+}
+.leaderboard__collapse.is-open { grid-template-rows: 1fr; }
+.leaderboard__detail {
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 0;
+  padding-bottom: 0;
+  visibility: hidden;
+  transition: padding .38s var(--ease-glide), visibility 0s linear .38s;
+}
+.leaderboard__collapse.is-open .leaderboard__detail {
+  padding-top: 4px;
+  padding-bottom: 14px;
+  visibility: visible;
+  transition: padding .38s var(--ease-glide), visibility 0s;
+}
+.leaderboard__detail > span {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .3s var(--ease-glide), transform .38s var(--ease-glide);
+}
+.leaderboard__collapse.is-open .leaderboard__detail > span { opacity: 1; transform: none; }
+.leaderboard__collapse.is-open .leaderboard__detail > span:nth-child(2) { transition-delay: .04s; }
+.leaderboard__collapse.is-open .leaderboard__detail > span:nth-child(3) { transition-delay: .08s; }
+.leaderboard__collapse.is-open .leaderboard__detail > span:nth-child(4) { transition-delay: .12s; }
+.leaderboard__chevron { transition: transform .38s var(--ease-glide); }
+@media (prefers-reduced-motion: reduce) {
+  .leaderboard__collapse, .leaderboard__detail,
+  .leaderboard__detail > span, .leaderboard__chevron { transition: none; }
+}
