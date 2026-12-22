@@ -131,7 +131,6 @@ export function LeaderboardCard({ profile, onLogin }: Props) {
               <label className="leaderboard__toggle">
                 <span>
                   <b>Hiện tên trên bảng xếp hạng</b>
-                  <small>Bật thì hiện tên thật; tắt thì hiện tên ẩn danh. XP luôn được xếp hạng.</small>
                 </span>
                 <input
                   type="checkbox"
