@@ -134,8 +134,9 @@ export default function PrivacyPage() {
             <ul>
               <li>Đổi tên hiển thị bất cứ lúc nào trong trang Hồ sơ.</li>
               <li>
-                Bảng xếp hạng XP chỉ hiện tên hiển thị của người tự bật
-                công khai trong trang Hồ sơ; tắt bất cứ lúc nào để ẩn tên.
+                Bảng xếp hạng XP hiện tên thật của người tự bật công khai
+                trong trang Hồ sơ; chưa bật thì hiện tên ẩn danh. Tắt bất
+                cứ lúc nào để quay lại tên ẩn danh.
               </li>
               <li>
                 Yêu cầu xóa tài khoản cùng toàn bộ dữ liệu đi kèm bằng cách
