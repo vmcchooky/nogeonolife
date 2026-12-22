@@ -8,13 +8,15 @@ type Stats = { lessonsDone?: number; questionsDone?: number; accuracy?: number; 
 type TopEntry = Stats & { rank: number; displayName: string; xp: number; levelTitle: string; isAnonymous?: boolean; isMe: boolean };
 type Me = Stats & { rank: number; xp: number; levelTitle: string; isPublic: boolean; totalPublic: number };
 
-function ProgressDetail({ stats }: { stats: Stats }) {
+function ProgressDetail({ stats, open }: { stats: Stats; open: boolean }) {
   return (
+    <span className={`leaderboard__collapse ${open ? "is-open" : ""}`} aria-hidden={!open}>
     <span className="leaderboard__detail">
       <span><b>{stats.lessonsDone ?? 0}/21</b> bài hoàn thành</span>
       <span><b>{stats.questionsDone ?? 0}</b> câu đã làm</span>
       <span><b>{stats.accuracy ?? 0}%</b> chính xác</span>
       <span><b>{stats.regionsDone ?? 0}/8</b> vùng đã mở</span>
+    </span>
     </span>
   );
 }
@@ -133,7 +135,7 @@ export function LeaderboardCard({ profile, onLogin }: Props) {
                       <span className="leaderboard__xp">{entry.xp} XP</span>
                       <span className={`leaderboard__chevron ${open ? "is-open" : ""}`} aria-hidden="true">›</span>
                     </button>
-                    {open && <ProgressDetail stats={entry} />}
+                    <ProgressDetail stats={entry} open={open} />
                   </li>
                 );
               })}
@@ -160,7 +162,7 @@ export function LeaderboardCard({ profile, onLogin }: Props) {
                     <span className="leaderboard__xp">{me.xp} XP</span>
                     <span className={`leaderboard__chevron ${openKey === "me" ? "is-open" : ""}`} aria-hidden="true">›</span>
                   </button>
-                  {openKey === "me" && <ProgressDetail stats={me} />}
+                  <ProgressDetail stats={me} open={openKey === "me"} />
                 </div>
               )}
               <label className="leaderboard__toggle">
