@@ -91,6 +91,7 @@ export type Profile = {
   username: string;
   displayName: string;
   avatarUrl?: string;
+  leaderboardPublic?: boolean;
 };
 
 /* ------------------------------------------------------------------ */

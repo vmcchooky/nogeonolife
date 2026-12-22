@@ -35,7 +35,7 @@ async function provisionProfile(user: AuthUser) {
     const username = attempt === 0 ? base : `${base}_${Math.floor(1000 + Math.random() * 9000)}`;
     const { error } = await admin.from("profiles").insert({ id: user.id, username, display_name: displayName });
     if (!error) return { username, displayName };
-    const { data: existing } = await admin.from("profiles").select("username, display_name").eq("id", user.id).maybeSingle();
+    const { data: existing } = await admin.from("profiles").select("username, display_name, leaderboard_public").eq("id", user.id).maybeSingle();
     if (existing) return { username: existing.username as string, displayName: existing.display_name as string };
   }
   return null;
@@ -47,9 +47,16 @@ export async function GET() {
   if (!supabase) return NextResponse.json({ configured: false, profile: null });
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ configured: true, profile: null });
-  const { data: profile } = await supabase.from("profiles").select("username, display_name").eq("id", user.id).maybeSingle();
+  /* Cột leaderboard_public đến từ migration riêng; nếu migration chưa
+     chạy trên môi trường này thì đọc lại không có cột đó thay vì coi
+     như chưa có hồ sơ. */
+  let { data: profile } = await supabase.from("profiles").select("username, display_name, leaderboard_public").eq("id", user.id).maybeSingle();
+  if (!profile) {
+    const fallback = await supabase.from("profiles").select("username, display_name").eq("id", user.id).maybeSingle();
+    profile = fallback.data ? { ...fallback.data, leaderboard_public: false } : null;
+  }
   const resolved = profile
-    ? { username: profile.username as string, displayName: profile.display_name as string }
+    ? { username: profile.username as string, displayName: profile.display_name as string, leaderboardPublic: Boolean(profile.leaderboard_public) }
     : await provisionProfile(user as AuthUser);
   if (!resolved) return NextResponse.json({ configured: true, profile: null });
   const avatarUrl = stringMeta(user as AuthUser, "avatar_url", "picture") ?? undefined;

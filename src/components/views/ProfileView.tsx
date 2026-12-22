@@ -1,6 +1,7 @@
 "use client";
 
 import { Icon } from "@/components/Icon";
+import { LeaderboardCard } from "@/components/LeaderboardCard";
 import { StatusGlyph } from "@/components/StatusGlyph";
 import { achievementIcons, AchievementSeal, LevelRing } from "@/components/ui";
 import { achievementStatus, getStudyStats } from "@/lib/progress";
@@ -116,6 +117,8 @@ export function ProfileView({ progress, stats, profile, onLogin, onLogout, onAbo
           </section>
         </div>
       </div>
+
+      <LeaderboardCard profile={profile} onLogin={onLogin} />
 
       <section className="card history">
         <div className="section-head">
