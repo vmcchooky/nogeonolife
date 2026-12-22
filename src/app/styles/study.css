@@ -3353,3 +3353,8 @@
   .leaderboard__collapse, .leaderboard__detail,
   .leaderboard__detail > span, .leaderboard__chevron { transition: none; }
 }
+
+/* Dòng của bản thân: xếp dọc như các dòng top 10, không để phần
+   tiến độ bị ép sang cột bên phải. */
+.leaderboard__me { display: block; }
+.leaderboard__detail > span { min-width: 0; }
