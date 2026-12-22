@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { allowRequest } from "@/lib/rate-limit";
 import { createSupabaseServerClient, isCloudConfigured } from "@/lib/supabase/server";
-import { emptyProgress } from "@/lib/progress";
+import { emptyProgress, getStudyStats, normalizeProgress } from "@/lib/progress";
 import type { StudentProgress } from "@/lib/types";
 
 function validProgress(value: unknown): value is StudentProgress {
@@ -42,7 +42,14 @@ export async function PUT(request: Request) {
   let body: { progress?: unknown };
   try { body = await request.json(); } catch { return NextResponse.json({ error: "Dữ liệu tiến độ chưa hợp lệ." }, { status: 400 }); }
   if (!validProgress(body.progress)) return NextResponse.json({ error: "Dữ liệu tiến độ chưa hợp lệ." }, { status: 400 });
-  const { error } = await supabase.from("student_progress").upsert({ user_id: user.id, payload: body.progress, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+  /* XP tính sẵn ở máy chủ và lưu thành cột riêng cho bảng xếp hạng.
+     Nếu migration cột xp chưa chạy, lưu như cũ thay vì làm hỏng đồng bộ. */
+  const xp = getStudyStats(normalizeProgress(body.progress)).xp;
+  const row = { user_id: user.id, payload: body.progress, updated_at: new Date().toISOString() };
+  let { error } = await supabase.from("student_progress").upsert({ ...row, xp }, { onConflict: "user_id" });
+  if (error) {
+    ({ error } = await supabase.from("student_progress").upsert(row, { onConflict: "user_id" }));
+  }
   if (error) return NextResponse.json({ error: "Chưa lưu được tiến độ." }, { status: 503 });
   return NextResponse.json({ ok: true });
 }

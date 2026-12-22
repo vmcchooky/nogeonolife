@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { allowRequest, clientIp } from "@/lib/rate-limit";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient, isCloudConfigured } from "@/lib/supabase/server";
-import { getStudyStats, normalizeProgress } from "@/lib/progress";
+import { getStudyStats, LEVELS, normalizeProgress } from "@/lib/progress";
 
 /* Bảng xếp hạng XP: mọi tài khoản đều có mặt. Ai tự bật
    leaderboard_public thì hiện tên thật; chưa bật thì hiện tên ẩn danh
@@ -34,6 +34,17 @@ function xpOf(payload: unknown) {
   return { xp: stats.xp, levelTitle: stats.levelTitle };
 }
 
+function levelTitleOf(xp: number) {
+  let title: string = LEVELS[0].title;
+  for (const level of LEVELS) if (xp >= level.min) title = level.title;
+  return title;
+}
+
+/* Đệm ngắn trong bộ nhớ tiến trình: bảng chỉ đổi khi có người học thêm
+   hoặc bật/tắt hiện tên, 15 giây là đủ tươi mà đỡ tải Supabase mỗi lần mở. */
+let cache: { at: number; entries: Entry[] } | null = null;
+const CACHE_MS = 15_000;
+
 export async function GET(request: Request) {
   if (!isCloudConfigured()) return NextResponse.json({ configured: false, top: [], me: null });
   const admin = createSupabaseAdminClient();
@@ -42,32 +53,48 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Quá nhiều yêu cầu. Hãy thử lại sau giây lát." }, { status: 429 });
   }
 
-  const { data: publicProfiles, error: profilesError } = await admin
-    .from("profiles")
-    .select("id, display_name, leaderboard_public");
-  if (profilesError) return NextResponse.json({ error: "Chưa tải được bảng xếp hạng." }, { status: 503 });
+  const supabase = await createSupabaseServerClient();
+  const userPromise = supabase
+    ? supabase.auth.getUser().then(({ data }) => data.user)
+    : Promise.resolve(null);
 
-  const ids = (publicProfiles ?? []).map((row) => row.id as string);
-  const progressById = new Map<string, unknown>();
-  if (ids.length) {
-    const { data: rows, error } = await admin
-      .from("student_progress")
-      .select("user_id, payload")
-      .in("user_id", ids);
-    if (error) return NextResponse.json({ error: "Chưa tải được bảng xếp hạng." }, { status: 503 });
-    for (const row of rows ?? []) progressById.set(row.user_id as string, row.payload);
+  let entries: Entry[];
+  if (cache && Date.now() - cache.at < CACHE_MS) {
+    entries = cache.entries;
+  } else {
+    /* Ba truy vấn chạy song song; XP đọc từ cột lưu sẵn, chỉ khi cột
+       chưa có (migration chưa chạy) mới tải payload để tính lại. */
+    const [profilesResult, xpResult] = await Promise.all([
+      admin.from("profiles").select("id, display_name, leaderboard_public"),
+      admin.from("student_progress").select("user_id, xp"),
+    ]);
+    if (profilesResult.error) return NextResponse.json({ error: "Chưa tải được bảng xếp hạng." }, { status: 503 });
+
+    const xpById = new Map<string, { xp: number; levelTitle: string }>();
+    if (!xpResult.error) {
+      for (const row of xpResult.data ?? []) {
+        const xp = Number(row.xp) || 0;
+        xpById.set(row.user_id as string, { xp, levelTitle: levelTitleOf(xp) });
+      }
+    } else {
+      const { data: rows, error } = await admin.from("student_progress").select("user_id, payload");
+      if (error) return NextResponse.json({ error: "Chưa tải được bảng xếp hạng." }, { status: 503 });
+      for (const row of rows ?? []) xpById.set(row.user_id as string, xpOf(row.payload));
+    }
+
+    entries = (profilesResult.data ?? []).map((row) => {
+      const isPublic = Boolean(row.leaderboard_public);
+      const score = xpById.get(row.id as string) ?? { xp: 0, levelTitle: levelTitleOf(0) };
+      return {
+        id: row.id as string,
+        displayName: isPublic ? (row.display_name as string) : anonymousName(row.id as string),
+        isAnonymous: !isPublic,
+        ...score,
+      };
+    });
+    entries.sort((a, b) => b.xp - a.xp || a.displayName.localeCompare(b.displayName, "vi"));
+    cache = { at: Date.now(), entries };
   }
-
-  const entries: Entry[] = (publicProfiles ?? []).map((row) => {
-    const isPublic = Boolean(row.leaderboard_public);
-    return {
-      id: row.id as string,
-      displayName: isPublic ? (row.display_name as string) : anonymousName(row.id as string),
-      isAnonymous: !isPublic,
-      ...xpOf(progressById.get(row.id as string)),
-    };
-  });
-  entries.sort((a, b) => b.xp - a.xp || a.displayName.localeCompare(b.displayName, "vi"));
 
   /* Hạng đồng điểm: cùng XP thì cùng hạng (1, 2, 2, 4). */
   const ranked = entries.map((entry) => ({
@@ -76,16 +103,11 @@ export async function GET(request: Request) {
   }));
 
   let me: { rank: number; xp: number; levelTitle: string; isPublic: boolean; totalPublic: number } | null = null;
-  const supabase = await createSupabaseServerClient();
-  if (supabase) {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (user) {
-      const [{ data: ownProfile }, { data: ownProgress }] = await Promise.all([
-        admin.from("profiles").select("leaderboard_public").eq("id", user.id).maybeSingle(),
-        admin.from("student_progress").select("payload").eq("user_id", user.id).maybeSingle(),
-      ]);
-      const own = xpOf(ownProgress?.payload);
-      const isPublic = Boolean(ownProfile?.leaderboard_public);
+  const user = await userPromise;
+  if (user) {
+      const ownEntry = entries.find((entry) => entry.id === user.id);
+      const own = ownEntry ?? { xp: 0, levelTitle: levelTitleOf(0) };
+      const isPublic = ownEntry ? !ownEntry.isAnonymous : false;
       const rank = 1 + entries.filter((entry) => entry.id !== user.id && entry.xp > own.xp).length;
       me = { rank, xp: own.xp, levelTitle: own.levelTitle, isPublic, totalPublic: entries.length };
       return NextResponse.json({
@@ -95,7 +117,6 @@ export async function GET(request: Request) {
         })),
         me,
       });
-    }
   }
 
   return NextResponse.json({
@@ -119,10 +140,17 @@ export async function PUT(request: Request) {
   let body: { public?: unknown };
   try { body = await request.json(); } catch { return NextResponse.json({ error: "Dữ liệu chưa hợp lệ." }, { status: 400 }); }
   if (typeof body.public !== "boolean") return NextResponse.json({ error: "Dữ liệu chưa hợp lệ." }, { status: 400 });
-  const { error } = await supabase
+  const { data: updated, error } = await supabase
     .from("profiles")
     .update({ leaderboard_public: body.public })
-    .eq("id", user.id);
+    .eq("id", user.id)
+    .select("display_name")
+    .maybeSingle();
   if (error) return NextResponse.json({ error: "Chưa lưu được lựa chọn." }, { status: 503 });
-  return NextResponse.json({ ok: true, public: body.public });
+  cache = null;
+  return NextResponse.json({
+    ok: true,
+    public: body.public,
+    displayName: body.public ? (updated?.display_name as string | undefined) ?? null : anonymousName(user.id),
+  });
 }

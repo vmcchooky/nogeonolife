@@ -42,6 +42,16 @@ export function LeaderboardCard({ profile, onLogin }: Props) {
   }, [profile?.username]);
 
   async function toggle(next: boolean) {
+    /* Đổi ngay trên màn hình, không chờ máy chủ rồi tải lại cả bảng;
+       lỗi thì trả về trạng thái cũ. */
+    const previous = board;
+    setBoard((current) => current && current.me ? {
+      ...current,
+      me: { ...current.me, isPublic: next },
+      top: current.top.map((entry) => entry.isMe
+        ? { ...entry, isAnonymous: !next, displayName: next ? (profile?.displayName ?? entry.displayName) : entry.displayName }
+        : entry),
+    } : current);
     setToggling(true);
     try {
       const response = await fetch("/api/leaderboard", {
@@ -50,8 +60,17 @@ export function LeaderboardCard({ profile, onLogin }: Props) {
         body: JSON.stringify({ public: next }),
       });
       if (!response.ok) throw new Error("toggle");
-      await load();
+      const result = (await response.json()) as { displayName?: string | null };
+      if (result.displayName) {
+        setBoard((current) => current ? {
+          ...current,
+          top: current.top.map((entry) => entry.isMe
+            ? { ...entry, displayName: result.displayName as string, isAnonymous: !next }
+            : entry),
+        } : current);
+      }
     } catch {
+      setBoard(previous);
       setFailed(true);
     } finally {
       setToggling(false);
