@@ -10,7 +10,10 @@ import { getStudyStats, LEVELS, normalizeProgress } from "@/lib/progress";
    để học sinh nhận ra dòng của mình). XP tính lại ở máy chủ từ payload
    tiến độ bằng đúng công thức của app, không tin số client gửi lên. */
 
-type Entry = { id: string; displayName: string; xp: number; levelTitle: string; isAnonymous: boolean };
+type Entry = {
+  id: string; displayName: string; xp: number; levelTitle: string; isAnonymous: boolean;
+  lessonsDone: number; questionsDone: number; accuracy: number; regionsDone: number;
+};
 
 const ANONYMOUS_NAMES = [
   "Cú đêm", "Sói xám", "Đại bàng", "Cá voi", "Gấu trúc", "Hổ mang",
@@ -30,12 +33,20 @@ function anonymousName(id: string) {
 }
 
 function xpOf(payload: unknown) {
-  const stats = getStudyStats(normalizeProgress(payload));
-  return { xp: stats.xp, levelTitle: stats.levelTitle };
+  const normalized = normalizeProgress(payload);
+  const stats = getStudyStats(normalized);
+  return {
+    xp: stats.xp, levelTitle: stats.levelTitle,
+    lessonsDone: normalized.completedLessons.length,
+    questionsDone: stats.total, accuracy: stats.accuracy,
+    regionsDone: stats.completedRegions,
+  };
 }
 
+const EMPTY_SCORE: ReturnType<typeof xpOf> = { xp: 0, levelTitle: LEVELS[0].title, lessonsDone: 0, questionsDone: 0, accuracy: 0, regionsDone: 0 };
+
 function levelTitleOf(xp: number) {
-  let title: string = LEVELS[0].title;
+  let title: (typeof LEVELS)[number]["title"] = LEVELS[0].title;
   for (const level of LEVELS) if (xp >= level.min) title = level.title;
   return title;
 }
@@ -66,15 +77,23 @@ export async function GET(request: Request) {
        chưa có (migration chưa chạy) mới tải payload để tính lại. */
     const [profilesResult, xpResult] = await Promise.all([
       admin.from("profiles").select("id, display_name, leaderboard_public"),
-      admin.from("student_progress").select("user_id, xp"),
+      admin.from("student_progress").select("user_id, xp, lessons_done, questions_done, correct_done, regions_done"),
     ]);
     if (profilesResult.error) return NextResponse.json({ error: "Chưa tải được bảng xếp hạng." }, { status: 503 });
 
-    const xpById = new Map<string, { xp: number; levelTitle: string }>();
+    const xpById = new Map<string, ReturnType<typeof xpOf>>();
     if (!xpResult.error) {
       for (const row of xpResult.data ?? []) {
         const xp = Number(row.xp) || 0;
-        xpById.set(row.user_id as string, { xp, levelTitle: levelTitleOf(xp) });
+        const questionsDone = Number(row.questions_done) || 0;
+        const correctDone = Number(row.correct_done) || 0;
+        xpById.set(row.user_id as string, {
+          xp, levelTitle: levelTitleOf(xp),
+          lessonsDone: Number(row.lessons_done) || 0,
+          questionsDone,
+          accuracy: questionsDone ? Math.round((correctDone / questionsDone) * 100) : 0,
+          regionsDone: Number(row.regions_done) || 0,
+        });
       }
     } else {
       const { data: rows, error } = await admin.from("student_progress").select("user_id, payload");
@@ -84,7 +103,7 @@ export async function GET(request: Request) {
 
     entries = (profilesResult.data ?? []).map((row) => {
       const isPublic = Boolean(row.leaderboard_public);
-      const score = xpById.get(row.id as string) ?? { xp: 0, levelTitle: levelTitleOf(0) };
+      const score = xpById.get(row.id as string) ?? { ...EMPTY_SCORE, levelTitle: levelTitleOf(0) };
       return {
         id: row.id as string,
         displayName: isPublic ? (row.display_name as string) : anonymousName(row.id as string),
@@ -102,28 +121,24 @@ export async function GET(request: Request) {
     rank: 1 + entries.filter((other) => other.xp > entry.xp).length,
   }));
 
-  let me: { rank: number; xp: number; levelTitle: string; isPublic: boolean; totalPublic: number } | null = null;
+  let me: { rank: number; xp: number; levelTitle: string; isPublic: boolean; totalPublic: number; lessonsDone: number; questionsDone: number; accuracy: number; regionsDone: number } | null = null;
   const user = await userPromise;
   if (user) {
       const ownEntry = entries.find((entry) => entry.id === user.id);
-      const own = ownEntry ?? { xp: 0, levelTitle: levelTitleOf(0) };
+      const own = ownEntry ?? { ...EMPTY_SCORE, levelTitle: levelTitleOf(0) };
       const isPublic = ownEntry ? !ownEntry.isAnonymous : false;
       const rank = 1 + entries.filter((entry) => entry.id !== user.id && entry.xp > own.xp).length;
-      me = { rank, xp: own.xp, levelTitle: own.levelTitle, isPublic, totalPublic: entries.length };
+      me = { rank, xp: own.xp, levelTitle: own.levelTitle, isPublic, totalPublic: entries.length, lessonsDone: own.lessonsDone, questionsDone: own.questionsDone, accuracy: own.accuracy, regionsDone: own.regionsDone };
       return NextResponse.json({
         configured: true,
-        top: ranked.slice(0, 10).map(({ rank: r, displayName, xp, levelTitle, isAnonymous, id }) => ({
-          rank: r, displayName, xp, levelTitle, isAnonymous, isMe: id === user.id,
-        })),
+        top: ranked.slice(0, 10).map(({ id, ...entry }) => ({ ...entry, isMe: id === user.id })),
         me,
       });
   }
 
   return NextResponse.json({
     configured: true,
-    top: ranked.slice(0, 10).map(({ rank, displayName, xp, levelTitle, isAnonymous }) => ({
-      rank, displayName, xp, levelTitle, isAnonymous, isMe: false,
-    })),
+    top: ranked.slice(0, 10).map(({ id: _id, ...entry }) => ({ ...entry, isMe: false })),
     me,
   });
 }

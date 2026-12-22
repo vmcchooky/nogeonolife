@@ -4,8 +4,20 @@ import { useCallback, useEffect, useState } from "react";
 import { Icon } from "@/components/Icon";
 import type { Profile } from "@/lib/types";
 
-type TopEntry = { rank: number; displayName: string; xp: number; levelTitle: string; isAnonymous?: boolean; isMe: boolean };
-type Me = { rank: number; xp: number; levelTitle: string; isPublic: boolean; totalPublic: number };
+type Stats = { lessonsDone?: number; questionsDone?: number; accuracy?: number; regionsDone?: number };
+type TopEntry = Stats & { rank: number; displayName: string; xp: number; levelTitle: string; isAnonymous?: boolean; isMe: boolean };
+type Me = Stats & { rank: number; xp: number; levelTitle: string; isPublic: boolean; totalPublic: number };
+
+function ProgressDetail({ stats }: { stats: Stats }) {
+  return (
+    <span className="leaderboard__detail">
+      <span><b>{stats.lessonsDone ?? 0}/21</b> bài hoàn thành</span>
+      <span><b>{stats.questionsDone ?? 0}</b> câu đã làm</span>
+      <span><b>{stats.accuracy ?? 0}%</b> chính xác</span>
+      <span><b>{stats.regionsDone ?? 0}/8</b> vùng đã mở</span>
+    </span>
+  );
+}
 type Board = { configured: boolean; top: TopEntry[]; me: Me | null };
 
 type Props = {
@@ -17,6 +29,7 @@ export function LeaderboardCard({ profile, onLogin }: Props) {
   const [board, setBoard] = useState<Board | null>(null);
   const [failed, setFailed] = useState(false);
   const [toggling, setToggling] = useState(false);
+  const [openKey, setOpenKey] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -101,16 +114,29 @@ export function LeaderboardCard({ profile, onLogin }: Props) {
         <>
           {board.top.length ? (
             <ol className="leaderboard__list">
-              {board.top.map((entry) => (
-                <li key={`${entry.rank}-${entry.displayName}`} className={`leaderboard__row ${entry.isMe ? "is-me" : ""}`}>
-                  <span className={`leaderboard__rank ${entry.rank <= 3 ? "is-podium" : ""}`}>{entry.rank}</span>
-                  <span className="leaderboard__name">
-                    <b>{entry.displayName}{entry.isMe ? " (bạn)" : ""}</b>
-                    <small>{entry.levelTitle}{entry.isAnonymous ? " · ẩn danh" : ""}</small>
-                  </span>
-                  <span className="leaderboard__xp">{entry.xp} XP</span>
-                </li>
-              ))}
+              {board.top.map((entry) => {
+                const key = `${entry.rank}-${entry.displayName}`;
+                const open = openKey === key;
+                return (
+                  <li key={key} className={`leaderboard__item ${entry.isMe ? "is-me" : ""}`}>
+                    <button
+                      type="button"
+                      className="leaderboard__row"
+                      aria-expanded={open}
+                      onClick={() => setOpenKey(open ? null : key)}
+                    >
+                      <span className={`leaderboard__rank ${entry.rank <= 3 ? "is-podium" : ""}`}>{entry.rank}</span>
+                      <span className="leaderboard__name">
+                        <b>{entry.displayName}{entry.isMe ? " (bạn)" : ""}</b>
+                        <small>{entry.levelTitle}{entry.isAnonymous ? " · ẩn danh" : ""}</small>
+                      </span>
+                      <span className="leaderboard__xp">{entry.xp} XP</span>
+                      <span className={`leaderboard__chevron ${open ? "is-open" : ""}`} aria-hidden="true">›</span>
+                    </button>
+                    {open && <ProgressDetail stats={entry} />}
+                  </li>
+                );
+              })}
             </ol>
           ) : (
             <p className="leaderboard__note">Chưa có ai trên bảng. Học bài đầu tiên để mở bảng xếp hạng.</p>
@@ -120,12 +146,21 @@ export function LeaderboardCard({ profile, onLogin }: Props) {
             <>
               {!meInTop && (
                 <div className="leaderboard__me">
-                  <span className="leaderboard__rank">{me.rank}</span>
-                  <span className="leaderboard__name">
-                    <b>Bạn{me.isPublic ? "" : " (ẩn danh)"}</b>
-                    <small>{me.isPublic ? me.levelTitle : `${me.levelTitle} · bật công khai để hiện tên thật`}</small>
-                  </span>
-                  <span className="leaderboard__xp">{me.xp} XP</span>
+                  <button
+                    type="button"
+                    className="leaderboard__row"
+                    aria-expanded={openKey === "me"}
+                    onClick={() => setOpenKey(openKey === "me" ? null : "me")}
+                  >
+                    <span className="leaderboard__rank">{me.rank}</span>
+                    <span className="leaderboard__name">
+                      <b>Bạn{me.isPublic ? "" : " (ẩn danh)"}</b>
+                      <small>{me.isPublic ? me.levelTitle : `${me.levelTitle} · bật công khai để hiện tên thật`}</small>
+                    </span>
+                    <span className="leaderboard__xp">{me.xp} XP</span>
+                    <span className={`leaderboard__chevron ${openKey === "me" ? "is-open" : ""}`} aria-hidden="true">›</span>
+                  </button>
+                  {openKey === "me" && <ProgressDetail stats={me} />}
                 </div>
               )}
               <label className="leaderboard__toggle">
