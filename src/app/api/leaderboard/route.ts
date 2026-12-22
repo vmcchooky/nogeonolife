@@ -4,13 +4,30 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient, isCloudConfigured } from "@/lib/supabase/server";
 import { getStudyStats, normalizeProgress } from "@/lib/progress";
 
-/* Bảng xếp hạng XP công khai: chỉ những tài khoản tự bật
-   leaderboard_public mới hiện tên. XP tính lại ở máy chủ từ payload
-   tiến độ bằng đúng công thức của app, không tin số client gửi lên.
-   Người đã đăng nhập luôn nhận hạng của mình, kể cả khi chưa bật
-   công khai (khi đó là hạng dự kiến so với nhóm đang công khai). */
+/* Bảng xếp hạng XP: mọi tài khoản đều có mặt. Ai tự bật
+   leaderboard_public thì hiện tên thật; chưa bật thì hiện tên ẩn danh
+   cố định suy ra từ mã tài khoản (không lộ mã, không đổi theo lần tải
+   để học sinh nhận ra dòng của mình). XP tính lại ở máy chủ từ payload
+   tiến độ bằng đúng công thức của app, không tin số client gửi lên. */
 
-type Entry = { id: string; displayName: string; xp: number; levelTitle: string };
+type Entry = { id: string; displayName: string; xp: number; levelTitle: string; isAnonymous: boolean };
+
+const ANONYMOUS_NAMES = [
+  "Cú đêm", "Sói xám", "Đại bàng", "Cá voi", "Gấu trúc", "Hổ mang",
+  "Chim cánh cụt", "Rùa biển", "Báo đốm", "Hươu cao cổ", "Voi rừng",
+  "Khỉ vàng", "Cá mập", "Chim hải âu", "Gấu trắng", "Lạc đà",
+  "Sư tử biển", "Chồn sương", "Hạc giấy", "Ong thợ", "Bướm đêm",
+  "Cá heo", "Ngựa vằn", "Tê giác",
+];
+
+/* Băm đơn giản, ổn định: cùng tài khoản luôn ra cùng tên ẩn danh. */
+function anonymousName(id: string) {
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+  const name = ANONYMOUS_NAMES[hash % ANONYMOUS_NAMES.length];
+  const number = String((hash >> 8) % 90 + 10);
+  return `${name} ${number}`;
+}
 
 function xpOf(payload: unknown) {
   const stats = getStudyStats(normalizeProgress(payload));
@@ -27,8 +44,7 @@ export async function GET(request: Request) {
 
   const { data: publicProfiles, error: profilesError } = await admin
     .from("profiles")
-    .select("id, display_name")
-    .eq("leaderboard_public", true);
+    .select("id, display_name, leaderboard_public");
   if (profilesError) return NextResponse.json({ error: "Chưa tải được bảng xếp hạng." }, { status: 503 });
 
   const ids = (publicProfiles ?? []).map((row) => row.id as string);
@@ -42,11 +58,15 @@ export async function GET(request: Request) {
     for (const row of rows ?? []) progressById.set(row.user_id as string, row.payload);
   }
 
-  const entries: Entry[] = (publicProfiles ?? []).map((row) => ({
-    id: row.id as string,
-    displayName: row.display_name as string,
-    ...xpOf(progressById.get(row.id as string)),
-  }));
+  const entries: Entry[] = (publicProfiles ?? []).map((row) => {
+    const isPublic = Boolean(row.leaderboard_public);
+    return {
+      id: row.id as string,
+      displayName: isPublic ? (row.display_name as string) : anonymousName(row.id as string),
+      isAnonymous: !isPublic,
+      ...xpOf(progressById.get(row.id as string)),
+    };
+  });
   entries.sort((a, b) => b.xp - a.xp || a.displayName.localeCompare(b.displayName, "vi"));
 
   /* Hạng đồng điểm: cùng XP thì cùng hạng (1, 2, 2, 4). */
@@ -70,8 +90,8 @@ export async function GET(request: Request) {
       me = { rank, xp: own.xp, levelTitle: own.levelTitle, isPublic, totalPublic: entries.length };
       return NextResponse.json({
         configured: true,
-        top: ranked.slice(0, 10).map(({ rank: r, displayName, xp, levelTitle, id }) => ({
-          rank: r, displayName, xp, levelTitle, isMe: id === user.id,
+        top: ranked.slice(0, 10).map(({ rank: r, displayName, xp, levelTitle, isAnonymous, id }) => ({
+          rank: r, displayName, xp, levelTitle, isAnonymous, isMe: id === user.id,
         })),
         me,
       });
@@ -80,8 +100,8 @@ export async function GET(request: Request) {
 
   return NextResponse.json({
     configured: true,
-    top: ranked.slice(0, 10).map(({ rank, displayName, xp, levelTitle }) => ({
-      rank, displayName, xp, levelTitle, isMe: false,
+    top: ranked.slice(0, 10).map(({ rank, displayName, xp, levelTitle, isAnonymous }) => ({
+      rank, displayName, xp, levelTitle, isAnonymous, isMe: false,
     })),
     me,
   });

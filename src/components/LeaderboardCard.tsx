@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Icon } from "@/components/Icon";
 import type { Profile } from "@/lib/types";
 
-type TopEntry = { rank: number; displayName: string; xp: number; levelTitle: string; isMe: boolean };
+type TopEntry = { rank: number; displayName: string; xp: number; levelTitle: string; isAnonymous?: boolean; isMe: boolean };
 type Me = { rank: number; xp: number; levelTitle: string; isPublic: boolean; totalPublic: number };
 type Board = { configured: boolean; top: TopEntry[]; me: Me | null };
 
@@ -87,14 +87,14 @@ export function LeaderboardCard({ profile, onLogin }: Props) {
                   <span className={`leaderboard__rank ${entry.rank <= 3 ? "is-podium" : ""}`}>{entry.rank}</span>
                   <span className="leaderboard__name">
                     <b>{entry.displayName}{entry.isMe ? " (bạn)" : ""}</b>
-                    <small>{entry.levelTitle}</small>
+                    <small>{entry.levelTitle}{entry.isAnonymous ? " · ẩn danh" : ""}</small>
                   </span>
                   <span className="leaderboard__xp">{entry.xp} XP</span>
                 </li>
               ))}
             </ol>
           ) : (
-            <p className="leaderboard__note">Chưa ai bật công khai. Bật công khai để là người đầu tiên lên bảng.</p>
+            <p className="leaderboard__note">Chưa có ai trên bảng. Học bài đầu tiên để mở bảng xếp hạng.</p>
           )}
 
           {profile && me ? (
@@ -103,8 +103,8 @@ export function LeaderboardCard({ profile, onLogin }: Props) {
                 <div className="leaderboard__me">
                   <span className="leaderboard__rank">{me.rank}</span>
                   <span className="leaderboard__name">
-                    <b>Bạn{me.isPublic ? "" : " (chưa công khai)"}</b>
-                    <small>{me.isPublic ? me.levelTitle : "Hạng dự kiến nếu bật công khai"}</small>
+                    <b>Bạn{me.isPublic ? "" : " (ẩn danh)"}</b>
+                    <small>{me.isPublic ? me.levelTitle : `${me.levelTitle} · bật công khai để hiện tên thật`}</small>
                   </span>
                   <span className="leaderboard__xp">{me.xp} XP</span>
                 </div>
@@ -112,7 +112,7 @@ export function LeaderboardCard({ profile, onLogin }: Props) {
               <label className="leaderboard__toggle">
                 <span>
                   <b>Hiện tên trên bảng xếp hạng</b>
-                  <small>Chỉ tên hiển thị và XP được công khai. Tắt bất cứ lúc nào.</small>
+                  <small>Bật thì hiện tên thật; tắt thì hiện tên ẩn danh. XP luôn được xếp hạng.</small>
                 </span>
                 <input
                   type="checkbox"
