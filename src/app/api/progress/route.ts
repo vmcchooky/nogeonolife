@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { allowRequest } from "@/lib/rate-limit";
 import { createSupabaseServerClient, isCloudConfigured } from "@/lib/supabase/server";
-import { emptyProgress, getStudyStats, normalizeProgress } from "@/lib/progress";
+import { emptyProgress, getStudyStats, mergeProgress, normalizeProgress } from "@/lib/progress";
 import type { StudentProgress } from "@/lib/types";
 
 function validProgress(value: unknown): value is StudentProgress {
@@ -44,9 +44,17 @@ export async function PUT(request: Request) {
   if (!validProgress(body.progress)) return NextResponse.json({ error: "Dữ liệu tiến độ chưa hợp lệ." }, { status: 400 });
   /* XP tính sẵn ở máy chủ và lưu thành cột riêng cho bảng xếp hạng.
      Nếu migration cột xp chưa chạy, lưu như cũ thay vì làm hỏng đồng bộ. */
-  const normalized = normalizeProgress(body.progress);
+  /* Gộp với bản đang lưu thay vì ghi đè: một máy có tiến độ ít hơn
+     (mới đăng nhập, chưa kịp tải bản đám mây) không được xóa công sức
+     đã đồng bộ từ máy khác. */
+  const { data: existing } = await supabase
+    .from("student_progress").select("payload").eq("user_id", user.id).maybeSingle();
+  const normalized = mergeProgress(
+    normalizeProgress(body.progress),
+    normalizeProgress(existing?.payload),
+  );
   const stats = getStudyStats(normalized);
-  const row = { user_id: user.id, payload: body.progress, updated_at: new Date().toISOString() };
+  const row = { user_id: user.id, payload: normalized, updated_at: new Date().toISOString() };
   let { error } = await supabase.from("student_progress").upsert({
     ...row,
     xp: stats.xp,
@@ -59,6 +67,6 @@ export async function PUT(request: Request) {
     ({ error } = await supabase.from("student_progress").upsert(row, { onConflict: "user_id" }));
   }
   if (error) return NextResponse.json({ error: "Chưa lưu được tiến độ." }, { status: 503 });
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, progress: normalized });
 }
 

@@ -395,6 +395,13 @@ export function StudyApp() {
             body: JSON.stringify({ progress }),
           });
           setSyncError(!response.ok);
+          if (response.ok) {
+            const body = await response.json().catch(() => null) as { progress?: unknown } | null;
+            if (body?.progress) {
+              const merged = mergeProgress(progress, normalizeProgress(body.progress));
+              if (JSON.stringify(merged) !== JSON.stringify(progress)) setProgress(merged);
+            }
+          }
         } catch { setSyncError(true); }
       })();
     }, 700);
